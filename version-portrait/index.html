@@ -452,6 +452,11 @@
     .tF .field input:focus, .tF .field textarea:focus, .tF .field select:focus { border-bottom-color: #e9dcc6; }
     .tF .rdv-info dt, .tF .rdv .kicker, .tF .footer h4 { color: #cbb89c; }
 
+    /* Vidéo d'arrivée réchauffée (« latte ») */
+    :is(.tF, .tG) .hero-pin { background: #efe4d6; }
+    :is(.tF, .tG) .vid .veil { background: radial-gradient(ellipse 60% 48% at 50% 50%, rgba(241, 231, 217, 0.88) 0%, rgba(241, 231, 217, 0.6) 55%, rgba(238, 226, 210, 0.36) 100%); }
+    :is(.tF, .tG) .hv .sub, :is(.tF, .tG) .hv .tag p { text-shadow: 0 0 18px rgba(241, 231, 217, 0.95), 0 0 36px rgba(241, 231, 217, 0.8); }
+
     /* Sélecteur */
     .tsw { position: fixed; left: 16px; bottom: 16px; z-index: 400; width: 340px; padding: 14px 16px 16px; background: rgba(253, 252, 250, 0.96); border: 1px solid rgba(26, 26, 26, 0.12); border-radius: 16px; box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.35); font-family: var(--sans); color: #1a1a1a; }
     .tsw p.t { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: #777; margin-bottom: 10px; display: flex; justify-content: space-between; }
@@ -503,9 +508,9 @@
 
     <!-- Vidéo amphithéâtre -->
     <section class="hv hv-l vid is-active">
-        <video class="depth" poster="../assets/videos/amphitheatre.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
-            <source src="../assets/videos/amphitheatre.mp4" type="video/mp4">
-            <source src="../assets/videos/amphitheatre.webm" type="video/webm">
+        <video class="depth" poster="../assets/videos/amphitheatre-latte.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
+            <source src="../assets/videos/amphitheatre-latte.mp4" type="video/mp4">
+            <source src="../assets/videos/amphitheatre-latte.webm" type="video/webm">
         </video>
         <div class="veil"></div>
         <div class="center">
@@ -849,7 +854,7 @@
         im.className = 'depth hero-anim';
         im.alt = '';
         im.setAttribute('aria-hidden', 'true');
-        im.src = '../assets/videos/amphitheatre.jpg';
+        im.src = '../assets/videos/amphitheatre-latte.jpg';
         im.style.transform = video.style.transform;
         video.pause();
         video.replaceWith(im);
