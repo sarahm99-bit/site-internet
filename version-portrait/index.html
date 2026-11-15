@@ -508,9 +508,9 @@
 
     <!-- Vidéo amphithéâtre -->
     <section class="hv hv-l vid is-active">
-        <video class="depth" poster="../assets/videos/amphitheatre-latte.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
-            <source src="../assets/videos/amphitheatre-latte.mp4" type="video/mp4">
-            <source src="../assets/videos/amphitheatre-latte.webm" type="video/webm">
+        <video class="depth" poster="../assets/videos/amphitheatre-latte.jpg?v=2" muted loop playsinline autoplay preload="auto" aria-hidden="true">
+            <source src="../assets/videos/amphitheatre-latte.mp4?v=2" type="video/mp4">
+            <source src="../assets/videos/amphitheatre-latte.webm?v=2" type="video/webm">
         </video>
         <div class="veil"></div>
         <div class="center">
@@ -854,7 +854,7 @@
         im.className = 'depth hero-anim';
         im.alt = '';
         im.setAttribute('aria-hidden', 'true');
-        im.src = '../assets/videos/amphitheatre-latte.jpg';
+        im.src = '../assets/videos/amphitheatre-latte.jpg?v=2';
         im.style.transform = video.style.transform;
         video.pause();
         video.replaceWith(im);
