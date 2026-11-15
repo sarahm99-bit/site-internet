@@ -368,6 +368,78 @@
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
     }
 </style>
+<style>
+    /* ══════════ TOUCHES DE MARRON — propositions (sélecteur en bas à gauche) ══════════
+       Teintes prises sur le portrait : veste, reflets des cheveux, bagues dorées. */
+    :root {
+        --brun: #4a3329;        /* la veste */
+        --brun-mid: #6e4c3b;    /* cacao */
+        --cognac: #9a6b45;      /* reflets des cheveux */
+        --cognac-l: #c99b74;
+        --espresso: #2a201b;
+        --taupe: #d6c8b8;
+        --sable: #ece3d8;
+    }
+
+    /* A — Accents cacao : les mots en italique, la frise et les numéros passent en marron, les boutons restent verts */
+    .tA .statement em, .tA .rot, .tA .pubs-head h2 em, .tA .name em, .tA .intro-name em, .tA .logo em,
+    .tA .dom-item.open .dom-title, .tA .kicker, .tA .tl-title span, .tA .timeline li.on .tl-year, .tA .dom-num, .tA .dom-groups h4 { color: var(--brun-mid); }
+    .tA .kicker::before, .tA .tl-fill, .tA .dom-services li::before { background: var(--brun-mid); }
+    .tA .timeline li.on::before { background: var(--brun-mid); border-color: var(--brun-mid); }
+
+    /* B — Sections sombres en marron : rendez-vous et pied de page en espresso, filet de la photo marron */
+    .tB .rdv, .tB .footer { background: var(--espresso); }
+    .tB .nav-cursor { background: var(--espresso); }
+    .tB .pres-frame::before { background: var(--brun); }
+    .tB .rdv h2 em, .tB .form-done p:first-child em, .tB .field.select label,
+    .tB .field input:focus + label, .tB .field input:not(:placeholder-shown) + label,
+    .tB .field textarea:focus + label, .tB .field textarea:not(:placeholder-shown) + label { color: var(--cognac-l); }
+    .tB .submit::before { background: var(--cognac-l); }
+    .tB .field input:focus, .tB .field textarea:focus, .tB .field select:focus { border-bottom-color: var(--cognac-l); }
+
+    /* C — Ambiance taupe : fonds et menu réchauffés, texte espresso, le vert reste l'accent */
+    .tC body { color: var(--espresso); }
+    .tC .nav-tabs, .tC .dd-panel { background: var(--taupe); }
+    .tC .dom { background: var(--sable); }
+    .tC .nav-cursor, .tC .dd-panel a:hover { background: var(--espresso); }
+    .tC .rdv, .tC .footer { background: var(--espresso); }
+    .tC .rdv h2 em, .tC .form-done p:first-child em { color: var(--cognac-l); }
+    .tC .submit::before { background: var(--cognac-l); }
+
+    /* D — Cognac : accents dorés-cuivrés, en écho aux reflets des cheveux et aux bagues */
+    .tD .statement em, .tD .rot, .tD .pubs-head h2 em, .tD .name em, .tD .intro-name em, .tD .logo em,
+    .tD .dom-item.open .dom-title, .tD .timeline li.on .tl-year, .tD .dom-num { color: var(--cognac); }
+    .tD .tl-fill, .tD .dom-services li::before { background: var(--cognac); }
+    .tD .timeline li.on::before { background: var(--cognac); border-color: var(--cognac); }
+    .tD .rdv h2 em, .tD .form-done p:first-child em { color: var(--cognac-l); }
+    .tD .submit::before { background: var(--cognac-l); }
+
+    /* E — Marron dominant, vert en rappel : boutons et accents marron, sections sombres espresso */
+    .tE .statement em, .tE .rot, .tE .pubs-head h2 em, .tE .name em, .tE .intro-name em, .tE .logo em,
+    .tE .dom-item.open .dom-title, .tE .timeline li.on .tl-year, .tE .dom-num { color: var(--brun-mid); }
+    .tE .cta, .tE .nav-cta { background: var(--brun); }
+    .tE .cta::before { background: var(--espresso); }
+    .tE .nav-cta:hover { background: var(--espresso); }
+    .tE .nav-tabs, .tE .dd-panel { background: var(--taupe); }
+    .tE .nav-cursor, .tE .dd-panel a:hover { background: var(--espresso); }
+    .tE .rdv, .tE .footer { background: var(--espresso); }
+    .tE .rdv h2 em, .tE .form-done p:first-child em { color: var(--cognac-l); }
+    .tE .submit::before { background: var(--cognac-l); }
+    .tE .pres-frame::before { background: var(--brun); }
+
+    /* Sélecteur */
+    .tsw { position: fixed; left: 16px; bottom: 16px; z-index: 400; width: 300px; padding: 14px 16px 16px; background: rgba(253, 252, 250, 0.96); border: 1px solid rgba(26, 26, 26, 0.12); border-radius: 16px; box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.35); font-family: var(--sans); color: #1a1a1a; }
+    .tsw p.t { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: #777; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .tsw p.t button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+    .tsw .b { display: flex; gap: 6px; }
+    .tsw .b button { flex: 1; padding: 8px 0; border-radius: 100px; border: 1px solid rgba(26, 26, 26, 0.18); background: none; font: 500 0.72rem var(--sans); cursor: pointer; color: #1a1a1a; }
+    .tsw .b button.on { background: #1a1a1a; color: #fdfcfa; border-color: #1a1a1a; }
+    .tsw .sw { display: flex; gap: 4px; margin: 12px 0 8px; }
+    .tsw .sw i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.08); }
+    .tsw .n { font-size: 0.85rem; font-weight: 500; margin-bottom: 4px; }
+    .tsw .d { font-size: 0.76rem; line-height: 1.5; color: #666; }
+    .tsw.min .sw, .tsw.min .n, .tsw.min .d { display: none; }
+</style>
 </head>
 <body>
 
@@ -955,6 +1027,41 @@
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('resize', function () { showCursor(activeTab); update(); });
     update();
+})();
+</script>
+<div class="tsw" id="tsw">
+    <p class="t"><span>Touches de marron</span><button type="button" id="tswMin">réduire</button></p>
+    <div class="b"></div>
+    <div class="sw"></div>
+    <p class="n"></p>
+    <p class="d"></p>
+</div>
+<script>
+(function () {
+    var T = [
+        ['0', 'Actuel', 'La palette actuelle, sans marron.', ['#72785f', '#5a6049', '#d9cfbc', '#f0ebe2', '#1a1a1a']],
+        ['A', 'A — Accents cacao', 'Les mots en italique, la frise, les numéros et les petites étiquettes passent en marron cacao. Les boutons restent verts.', ['#72785f', '#6e4c3b', '#d9cfbc', '#f0ebe2', '#1a1a1a']],
+        ['B', 'B — Sections sombres en marron', 'Rendez-vous et pied de page en espresso au lieu du noir, accents cognac clair, filet de la photo marron. Le reste ne bouge pas.', ['#72785f', '#4a3329', '#2a201b', '#c99b74', '#f0ebe2']],
+        ['C', 'C — Ambiance taupe', 'Menu et fonds réchauffés (taupe, sable), texte et sections sombres espresso. Le vert reste la couleur d’accent.', ['#72785f', '#d6c8b8', '#ece3d8', '#2a201b', '#c99b74']],
+        ['D', 'D — Cognac', 'Accents cuivrés, en écho aux reflets des cheveux et aux bagues dorées. Boutons verts.', ['#72785f', '#9a6b45', '#c99b74', '#f0ebe2', '#1a1a1a']],
+        ['E', 'E — Marron dominant', 'Boutons, accents et sections sombres en marron ; le vert ne reste qu’en rappel (vidéo, frise).', ['#4a3329', '#6e4c3b', '#d6c8b8', '#2a201b', '#72785f']]
+    ];
+    var root = document.documentElement, box = document.getElementById('tsw'), bar = box.querySelector('.b');
+    function set(k) {
+        T.forEach(function (t) { root.classList.toggle('t' + t[0], t[0] === k); });
+        var t = T.filter(function (x) { return x[0] === k; })[0] || T[0];
+        bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === t[0]); });
+        box.querySelector('.n').textContent = t[1];
+        box.querySelector('.d').textContent = t[2];
+        box.querySelector('.sw').innerHTML = t[3].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
+        try { history.replaceState(null, '', t[0] === '0' ? location.pathname : '?t=' + t[0]); } catch (e) {}
+    }
+    T.forEach(function (t) {
+        var b = document.createElement('button'); b.type = 'button'; b.dataset.k = t[0]; b.textContent = t[0] === '0' ? '—' : t[0];
+        b.addEventListener('click', function () { set(t[0]); }); bar.appendChild(b);
+    });
+    document.getElementById('tswMin').addEventListener('click', function () { var m = box.classList.toggle('min'); this.textContent = m ? 'détails' : 'réduire'; });
+    set((new URLSearchParams(location.search).get('t') || '0').toUpperCase());
 })();
 </script>
 </body>
