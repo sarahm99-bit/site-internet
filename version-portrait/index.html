@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarah Mostfa — Avocate au Barreau de Lyon (nouveau portrait)</title>
+<script>
+    (function () {
+        var r = document.documentElement;
+        var skip = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { if (sessionStorage.getItem('v3-intro')) skip = true; } catch (e) {}
+        if (skip) r.classList.add('no-intro');
+        else r.style.setProperty('--intro-delay', '1500ms');
+    })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --vert: #72785f;
+        --vert-dark: #5a6049;
+        --beige: #d6cdb8;
+        --nacre: #f0ebe2;
+        --noir: #1a1a1a;
+        --blanc: #fdfcfa;
+        --rose: 172, 120, 108;
+        --rose-txt: #a06c60;
+        --serif: 'Cormorant Garamond', serif;
+        --display: 'Instrument Serif', serif;
+        --sans: 'Inter', sans-serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --intro-delay: 0ms;
+        --curtain: 140vh;
+        --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        --photo: url("../assets/photos/portrait-2026.webp");
+    }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    body {
+        font-family: var(--sans);
+        background: var(--blanc);
+        color: var(--noir);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ═════════ INTRO ═════════ */
+    .intro {
+        position: fixed; inset: 0; z-index: 500;
+        background: var(--nacre);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 0.9s var(--ease);
+    }
+    .intro::after {
+        content: ''; position: absolute; inset: 0; opacity: 0.05;
+        background-image: var(--grain); background-size: 256px; pointer-events: none;
+    }
+    .no-intro .intro, .intro.done { display: none; }
+    .intro.out { clip-path: inset(0 0 100% 0); }
+    .intro-name {
+        font-family: var(--serif); font-weight: 500;
+        font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.03em; line-height: 1;
+        display: flex; gap: 0.25em;
+    }
+    .intro-name em { font-style: italic; font-weight: 500; color: var(--vert); }
+    .intro .mask > span { animation: maskUp 1.1s var(--ease) both; }
+    .intro .mask:nth-child(2) > span { animation-delay: 120ms; }
+    .intro-line { height: 1px; width: 0; background: var(--vert); animation: grow 1s var(--ease) 450ms forwards; }
+    @keyframes grow { to { width: 110px; } }
+
+    /* ═════════ NAV ═════════ */
+    .nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+        padding: 24px 5vw;
+        transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+    }
+    .nav.scrolled {
+        background: rgba(240, 235, 226, 0.9);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        padding: 14px 5vw;
+        box-shadow: 0 1px 0 rgba(114, 120, 95, 0.1);
+    }
+    .logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.04em; }
+    .logo em { font-style: italic; font-weight: 400; color: var(--vert); }
+    .nav-cta-wrap { justify-self: end; grid-column: 3; }
+    .nav-tabs {
+        position: relative; display: flex; align-items: center; padding: 4px;
+        background: #d9cfbc; border: 1px solid transparent; border-radius: 100px;
+    }
+    .nav-tab {
+        position: relative; z-index: 2; padding: 10px 22px; white-space: nowrap;
+        font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--noir);
+        transition: color 0.3s;
+    }
+    .nav-tab.lit { color: var(--blanc); }
+    .dd { position: relative; display: flex; z-index: 2; }
+    .chev { display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.4s var(--ease); }
+    .dd.open .chev { transform: translateY(1px) rotate(-135deg); }
+    .dd-panel { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; min-width: 270px; padding: 6px; background: #d9cfbc; border-radius: 22px; display: grid; gap: 2px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.45s var(--ease); }
+    .dd-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+    .dd.open .dd-panel { opacity: 1; transform: none; pointer-events: auto; }
+    .dd-panel a { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px 18px; border-radius: 100px; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--noir); transition: background 0.3s, color 0.3s; }
+    .dd-panel a small { font-size: 0.62rem; color: var(--vert-dark); transition: color 0.3s; }
+    .dd-panel a:hover, .dd-panel a:focus-visible { background: var(--noir); color: var(--blanc); outline: none; }
+    .dd-panel a:hover small, .dd-panel a:focus-visible small { color: var(--beige); }
+    .nav-cursor {
+        position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: 0; z-index: 1;
+        border-radius: 100px; background: var(--noir); opacity: 0;
+        transition: left 0.45s var(--ease), width 0.45s var(--ease), opacity 0.3s;
+    }
+    .nav-cursor.on { opacity: 1; }
+    .nav.scrolled { background: var(--navbg, rgba(253, 252, 250, 0.97)); box-shadow: none; transition: background-color 0.7s ease, padding 0.4s; }
+    .nav-cta {
+        padding: 13px 24px; border-radius: 100px; background: var(--vert); color: var(--blanc);
+        font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--vert-dark); transform: scale(0.97); }
+
+    /* ═════════ HERO — commun ═════════ */
+    .hero { position: relative; height: calc(100vh + var(--curtain)); height: calc(100svh + var(--curtain)); }
+    .hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--nacre); }
+    .shade { position: absolute; inset: 0; z-index: 5; background: var(--noir); opacity: 0; pointer-events: none; }
+    .hero-grain { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0.05; background-image: var(--grain); background-size: 256px; }
+    .hv { position: absolute; inset: 0; display: none; }
+    .hv.is-active { display: block; }
+
+    .mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .mask > span { display: inline-block; }
+    .hv .mask > span { animation: maskUp 1.4s var(--ease) both; animation-delay: calc(var(--intro-delay) + var(--d, 0ms)); }
+    .rise { animation: rise 1.3s var(--ease) both; animation-delay: calc(var(--intro-delay) + var(--d, 0ms)); }
+    @keyframes maskUp { from { transform: translateY(110%); } to { transform: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes fade { from { opacity: 0; } }
+
+    .name em { font-style: italic; font-weight: 600; color: var(--vert-dark); }
+    .name .dot { color: var(--vert); }
+    .sub { font-size: clamp(0.8rem, 1.05vw, 0.95rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); }
+    .tag { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .tag.left { align-items: flex-start; }
+    .tag-line { width: 45px; height: 1.5px; background: var(--vert); opacity: 0.35; }
+    .tag p { font-size: 0.9rem; font-weight: 400; color: rgba(26, 26, 26, 0.82); letter-spacing: 0.05em; line-height: 1.6; max-width: 540px; }
+    .hv .sub, .hv .tag p { text-shadow: 0 0 18px rgba(241, 236, 228, 0.95), 0 0 36px rgba(241, 236, 228, 0.8); }
+
+    .cue { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--vert); }
+    .cue i { display: block; width: 1px; height: 44px; background: linear-gradient(var(--vert), transparent); transform-origin: top; animation: cue 2.4s ease-in-out infinite; }
+    @keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+    .cue-abs { position: absolute; bottom: 30px; left: 0; right: 0; margin: 0 auto; width: max-content; z-index: 4; }
+
+    .center {
+        position: relative; z-index: 3; height: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 90px 24px 120px;
+    }
+    .name-c { font-family: var(--serif); font-weight: 500; font-size: clamp(3.6rem, 9vw, 8.5rem); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.22em; }
+    .center .tag { margin-top: 30px; }
+
+    /* ═════════ HAUT DE PAGE — VIDÉO AMPHITHÉÂTRE ═════════ */
+    .vid video, .vid .hero-anim { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; transform: scale(1.04); transition: transform 1.2s var(--ease); }
+    .vid .veil { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 60% 48% at 50% 50%, rgba(241, 236, 228, 0.88) 0%, rgba(241, 236, 228, 0.62) 55%, rgba(241, 236, 228, 0.38) 100%); }
+    .vid::after { content: ''; position: absolute; inset: 0; z-index: 2; opacity: 0.06; background-image: var(--grain); background-size: 220px; pointer-events: none; }
+    .vid .center { transition: transform 1.2s var(--ease); }
+
+    /* ═════════ PRÉSENTATION ═════════ */
+    .pres { position: relative; z-index: 2; background: var(--blanc); padding: 150px 5vw 150px; margin-top: calc(-1 * var(--curtain)); transform-origin: 50% 0; box-shadow: 0 -30px 70px -30px rgba(26, 26, 26, 0.22); }
+    .pres-head { max-width: 1200px; margin: 0 auto 90px; }
+    .kicker { display: flex; align-items: center; gap: 14px; font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--vert); margin-bottom: 30px; }
+    .kicker::before { content: ''; width: 38px; height: 1px; background: var(--vert); opacity: 0.5; }
+    .statement { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 5.2vw, 4.8rem); line-height: 1.06; letter-spacing: -0.015em; max-width: 15em; }
+    .statement em { font-style: italic; color: var(--vert); }
+
+    .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+    .split .w > span { display: inline-block; transform: translateY(108%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--k) * 30ms); }
+    .split.in .w > span { transform: none; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .pres-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 7vw; align-items: start; }
+    .pres-sticky { position: sticky; top: 110px; }
+    .pres-frame { position: relative; }
+    .pres-frame::before { content: ''; position: absolute; left: -12px; top: 30px; bottom: 30px; width: 2px; background: var(--vert); opacity: 0.35; z-index: 2; }
+    .pres-photo {
+        aspect-ratio: 4 / 5; overflow: hidden; box-shadow: 0 15px 45px -12px rgba(0, 0, 0, 0.12);
+        clip-path: inset(0 0 100% 0); transition: clip-path 1.5s var(--ease);
+    }
+    .pres-frame.in .pres-photo { clip-path: inset(0 0 0 0); }
+    .pres-photo-img { width: 100%; height: 100%; background: var(--photo) center 12% / cover no-repeat; transform: scale(1.1); will-change: transform; }
+    .caption { display: flex; justify-content: space-between; margin-top: 16px; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: #9a9a9a; }
+
+    .lead { font-family: var(--serif); font-size: clamp(1.3rem, 1.8vw, 1.62rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.012em; word-spacing: -0.04em; margin-bottom: 26px; }
+    .body { font-size: 1rem; line-height: 1.95; color: #555; font-weight: 400; max-width: 34em; }
+
+    .tl-title { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 84px 0 38px; padding-bottom: 14px; border-bottom: 1px solid rgba(26, 26, 26, 0.1); }
+    .tl-title h3 { font-family: var(--display); font-weight: 400; font-size: 2.1rem; }
+    .tl-title span { font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--vert); }
+    .timeline { position: relative; list-style: none; }
+    .tl-track { position: absolute; left: 88px; top: 10px; bottom: 30px; width: 1px; background: rgba(114, 120, 95, 0.18); }
+    .tl-fill { position: absolute; inset: 0; background: var(--vert); transform-origin: top; transform: scaleY(0); }
+    .timeline li { position: relative; display: grid; grid-template-columns: 88px 1fr; padding-bottom: 40px; opacity: 0.35; transition: opacity 0.8s var(--ease); }
+    .timeline li::before { content: ''; position: absolute; left: 84px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--blanc); border: 1px solid rgba(114, 120, 95, 0.45); transition: background 0.5s, border-color 0.5s, transform 0.5s var(--ease); }
+    .timeline li.on { opacity: 1; }
+    .timeline li.on::before { background: var(--vert); border-color: var(--vert); transform: scale(1.15); }
+    .tl-year { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; line-height: 1; color: #b3aa96; transition: color 0.6s; }
+    .timeline li.on .tl-year { color: var(--vert); }
+    .tl-body { padding-left: 34px; }
+    .tl-name { font-weight: 500; font-size: 0.98rem; margin-bottom: 5px; }
+    .tl-detail { font-size: 0.9rem; line-height: 1.65; color: #777; font-weight: 400; }
+
+    .cta {
+        position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 16px;
+        margin-top: 30px; padding: 17px 30px; border-radius: 100px;
+        background: var(--vert); color: var(--blanc); font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .cta::before { content: ''; position: absolute; inset: 0; background: var(--vert-dark); transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease); }
+    .cta:hover::before { transform: scaleX(1); transform-origin: left; }
+    .cta span, .cta svg { position: relative; z-index: 1; }
+    .cta svg { transition: transform 0.5s var(--ease); }
+    .cta:hover svg { transform: translateX(5px); }
+
+    /* ═════════ DOMAINES ═════════ */
+    .dom { background: var(--nacre); color: var(--noir); padding: 150px 5vw 140px; }
+    .dom-inner { max-width: 1200px; margin: 0 auto; }
+    .dom-phrase { font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.04; letter-spacing: -0.015em; }
+    .dom-sub { margin-top: 24px; max-width: 34em; font-size: 1rem; line-height: 1.85; font-weight: 400; color: #666; }
+    .dom-list { margin-top: 80px; border-top: 1px solid rgba(26, 26, 26, 0.12); }
+    .dom-item { border-bottom: 1px solid rgba(26, 26, 26, 0.12); }
+    .dom-row {
+        width: 100%; display: grid; grid-template-columns: 80px 1fr 40px; align-items: start; gap: 20px;
+        padding: 34px 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit;
+    }
+    .dom-num { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--vert); padding-top: 6px; }
+    .dom-title { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.1; transition: transform 0.6s var(--ease), color 0.4s; }
+    .dom-catch { display: block; margin-top: 10px; max-width: 42em; font-size: 0.92rem; line-height: 1.7; font-weight: 400; color: #777; transition: transform 0.6s var(--ease); }
+    .dom-row:hover .dom-title, .dom-row:hover .dom-catch { transform: translateX(10px); }
+    .dom-item.open .dom-title { color: var(--vert-dark); }
+    .dom-plus { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(26, 26, 26, 0.25); transition: transform 0.6s var(--ease), background 0.3s, border-color 0.3s; }
+    .dom-plus::before, .dom-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1px; background: currentColor; transform: translate(-50%, -50%); }
+    .dom-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .dom-row:hover .dom-plus { border-color: var(--noir); }
+    .dom-item.open .dom-plus { transform: rotate(45deg); background: var(--noir); color: var(--blanc); border-color: var(--noir); }
+    .dom-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease); }
+    .dom-item.open .dom-panel { grid-template-rows: 1fr; }
+    .dom-panel > div { overflow: hidden; }
+    .dom-services { list-style: none; columns: 2; column-gap: 50px; padding: 0 60px 40px 100px; }
+    .dom-services li { break-inside: avoid; position: relative; padding: 9px 0 9px 22px; font-size: 0.92rem; font-weight: 400; line-height: 1.55; color: #555; }
+    .dom-services li::before { content: ''; position: absolute; left: 0; top: 19px; width: 10px; height: 1px; background: var(--vert); }
+    .dom-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 0 60px 44px 100px; }
+    .dom-groups h4 { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); font-weight: 500; margin-bottom: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(114, 120, 95, 0.2); }
+    .dom-groups .dom-services { columns: 1; padding: 0; }
+
+    .rot { display: inline-block; position: relative; white-space: nowrap; font-style: italic; color: var(--vert); clip-path: inset(-0.1em -0.4em -0.22em -0.4em); transition: width 0.7s var(--ease); }
+    .rot .rw { display: inline-block; transition: transform 0.75s var(--ease), opacity 0.75s var(--ease); }
+    .rot .rw.enter { transform: translateY(105%); }
+    .rot .rw.leave { position: absolute; left: 0; top: 0; transform: translateY(-105%); opacity: 0; }
+    .rot .measure { position: absolute; visibility: hidden; left: 0; top: 0; }
+
+    /* ═════════ PUBLICATIONS ═════════ */
+    .pubs { background: var(--blanc); padding: 150px 5vw 140px; }
+    .pubs-inner { max-width: 1200px; margin: 0 auto; }
+    .pubs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 70px; }
+    .pubs-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.04; letter-spacing: -0.015em; }
+    .pubs-head h2 em { color: var(--vert); }
+    .pubs-all { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vert-dark); padding-bottom: 6px; border-bottom: 1px solid currentColor; }
+    .pubs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
+    .pub { position: relative; padding-top: 28px; border-top: 1px solid rgba(26, 26, 26, 0.15); min-width: 0; }
+    .pub::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--vert); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease); }
+    .pub:hover::before { transform: scaleX(1); }
+    .pub-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 22px; }
+    .pub-meta span:first-child { color: var(--vert); }
+    .pub-meta span:last-child { color: #a09a8e; }
+    .pub h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2vw, 1.85rem); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+    .pub p { font-size: 0.93rem; line-height: 1.75; color: #666; font-weight: 400; }
+
+    /* ═════════ RENDEZ-VOUS ═════════ */
+    .rdv { background: var(--noir); color: var(--blanc); padding: 150px 5vw 120px; }
+    .rdv-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 5fr 6fr; gap: 7vw; align-items: start; }
+    .rdv .kicker { color: var(--beige); }
+    .rdv h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 28px; }
+    .rdv h2 em { color: #d4aa9f; }
+    .rdv-intro { font-size: 1rem; line-height: 1.85; font-weight: 400; color: rgba(255, 255, 255, 0.6); max-width: 30em; margin-bottom: 48px; }
+    .rdv-info { display: grid; gap: 22px; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 28px; }
+    .rdv-info dt { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--beige); margin-bottom: 6px; }
+    .rdv-info dd { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; color: var(--blanc); }
+    .rdv-info a { border-bottom: 1px solid rgba(255, 255, 255, 0.25); transition: border-color 0.3s; }
+    .rdv-info a:hover { border-color: #d4aa9f; }
+
+    .form { display: grid; gap: 8px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+    .field { position: relative; }
+    .field input, .field textarea, .field select {
+        width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); border-radius: 0;
+        color: var(--blanc); font: 300 1rem var(--sans); padding: 28px 0 10px; outline: none; transition: border-color 0.3s;
+        -webkit-appearance: none; appearance: none;
+    }
+    .field textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+    .field select { cursor: pointer; }
+    .field select option { color: var(--noir); }
+    .field.select::after { content: ''; position: absolute; right: 4px; top: 36px; width: 7px; height: 7px; border-right: 1px solid rgba(255, 255, 255, 0.6); border-bottom: 1px solid rgba(255, 255, 255, 0.6); transform: rotate(45deg); pointer-events: none; }
+    .field label { position: absolute; left: 0; top: 28px; font-size: 1rem; font-weight: 400; color: rgba(255, 255, 255, 0.45); pointer-events: none; transform-origin: left top; transition: transform 0.35s var(--ease), color 0.3s; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-bottom-color: #d4aa9f; }
+    .field input:focus + label, .field input:not(:placeholder-shown) + label,
+    .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label,
+    .field.select label { transform: translateY(-22px) scale(0.72); color: #d4aa9f; }
+    .consent { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; font-size: 0.8rem; line-height: 1.6; color: rgba(255, 255, 255, 0.55); font-weight: 400; cursor: pointer; }
+    .consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: #d4aa9f; flex-shrink: 0; }
+    .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 26px; }
+    .submit {
+        position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 16px; cursor: pointer;
+        padding: 17px 32px; border: 0; border-radius: 100px; background: var(--nacre); color: var(--noir);
+        font: 400 0.74rem var(--sans); letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .submit::before { content: ''; position: absolute; inset: 0; background: #d4aa9f; transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease); }
+    .submit:hover::before { transform: scaleX(1); transform-origin: left; }
+    .submit span, .submit svg { position: relative; z-index: 1; }
+    .submit svg { transition: transform 0.5s var(--ease); }
+    .submit:hover svg { transform: translateX(5px); }
+    .submit:focus-visible, .field input:focus-visible, .consent input:focus-visible { outline: 2px solid #d4aa9f; outline-offset: 3px; }
+    .form-note { font-size: 0.72rem; color: rgba(255, 255, 255, 0.4); font-weight: 400; }
+    .form-done { display: none; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 34px; }
+    .form-done p:first-child { font-family: var(--display); font-size: 2rem; margin-bottom: 12px; }
+    .form-done p:first-child em { color: #d4aa9f; }
+    .form-done p:last-child { font-size: 0.9rem; line-height: 1.7; color: rgba(255, 255, 255, 0.55); font-weight: 400; }
+    .form.sent { display: none; }
+    .form.sent + .form-done { display: block; }
+
+    /* ═════════ PIED DE PAGE ═════════ */
+    .footer { background: var(--noir); color: rgba(255, 255, 255, 0.55); padding: 0 5vw 36px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 50px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; font-size: 0.82rem; line-height: 1.8; font-weight: 400; }
+    .footer .logo { font-size: 2.2rem; color: var(--blanc); display: inline-block; margin-bottom: 8px; }
+    .footer h4 { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--beige); font-weight: 400; margin-bottom: 12px; }
+    .footer a:hover { color: var(--blanc); }
+    .footer-bottom { max-width: 1200px; margin: 50px auto 0; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 0.72rem; color: rgba(255, 255, 255, 0.35); }
+    .footer-bottom nav { display: flex; gap: 24px; flex-wrap: wrap; }
+
+    /* ═════════ RESPONSIVE ═════════ */
+    @media (max-width: 900px) {
+        .nav-tabs { display: none; }
+        .pres { padding: 110px 20px; }
+        .pres-grid { grid-template-columns: 1fr; gap: 60px; }
+        .pres-sticky { position: relative; top: 0; max-width: 420px; }
+        .tl-track { left: 64px; }
+        .timeline li { grid-template-columns: 64px 1fr; }
+        .timeline li::before { left: 60px; }
+        .tl-body { padding-left: 26px; }
+        .dom { padding: 110px 20px; }
+        .dom-row { grid-template-columns: 44px 1fr 40px; gap: 12px; }
+        .dom-services { columns: 1; padding: 0 0 30px 56px; }
+        .dom-groups { grid-template-columns: 1fr; gap: 26px; padding: 0 0 30px 56px; }
+        .pubs, .rdv { padding: 110px 20px; }
+        .pubs-grid { grid-template-columns: 1fr; gap: 50px; }
+        .rdv-inner { grid-template-columns: 1fr; gap: 60px; }
+        .form-row { grid-template-columns: 1fr; }
+        .footer { padding: 0 20px 30px; }
+        .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+    }
+</style>
+</head>
+<body>
+
+<div class="intro" aria-hidden="true">
+    <div class="intro-name">
+        <span class="mask"><span>Sarah</span></span>
+        <span class="mask"><span><em>Mostfa</em><span style="color:var(--vert)">.</span></span></span>
+    </div>
+    <div class="intro-line"></div>
+</div>
+
+<nav class="nav" id="nav">
+    <a href="#top" class="logo">S<em>M</em></a>
+    <div class="nav-tabs" id="navTabs">
+        <a href="#presentation" class="nav-tab" data-spy="presentation">Présentation</a>
+        <div class="dd" id="ddDom">
+            <a href="#domaines" class="nav-tab" data-spy="domaines" aria-haspopup="true" aria-expanded="false">Domaines<i class="chev"></i></a>
+            <div class="dd-panel" role="menu">
+                <a role="menuitem" href="../domaines/contentieux-civil.html">Contentieux civil<small>01</small></a>
+                <a role="menuitem" href="../domaines/contentieux-commercial.html">Contentieux commercial<small>02</small></a>
+                <a role="menuitem" href="../domaines/conseil-juridique.html">Conseil juridique<small>03</small></a>
+            </div>
+        </div>
+        <a href="#publications" class="nav-tab" data-spy="publications">Publications</a>
+        <a href="#contact" class="nav-tab" data-spy="contact">Contact</a>
+        <div class="nav-cursor" id="navCursor"></div>
+    </div>
+    <div class="nav-cta-wrap"><a href="#contact" class="nav-cta">Rendez-vous</a></div>
+</nav>
+
+<!-- ═════════════════ HAUT DE PAGE ═════════════════ -->
+<header class="hero" id="top">
+  <div class="hero-pin">
+    <div class="hero-grain"></div>
+    <div class="shade" id="shade"></div>
+
+    <!-- Vidéo amphithéâtre -->
+    <section class="hv hv-l vid is-active">
+        <video class="depth" poster="../assets/videos/amphitheatre.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
+            <source src="../assets/videos/amphitheatre.mp4" type="video/mp4">
+            <source src="../assets/videos/amphitheatre.webm" type="video/webm">
+        </video>
+        <div class="veil"></div>
+        <div class="center">
+            <h1 class="name name-c">
+                <span class="mask"><span style="--d:300ms">Sarah</span></span>
+                <span class="mask"><span style="--d:420ms"><em>Mostfa</em><span class="dot">.</span></span></span>
+            </h1>
+            <p class="sub rise" style="--d:650ms">Avocate au Barreau de Lyon</p>
+            <div class="tag rise" style="--d:800ms">
+                <div class="tag-line"></div>
+                <p>Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+            </div>
+        </div>
+        <div class="cue-abs"><div class="cue rise" style="--d:1100ms"><span>Découvrir</span><i></i></div></div>
+    </section>
+  </div>
+</header>
+
+<!-- ═════════════════ PRÉSENTATION ═════════════════ -->
+<section class="pres" id="presentation" data-navbg="rgba(253, 252, 250, 0.97)">
+    <div class="pres-head">
+        <p class="kicker reveal">01 — Présentation</p>
+        <h2 class="statement split">Des stratégies <em>sur mesure</em>, adaptées aux enjeux de chaque situation.</h2>
+    </div>
+
+    <div class="pres-grid" id="presGrid">
+        <div class="pres-sticky">
+            <div class="pres-frame">
+                <div class="pres-photo" id="presPhoto">
+                    <div class="pres-photo-img" id="presPhotoImg" role="img" aria-label="Portrait de Sarah Mostfa"></div>
+                </div>
+            </div>
+            <div class="caption"><span>Sarah Mostfa</span><span>Barreau de Lyon</span></div>
+        </div>
+
+        <div>
+            <p class="lead reveal">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment en tant qu'avocate le 16 décembre 2024 devant la Cour d'appel de Lyon.</p>
+            <p class="body reveal" style="--d:120ms">Son approche allie rigueur juridique et écoute attentive pour construire des stratégies sur mesure, adaptées aux enjeux de chaque situation.</p>
+
+            <div class="tl-title reveal">
+                <h3>Parcours</h3>
+                <span>2021 — 2024</span>
+            </div>
+            <ol class="timeline" id="timeline">
+                <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+                <li>
+                    <span class="tl-year">2021</span>
+                    <div class="tl-body">
+                        <p class="tl-name">Master I Droit des affaires</p>
+                        <p class="tl-name">Parcours Propriété littéraire et artistique</p>
+                        <p class="tl-detail">Université Lumière Lyon II</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-year">2021</span>
+                    <div class="tl-body">
+                        <p class="tl-name">DU International Business Lawyer</p>
+                        <p class="tl-detail">Université Lumière Lyon II</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-year">2022</span>
+                    <div class="tl-body">
+                        <p class="tl-name">Master II Droit des affaires comparé</p>
+                        <p class="tl-detail">Université Lumière Lyon II</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-year">2022</span>
+                    <div class="tl-body">
+                        <p class="tl-name">LL.M. Business Law — Master of Laws (Common Law)</p>
+                        <p class="tl-detail">Université de Montréal, Canada</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-year">2022</span>
+                    <div class="tl-body">
+                        <p class="tl-name">CRFPA</p>
+                        <p class="tl-detail">Examen d'entrée au Centre Régional de Formation Professionnelle des Avocats, spécialité droit pénal et procédure pénale</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-year">2024</span>
+                    <div class="tl-body">
+                        <p class="tl-name">CAPA — Prestation de serment</p>
+                        <p class="tl-detail">Certificat d'Aptitude à la Profession d'Avocat, Cour d'appel de Lyon</p>
+                    </div>
+                </li>
+            </ol>
+
+            <a href="#contact" class="cta reveal">
+                <span>Prendre rendez-vous</span>
+                <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="dom" id="domaines" data-navbg="rgba(240, 235, 226, 0.97)">
+    <div class="dom-inner">
+        <p class="kicker reveal">02 — Domaines d'intervention</p>
+        <h2 class="dom-phrase reveal">Vous êtes <span class="rot" data-words="une entreprise|un particulier|un dirigeant|un créateur|un associé|un artiste"></span>.</h2>
+        <p class="dom-sub reveal" style="--d:120ms">Je vous accompagne dans le développement de vos projets, la résolution de vos litiges et la sécurisation de vos relations contractuelles.</p>
+        <div class="dom-list">
+            <div class="dom-item open">
+                <button class="dom-row" type="button" aria-expanded="true">
+                    <span class="dom-num">01</span>
+                    <span><span class="dom-title">Contentieux civil</span><span class="dom-catch">Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.</span></span>
+                    <span class="dom-plus" aria-hidden="true"></span>
+                </button>
+                <div class="dom-panel"><div>
+                    <ul class="dom-services">
+                        <li>Actions en responsabilité civile</li>
+                        <li>Cautionnements</li>
+                        <li>Baux d'habitation et loyers impayés</li>
+                        <li>Indemnisation par les assurances</li>
+                        <li>Contentieux de la consommation</li>
+                        <li>Litiges de la construction et malfaçons</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="dom-item">
+                <button class="dom-row" type="button" aria-expanded="false">
+                    <span class="dom-num">02</span>
+                    <span><span class="dom-title">Contentieux commercial</span><span class="dom-catch">Vous faites face à un différend dans le cadre de vos relations d'affaires.</span></span>
+                    <span class="dom-plus" aria-hidden="true"></span>
+                </button>
+                <div class="dom-panel"><div>
+                    <ul class="dom-services">
+                        <li>Inexécution, retard ou mauvaise exécution contractuelle</li>
+                        <li>Responsabilité civile délictuelle</li>
+                        <li>Concurrence déloyale et parasitisme</li>
+                        <li>Rupture brutale de relations commerciales</li>
+                        <li>Conflits entre associés</li>
+                        <li>Contrefaçon</li>
+                        <li>Recouvrement de créances</li>
+                    </ul>
+                </div></div>
+            </div>
+            <div class="dom-item">
+                <button class="dom-row" type="button" aria-expanded="false">
+                    <span class="dom-num">03</span>
+                    <span><span class="dom-title">Conseil juridique</span><span class="dom-catch">Vous souhaitez sécuriser vos relations d'affaires, protéger vos créations ou bénéficier d'un appui juridique régulier.</span></span>
+                    <span class="dom-plus" aria-hidden="true"></span>
+                </button>
+                <div class="dom-panel"><div>
+                    <div class="dom-groups">
+                        <div>
+                            <h4>Rédaction contractuelle</h4>
+                            <ul class="dom-services">
+                                <li>Négociation et renégociation de contrats</li>
+                                <li>CGV</li>
+                                <li>Contrats commerciaux</li>
+                                <li>Contrats de prestations de service</li>
+                                <li>Contrats fournisseurs</li>
+                                <li>Accords de consortium</li>
+                                <li>Protocoles d'accords transactionnels</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Propriété intellectuelle</h4>
+                            <ul class="dom-services">
+                                <li>Contrats de licence</li>
+                                <li>Cessions de droits d'auteur</li>
+                                <li>Accords de confidentialité et secret des affaires</li>
+                                <li>Consultations sur les moyens de protection de vos créations et projets</li>
+                                <li>Recherches d'antériorité de marques</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Support juridique des entreprises</h4>
+                            <ul class="dom-services">
+                                <li>Service juridique externalisé</li>
+                                <li>Formations juridiques sur mesure pour vos équipes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pubs" id="publications" data-navbg="rgba(253, 252, 250, 0.97)">
+    <div class="pubs-inner">
+        <div class="pubs-head">
+            <div>
+                <p class="kicker reveal">03 — Publications</p>
+                <h2 class="split">Analyses <em>et</em> décryptages</h2>
+            </div>
+            <a href="#publications" class="pubs-all reveal">Toutes les publications</a>
+        </div>
+        <div class="pubs-grid">
+            <article class="pub reveal">
+                <div class="pub-meta"><span>Droit commercial</span><span>Bientôt disponible</span></div>
+                <h3>La rupture brutale des relations commerciales établies</h3>
+                <p>Analyse des critères retenus par la jurisprudence pour caractériser la brutalité de la rupture et évaluer le préjudice.</p>
+            </article>
+            <article class="pub reveal" style="--d:120ms">
+                <div class="pub-meta"><span>Droit civil</span><span>Bientôt disponible</span></div>
+                <h3>Le devoir de conseil du professionnel en matière contractuelle</h3>
+                <p>Étendue et limites de l'obligation d'information et de conseil dans les rapports B2B et B2C.</p>
+            </article>
+            <article class="pub reveal" style="--d:240ms">
+                <div class="pub-meta"><span>Rédaction contractuelle</span><span>Bientôt disponible</span></div>
+                <h3>Clauses abusives : ce que change la réforme du droit des contrats</h3>
+                <p>Impact pratique des nouvelles dispositions sur la rédaction et la négociation des contrats d'affaires.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="rdv" id="contact" data-navbg="rgba(240, 235, 226, 0.97)">
+    <div class="rdv-inner">
+        <div>
+            <p class="kicker reveal">04 — Rendez-vous</p>
+            <h2 class="split">Prendre <em>rendez-vous</em>.</h2>
+            <p class="rdv-intro reveal">N'hésitez pas à me contacter pour toute question relative à un litige civil ou commercial, un besoin en rédaction contractuelle, la protection de vos créations ou l'accompagnement juridique de votre entreprise.</p>
+            <dl class="rdv-info reveal">
+                <div><dt>Cabinet</dt><dd>14 rue de la Charité, 69002 Lyon</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:sarah.mostfa@avocat.fr">sarah.mostfa@avocat.fr</a></dd></div>
+            </dl>
+        </div>
+
+        <div class="reveal" style="--d:150ms">
+            <form class="form" id="rdvForm" novalidate>
+                <div class="form-row">
+                    <div class="field"><input type="text" id="nom" name="nom" placeholder=" " autocomplete="family-name" required><label for="nom">Nom</label></div>
+                    <div class="field"><input type="text" id="prenom" name="prenom" placeholder=" " autocomplete="given-name" required><label for="prenom">Prénom</label></div>
+                </div>
+                <div class="form-row">
+                    <div class="field"><input type="email" id="email" name="email" placeholder=" " autocomplete="email" required><label for="email">Email</label></div>
+                    <div class="field"><input type="tel" id="telephone" name="telephone" placeholder=" " autocomplete="tel"><label for="telephone">Téléphone (facultatif)</label></div>
+                </div>
+                <div class="field select">
+                    <select id="domaine" name="domaine">
+                        <option>Contentieux civil</option>
+                        <option>Contentieux commercial</option>
+                        <option>Conseil juridique</option>
+                        <option>Autre demande</option>
+                    </select>
+                    <label for="domaine">Votre demande concerne</label>
+                </div>
+                <div class="field"><textarea id="message" name="message" placeholder=" " required></textarea><label for="message">Votre message</label></div>
+                <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" required><span>J'accepte que les informations saisies soient utilisées pour me recontacter au sujet de ma demande.</span></label>
+                <div class="form-foot">
+                    <button type="submit" class="submit"><span>Envoyer ma demande</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></button>
+                    <span class="form-note" id="formNote">Les champs sans mention sont obligatoires.</span>
+                </div>
+            </form>
+            <div class="form-done" role="status">
+                <p>Merci, <em>à très vite</em>.</p>
+                <p>Maquette : ce formulaire n'envoie pas encore de message. L'envoi réel sera branché au moment de la mise en ligne.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <a href="#top" class="logo">S<em>M</em></a>
+            <p>Sarah Mostfa<br>Avocate au Barreau de Lyon</p>
+        </div>
+        <div>
+            <h4>Cabinet</h4>
+            <p>14 rue de la Charité<br>69002 Lyon<br><a href="mailto:sarah.mostfa@avocat.fr">sarah.mostfa@avocat.fr</a></p>
+        </div>
+        <div>
+            <h4>Informations</h4>
+            <p>SIRET 938 764 537 00016<br>TVA FR85938764537</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Sarah Mostfa</span>
+        <nav aria-label="Informations légales">
+            <a href="#top">Mentions légales</a>
+            <a href="#top">Politique de confidentialité</a>
+            <a href="#top">Haut de page ↑</a>
+        </nav>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+    var root = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Défilement fluide
+    var lenis = null;
+    if (!reduce && window.Lenis) {
+        lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+        (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+    function scrollToEl(target) {
+        if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : -70 });
+        else if (target === 0) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var id = a.getAttribute('href');
+            var t = id === '#top' ? 0 : document.querySelector(id);
+            if (t === null) return;
+            e.preventDefault();
+            scrollToEl(t);
+        });
+    });
+
+    // Haut de page : vidéo et profondeur
+    var current = 'l';
+    var heroEl = document.querySelector('.hv-l');
+    var video = heroEl.querySelector('video');
+    var depthEl = heroEl.querySelector('.depth'), heroCenter = heroEl.querySelector('.center');
+    function restart(el) { el.classList.remove('is-active'); void el.offsetWidth; el.classList.add('is-active'); }
+    var mx = 0, my = 0;
+    function applyDepth() {
+        if (reduce) return;
+        depthEl.style.transform = 'scale(1.06) translate(' + (mx * -2.4).toFixed(2) + '%,' + (my * -2.4 + Math.min(1, window.scrollY / window.innerHeight) * 4).toFixed(2) + '%)';
+        heroCenter.style.transform = 'translate(' + (mx * 10).toFixed(1) + 'px,' + (my * 8).toFixed(1) + 'px)';
+    }
+    window.addEventListener('mousemove', function (e) { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; applyDepth(); });
+    window.addEventListener('scroll', applyDepth, { passive: true });
+    if (video) {
+    var heroVisible = true;
+    function onGesture() { ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(function (ev) { window.removeEventListener(ev, onGesture); }); tryPlay(); }
+    function tryPlay() {
+        if (reduce || !heroVisible) return;
+        var pr = video.play();
+        if (pr && pr.catch) pr.catch(function () {
+            ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(function (ev) { window.addEventListener(ev, onGesture, { passive: true }); });
+        });
+    }
+    var usedImg = false;
+    function imgFallback() {
+        if (usedImg || reduce) return;
+        usedImg = true;
+        var im = document.createElement('img');
+        im.className = 'depth hero-anim';
+        im.alt = '';
+        im.setAttribute('aria-hidden', 'true');
+        im.src = '../assets/videos/amphitheatre.jpg';
+        im.style.transform = video.style.transform;
+        video.pause();
+        video.replaceWith(im);
+        depthEl = im;
+    }
+    var sources = video.querySelectorAll('source');
+    sources[sources.length - 1].addEventListener('error', imgFallback);
+    video.addEventListener('error', imgFallback);
+    setTimeout(function () { if (!usedImg && video.networkState === 3) imgFallback(); }, 4000);
+    if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+    else {
+        new IntersectionObserver(function (en) {
+            heroVisible = en[0].isIntersecting;
+            if (usedImg) return;
+            if (heroVisible) tryPlay(); else video.pause();
+        }).observe(heroEl);
+        tryPlay();
+    }
+    }
+
+    // Ouverture
+    var intro = document.querySelector('.intro');
+    if (!root.classList.contains('no-intro')) {
+        if (lenis) lenis.stop();
+        setTimeout(function () { intro.classList.add('out'); if (lenis) lenis.start(); }, 1400);
+        setTimeout(function () { intro.classList.add('done'); }, 2300);
+        try { sessionStorage.setItem('v3-intro', '1'); } catch (e) {}
+    }
+
+    // Titres révélés mot par mot
+    function splitWords(el) {
+        var frag = document.createDocumentFragment();
+        var k = 0;
+        function wrap(text, tag) {
+            text.split(/(\s+)/).forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+                var w = document.createElement('span'); w.className = 'w';
+                var inner = document.createElement('span'); inner.style.setProperty('--k', k++);
+                if (tag) { var t = document.createElement(tag); t.textContent = part; inner.appendChild(t); }
+                else inner.textContent = part;
+                w.appendChild(inner); frag.appendChild(w);
+            });
+        }
+        Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+            if (n.nodeType === 3) wrap(n.textContent);
+            else if (n.nodeType === 1) wrap(n.textContent, n.tagName.toLowerCase());
+        });
+        el.textContent = '';
+        el.appendChild(frag);
+    }
+    document.querySelectorAll('.split').forEach(splitWords);
+
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal, .split, .pres-frame').forEach(function (el) { io.observe(el); });
+
+    // Menu arrondi : curseur qui glisse au survol et suit la section affichée
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.nav-tab'));
+    var navTabs = document.getElementById('navTabs');
+    var cursor = document.getElementById('navCursor');
+    var activeTab = -1;
+    function showCursor(i) {
+        tabs.forEach(function (t, k) { t.classList.toggle('lit', k === i); });
+        if (i < 0) { cursor.classList.remove('on'); return; }
+        var tr = tabs[i].getBoundingClientRect(), pr = navTabs.getBoundingClientRect();
+        cursor.style.left = (tr.left - pr.left - navTabs.clientLeft) + 'px';
+        cursor.style.width = tr.width + 'px';
+        cursor.classList.add('on');
+    }
+    tabs.forEach(function (t, i) { t.addEventListener('mouseenter', function () { showCursor(i); }); });
+    navTabs.addEventListener('mouseleave', function () { showCursor(activeTab); });
+    // Menu déroulant « Domaines »
+    (function () {
+        var dd = document.getElementById('ddDom'), a = dd.querySelector('.nav-tab'), t;
+        function set(on) { dd.classList.toggle('open', on); a.setAttribute('aria-expanded', on); }
+        dd.addEventListener('mouseenter', function () { clearTimeout(t); set(true); });
+        dd.addEventListener('mouseleave', function () { t = setTimeout(function () { set(false); }, 220); });
+        dd.addEventListener('focusin', function () { set(true); });
+        dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) set(false); });
+        dd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); a.focus(); } });
+        dd.querySelectorAll('.dd-panel a').forEach(function (l) { l.addEventListener('click', function () { set(false); }); });
+    })();
+    var spyTargets = tabs.map(function (t) { return t.dataset.spy ? document.getElementById(t.dataset.spy) : null; });
+    function spy() {
+        var found = -1;
+        spyTargets.forEach(function (sec, i) {
+            if (!sec) return;
+            var r = sec.getBoundingClientRect();
+            if (r.top <= 140 && r.bottom > 140) found = i;
+        });
+        if (found !== activeTab) {
+            activeTab = found;
+            if (!navTabs.matches(':hover')) showCursor(activeTab);
+        }
+    }
+
+    // Domaines : accordéon
+    document.querySelectorAll('.dom-row').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var item = btn.parentElement;
+            var open = !item.classList.contains('open');
+            document.querySelectorAll('.dom-item').forEach(function (it) {
+                it.classList.remove('open');
+                it.querySelector('.dom-row').setAttribute('aria-expanded', 'false');
+            });
+            if (open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+        });
+    });
+
+    // Mot qui change
+    function Rotator(el) {
+        var words = el.dataset.words.split('|');
+        var i = 0;
+        var measure = document.createElement('span'); measure.className = 'measure'; el.appendChild(measure);
+        var current = document.createElement('span'); current.className = 'rw'; current.textContent = words[0]; el.appendChild(current);
+        function widthOf(w) { measure.textContent = w; return measure.getBoundingClientRect().width; }
+        el.style.width = widthOf(words[0]) + 'px';
+        var timer = null;
+        new IntersectionObserver(function (en) {
+            if (en[0].isIntersecting) { if (!timer) timer = setInterval(next, 2400); }
+            else { clearInterval(timer); timer = null; }
+        }, { threshold: 0.6 }).observe(el);
+        function next() {
+            i = (i + 1) % words.length;
+            el.style.width = widthOf(words[i]) + 'px';
+            if (reduce) { current.textContent = words[i]; return; }
+            var old = current;
+            old.classList.add('leave');
+            var neu = document.createElement('span'); neu.className = 'rw enter'; neu.textContent = words[i];
+            el.appendChild(neu);
+            requestAnimationFrame(function () { requestAnimationFrame(function () { neu.classList.remove('enter'); }); });
+            setTimeout(function () { old.remove(); }, 800);
+            current = neu;
+        }
+        window.addEventListener('resize', function () { el.style.width = widthOf(words[i]) + 'px'; });
+    }
+    var startRot = function () { document.querySelectorAll('.rot').forEach(Rotator); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(startRot); else startRot();
+
+    // Formulaire de rendez-vous (maquette, aucun envoi)
+    var form = document.getElementById('rdvForm');
+    var note = document.getElementById('formNote');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var bad = Array.prototype.slice.call(form.querySelectorAll('[required]')).filter(function (f) { return f.type === 'checkbox' ? !f.checked : !f.value.trim() || !f.checkValidity(); });
+        if (bad.length) { note.textContent = 'Merci de compléter : ' + bad.map(function (f) { return (form.querySelector('label[for="' + f.id + '"]') || {}).textContent || f.name; }).join(', ').replace(/J'accepte.*$/, 'votre accord'); note.style.color = '#d4aa9f'; bad[0].focus(); return; }
+        form.classList.add('sent');
+    });
+
+    // Rideau : la présentation monte par-dessus la vidéo ; la barre du menu
+    // n'apparaît qu'une fois une section sous le menu, dans sa couleur
+    var presEl = document.getElementById('presentation'), shadeEl = document.getElementById('shade');
+    var navSecs = document.querySelectorAll('[data-navbg]');
+    function easeC(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function curtain() {
+        var vh = window.innerHeight, y = window.scrollY;
+        if (!reduce) {
+            var ce = easeC(Math.max(0, Math.min(1, y / (vh * 1.4))));
+            var ru = easeC(Math.max(0, Math.min(1, y / (vh * 0.95))));
+            presEl.style.scale = (0.965 + 0.035 * ru).toFixed(4);
+            var r = (1 - ru) * 28;
+            presEl.style.borderRadius = r.toFixed(1) + 'px ' + r.toFixed(1) + 'px 0 0';
+            shadeEl.style.opacity = (0.22 * ce).toFixed(3);
+            heroCenter.style.translate = '0 ' + (-ce * 50).toFixed(1) + 'px';
+            heroCenter.style.opacity = (1 - 0.7 * ce).toFixed(3);
+        }
+        var bg = '';
+        navSecs.forEach(function (sec) { var b = sec.getBoundingClientRect(); if (b.top <= 72 && b.bottom > 72) bg = sec.dataset.navbg; });
+        nav.classList.toggle('scrolled', !!bg);
+        if (bg) nav.style.setProperty('--navbg', bg);
+    }
+
+    // Nav, frise et photo au défilement
+    var nav = document.getElementById('nav');
+    var tl = document.getElementById('timeline');
+    var fill = document.getElementById('tlFill');
+    var items = tl.querySelectorAll('li');
+    var grid = document.getElementById('presGrid');
+    var img = document.getElementById('presPhotoImg');
+    var ticking = false;
+    function update() {
+        ticking = false;
+        var vh = window.innerHeight;
+        curtain();
+        spy();
+        var r = tl.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
+        fill.style.transform = 'scaleY(' + p + ')';
+        items.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top < vh * 0.62); });
+        if (!reduce) {
+            var g = grid.getBoundingClientRect();
+            var pp = (vh - g.top) / (vh + g.height);
+            img.style.transform = 'scale(1.1) translateY(' + ((pp - 0.5) * -6).toFixed(2) + '%)';
+        }
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', function () { showCursor(activeTab); update(); });
+    update();
+})();
+</script>
+</body>
+</html>
