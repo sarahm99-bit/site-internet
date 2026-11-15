@@ -427,8 +427,32 @@
     .tE .submit::before { background: var(--cognac-l); }
     .tE .pres-frame::before { background: var(--brun); }
 
+
+    /* F — Marron glacé × pistache : harmonie de E, fonds chauds de C, vert pistache pour le nom et les domaines */
+    :is(.tF, .tG) body { color: var(--espresso); }
+    :is(.tF, .tG) .statement em, :is(.tF, .tG) .pubs-head h2 em, :is(.tF, .tG) .timeline li.on .tl-year,
+    :is(.tF, .tG) .kicker, :is(.tF, .tG) .tl-title span { color: var(--brun-mid); }
+    :is(.tF, .tG) .kicker::before, :is(.tF, .tG) .tl-fill { background: var(--brun-mid); }
+    :is(.tF, .tG) .timeline li.on::before { background: var(--brun-mid); border-color: var(--brun-mid); }
+    :is(.tF, .tG) .dom .kicker { color: var(--vert); }
+    :is(.tF, .tG) .dom .kicker::before { background: var(--vert); }
+    :is(.tF, .tG) .cta, :is(.tF, .tG) .nav-cta { background: var(--brun); }
+    :is(.tF, .tG) .cta::before { background: var(--espresso); }
+    :is(.tF, .tG) .nav-cta:hover { background: var(--espresso); }
+    :is(.tF, .tG) .nav-tabs, :is(.tF, .tG) .dd-panel { background: var(--taupe); }
+    :is(.tF, .tG) .nav-cursor, :is(.tF, .tG) .dd-panel a:hover { background: var(--espresso); }
+    :is(.tF, .tG) .dom { background: var(--sable); }
+    :is(.tF, .tG) .pres-frame::before { background: var(--brun); }
+    :is(.tF, .tG) .rdv, :is(.tF, .tG) .footer { background: var(--espresso); }
+    .tF .rdv h2 em, .tF .form-done p:first-child em, .tF .field.select label,
+    .tF .field input:focus + label, .tF .field input:not(:placeholder-shown) + label,
+    .tF .field textarea:focus + label, .tF .field textarea:not(:placeholder-shown) + label { color: #e9dcc6; }
+    .tF .submit::before { background: #e9dcc6; }
+    .tF .field input:focus, .tF .field textarea:focus, .tF .field select:focus { border-bottom-color: #e9dcc6; }
+    .tF .rdv-info dt, .tF .rdv .kicker, .tF .footer h4 { color: #cbb89c; }
+
     /* Sélecteur */
-    .tsw { position: fixed; left: 16px; bottom: 16px; z-index: 400; width: 300px; padding: 14px 16px 16px; background: rgba(253, 252, 250, 0.96); border: 1px solid rgba(26, 26, 26, 0.12); border-radius: 16px; box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.35); font-family: var(--sans); color: #1a1a1a; }
+    .tsw { position: fixed; left: 16px; bottom: 16px; z-index: 400; width: 340px; padding: 14px 16px 16px; background: rgba(253, 252, 250, 0.96); border: 1px solid rgba(26, 26, 26, 0.12); border-radius: 16px; box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.35); font-family: var(--sans); color: #1a1a1a; }
     .tsw p.t { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: #777; margin-bottom: 10px; display: flex; justify-content: space-between; }
     .tsw p.t button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
     .tsw .b { display: flex; gap: 6px; }
@@ -1044,7 +1068,9 @@
         ['B', 'B — Sections sombres en marron', 'Rendez-vous et pied de page en espresso au lieu du noir, accents cognac clair, filet de la photo marron. Le reste ne bouge pas.', ['#72785f', '#4a3329', '#2a201b', '#c99b74', '#f0ebe2']],
         ['C', 'C — Ambiance taupe', 'Menu et fonds réchauffés (taupe, sable), texte et sections sombres espresso. Le vert reste la couleur d’accent.', ['#72785f', '#d6c8b8', '#ece3d8', '#2a201b', '#c99b74']],
         ['D', 'D — Cognac', 'Accents cuivrés, en écho aux reflets des cheveux et aux bagues dorées. Boutons verts.', ['#72785f', '#9a6b45', '#c99b74', '#f0ebe2', '#1a1a1a']],
-        ['E', 'E — Marron dominant', 'Boutons, accents et sections sombres en marron ; le vert ne reste qu’en rappel (vidéo, frise).', ['#4a3329', '#6e4c3b', '#d6c8b8', '#2a201b', '#72785f']]
+        ['E', 'E — Marron dominant', 'Boutons, accents et sections sombres en marron ; le vert ne reste qu’en rappel (vidéo, frise).', ['#4a3329', '#6e4c3b', '#d6c8b8', '#2a201b', '#72785f']],
+        ['F', 'F — Marron glacé × pistache', 'L\u2019harmonie de E sur les fonds chauds de C. Le vert pistache reste pour ton nom en haut de page et pour les domaines ; « rendez-vous » en beige clair.', ['#4a3329', '#6e4c3b', '#d6c8b8', '#ece3d8', '#72785f', '#2a201b', '#e9dcc6']],
+        ['G', 'G — Variante rose pâle', 'Comme F, mais « rendez-vous » dans le rose pâle du début.', ['#4a3329', '#6e4c3b', '#d6c8b8', '#ece3d8', '#72785f', '#2a201b', '#d4aa9f']]
     ];
     var root = document.documentElement, box = document.getElementById('tsw'), bar = box.querySelector('.b');
     function set(k) {
@@ -1061,7 +1087,7 @@
         b.addEventListener('click', function () { set(t[0]); }); bar.appendChild(b);
     });
     document.getElementById('tswMin').addEventListener('click', function () { var m = box.classList.toggle('min'); this.textContent = m ? 'détails' : 'réduire'; });
-    set((new URLSearchParams(location.search).get('t') || '0').toUpperCase());
+    set((new URLSearchParams(location.search).get('t') || 'F').toUpperCase());
 })();
 </script>
 </body>

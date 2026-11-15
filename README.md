@@ -4,7 +4,7 @@
 - `index.html` — **version de travail du site** (base : maquette V3, vidéo amphithéâtre). C'est ce fichier qu'on fait évoluer désormais.
 - `domaines/` — pages de chaque domaine (contentieux civil, contentieux commercial, conseil juridique), générées par `domaines/_generateur.py`, vidéos dans `assets/videos/domaines/`
 - `version-portrait/` — copie du site avec le **nouveau portrait** (`assets/photos/portrait-2026.jpg` / `.webp`). En ligne : https://sarahm99-bit.github.io/site-internet/version-portrait/
-  - sélecteur « Touches de marron » en bas à gauche : 5 propositions (A cacao, B sections espresso, C taupe, D cognac, E marron dominant), lien direct avec `?t=A` … `?t=E`
+  - sélecteur « Touches de marron » en bas à gauche : propositions A à E + **F « marron glacé × pistache »** (affichée par défaut) et G (variante rose pâle), lien direct avec `?t=A` … `?t=G`
 - `version-graphique/` — **copie d'essai en DA mid-century / graphisme industriel** (même contenu, palette d'origine + orange brûlé et bordeaux). Générée depuis `index.html` par `version-graphique/_generateur.py` (styles dans `_style.css`) : relancer le script après chaque changement de `index.html`. En ligne : https://sarahm99-bit.github.io/site-internet/version-graphique/
   - `version-graphique/essai-1-affiche.html` — premier essai (plus affiche : orange, bordeaux, couvertures « Pantone »), gardé pour comparaison
 - Aperçu en ligne : activer GitHub Pages (Settings → Pages → Deploy from a branch → `claude/wonderful-lovelace-oohxox`, dossier `/ (root)`), puis ouvrir https://sarahm99-bit.github.io/site-internet/
