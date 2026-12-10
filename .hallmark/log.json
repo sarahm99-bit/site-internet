@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "custom lockup",
+  "theme": "brand",
+  "axes": "mid/high-contrast-serif/chromatic-green",
+  "hero": "lockup, arched portrait inside the name",
+  "nav": "sticky bar, wordmark left, four links, quiet action",
+  "footer": "three columns of facts",
+  "imagery": "owner portraits, owner chess loops",
+  "photos": [],
+  "entry": "version-hallmark/index.html",
+  "fingerprint": "lockup/numeral/switcher/list/form-photo/columns",
+  "sections": [
+   "hero",
+   "presentation 2024",
+   "domaines switcher",
+   "publications list",
+   "rendez-vous",
+   "footer"
+  ],
+  "signature": "arched portrait between Sarah and Mostfa",
+  "waived": [],
+  "prompt": "site d avocate a Lyon, identite marron glace et pistache",
+  "date": "2026-12-10"
+ }
+]
