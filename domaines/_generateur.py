@@ -15,7 +15,7 @@ PAGES={
    num='02', title='Contentieux commercial', design=1, h2='Défendre votre activité.',
    catch="Vous faites face à un différend dans le cadre de vos relations d'affaires.",
    intro="Un litige avec un partenaire, un concurrent ou un associé peut fragiliser votre activité. J'évalue les enjeux et les risques avec vous, puis je défends vos intérêts, par la négociation comme devant les juridictions commerciales.",
-   video='commercial-echecs-bronze',
+   video='civil-echecs-noir-blanc',
    items=["Inexécution, retard ou mauvaise exécution contractuelle","Responsabilité civile délictuelle","Concurrence déloyale et parasitisme","Rupture brutale de relations commerciales","Conflits entre associés","Contrefaçon","Recouvrement de créances"]),
  'conseil-juridique': dict(
    num='03', title='Conseil juridique', design=1, h2='Anticiper plutôt que subir.',
@@ -322,11 +322,3 @@ for key,p in PAGES.items():
     open(OUT+key+'.html','w',encoding='utf-8').write(html)
     print(key, len(html))
 
-# Essais de vidéo pour Contentieux commercial (comparaison avant choix)
-for fichier,vid in [('contentieux-commercial-video-bois','conseil-echecs'),('contentieux-commercial-video-noir-blanc','civil-echecs-noir-blanc')]:
-    key='contentieux-commercial'; p=dict(PAGES[key], video=vid); PAGES['_essai']=p
-    css,cssm,fn=GEN[p['design']]
-    html=HEAD.format(title=p['title'],catch=p['catch'],css=css,css_m=cssm,idx=IDX,ddlinks=''.join(f'<a role="menuitem" href="{k}.html"'+(' class="cur"' if k==key else '')+f'>{PAGES[k]["title"]}</a>' for k in ORDER))+fn('_essai')+tail(key)
-    open(OUT+fichier+'.html','w',encoding='utf-8').write(html.replace('{extra_js}',''))
-    del PAGES['_essai']
-    print(fichier, len(html))
