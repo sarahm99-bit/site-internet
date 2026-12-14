@@ -1036,9 +1036,10 @@
             f.from.style.visibility = p > 0 ? 'hidden' : '';
             f.el.style.display = flying ? 'block' : 'none';
             if (!flying || !f.w) return;
-            var a = textBox(f.from), b = textBox(f.to);
+            // Ligne droite : on vise la position finale (quand la section sera arrivée), pas la position du moment
+            var a = textBox(f.from), b = textBox(f.to), yFin = b.top - top + vh * (1 - 0.72);
             var s = (a.width + (b.width - a.width) * e) / f.w;
-            var x = a.left + (b.left - a.left) * e, y = a.top + (b.top - a.top) * e;
+            var x = a.left + (b.left - a.left) * e, y = a.top + (yFin - a.top) * e;
             f.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
         });
     }

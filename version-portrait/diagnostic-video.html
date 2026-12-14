@@ -27,6 +27,7 @@
     <figure><video id="v3" muted loop playsinline autoplay preload="auto" src="../assets/videos/amphitheatre.mp4"></video><figcaption>3. Vidéo d’origine (non réchauffée)</figcaption><pre id="r3"></pre></figure>
 </div>
 <pre id="nav"></pre>
+<pre id="reseau" style="margin-top:16px;padding:16px;background:#fff;border-radius:12px;">Test de téléchargement en cours…</pre>
 <script>
 (function () {
     var etats = ['rien', 'métadonnées', 'image courante', 'données à venir', 'assez de données'];
@@ -52,6 +53,25 @@
         'Navigateur : ' + navigator.userAgent + '\n' +
         'MP4 H.264 : ' + (t.canPlayType('video/mp4; codecs="avc1.640028"') || 'non') + ' · WebM VP9 : ' + (t.canPlayType('video/webm; codecs="vp9"') || 'non') + '\n' +
         'Économie d’énergie / mouvement réduit : ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'mouvement réduit activé' : 'non');
+
+    // Ce que l'ordinateur reçoit vraiment quand il demande chaque fichier
+    var fichiers = ['../assets/videos/amphitheatre.mp4', '../assets/videos/amphitheatre-latte.mp4', '../assets/videos/amphitheatre-latte.webm', '../assets/videos/amphitheatre-latte.jpg'];
+    var lignes = [];
+    function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(' '); }
+    function nature(buf) {
+        var u = new Uint8Array(buf), t = String.fromCharCode.apply(null, u);
+        if (t.indexOf('ftyp') === 4) return 'une vraie vidéo MP4';
+        if (u[0] === 0x1a && u[1] === 0x45 && u[2] === 0xdf && u[3] === 0xa3) return 'une vraie vidéo WebM';
+        if (u[0] === 0xff && u[1] === 0xd8) return 'une vraie image JPEG';
+        if (/<html|<!doc|<head|<body/i.test(t)) return 'une PAGE WEB au lieu du fichier (filtre, antivirus ou réseau ?)';
+        return 'autre chose';
+    }
+    Promise.all(fichiers.map(function (f) {
+        return fetch(f + '?t=' + Date.now(), { headers: { Range: 'bytes=0-63' }, cache: 'no-store' }).then(function (r) {
+            var type = r.headers.get('content-type'), taille = r.headers.get('content-range') || r.headers.get('content-length');
+            return r.arrayBuffer().then(function (b) { b = b.slice(0, 64); lignes.push(f.split('/').pop() + ' : réponse ' + r.status + ', type ' + type + ', taille ' + taille + '\n   reçu : ' + nature(b) + ' [' + hex(b.slice(0, 12)) + ']'); });
+        }).catch(function (e) { lignes.push(f.split('/').pop() + ' : ÉCHEC du téléchargement (' + e.message + ')'); });
+    })).then(function () { document.getElementById('reseau').textContent = 'Test de téléchargement :\n' + lignes.join('\n'); });
 })();
 </script>
 </body>
