@@ -1,0 +1,44 @@
+# Où on en est (dernière mise à jour : 14 décembre 2026)
+
+## État du site
+- **Version principale** : `version-portrait/index.html`, en ligne sur https://sarahm99-bit.github.io/site-internet/version-portrait/
+  - DA marron glacé × pistache, fonds beige et crème, rendez-vous et pied de page en marron, boutons verts (sauf « Prendre rendez-vous » de la présentation en marron foncé, « Envoyer ma demande » en sable).
+  - Polices : Cormorant Garamond (nom, titres) et Albert Sans (textes).
+  - Vidéo d'accueil qui commence sur les bancs (`assets/videos/amphitheatre-bancs.*`).
+  - Le nom glisse du haut de page jusqu'à la présentation ; « Vous êtes … ? » ; boutons « En savoir plus » vers les pages domaines.
+  - Copies de sauvegarde : `avant-essai.html`, `avant-palette.html`, `avant-typeset.html`. Page d'essai pour les tests : `essai.html`.
+- **Pages domaines** (`domaines/`, générées par `domaines/_generateur.py`) : aux couleurs de la nouvelle version.
+  - Contentieux civil : vidéo du livre ouvert.
+  - Contentieux commercial : vidéo d'échecs noir et blanc.
+  - Conseil juridique : vidéo d'échecs en bois pour l'instant, à remplacer (piste : `propositions site internet/videos-a-garder/reunion-signature-documents.mp4`).
+- **Vérifications** : `node outils/verifier.mjs` avant et après chaque modification (règles dans `CLAUDE.md`).
+
+## En cours : textes du Contentieux commercial
+Décisions de Sarah :
+- **A. Vos relations commerciales** (titre élargi, inclut les clients) :
+  1. Inexécution, retard ou mauvaise exécution d'un contrat
+  2. Rupture brutale de relations commerciales établies
+  3. Impayés, en demande comme en défense (recouvrer une créance ou contester une somme réclamée)
+  - Mentionner fournisseurs, distributeurs, prestataires et clients (professionnels ou consommateurs) dans le paragraphe d'introduction.
+  - « Réclamations de clients » : à confirmer (élément à part ou seulement dans l'introduction).
+- **B. La protection de votre activité** : concurrence déloyale et parasitisme ; contrefaçon.
+- **C. La vie de votre société** :
+  - Conflits entre associés
+  - Contentieux post-acquisition : garantie d'actif et de passif, contestation du prix définitif (et autres idées à proposer, par exemple complément de prix / earn-out, non-concurrence du cédant : à valider par Sarah)
+  - Responsabilité du dirigeant
+  - Retiré : contestation de décisions d'assemblée générale.
+- Retirés de cette page (pour le Contentieux civil) : baux commerciaux, vices cachés, responsabilité civile délictuelle.
+
+À décider :
+- **Phrase sous le titre** : en demande comme en défense, entreprises de toute taille, meilleure issue. Trois propositions faites (aucune encore validée ; ne pas reprendre « de la négociation jusqu'au tribunal », jugé trop niais).
+
+## Prochaines étapes
+1. Valider la phrase sous le titre et la liste finale du Contentieux commercial.
+2. Rédiger un court texte par thème (situation, ce qu'on peut faire, exemple) → corrections de Sarah.
+3. Section « Comment ça se passe » (étapes : analyse, courrier et négociation, procédure, jugement, exécution ; vérifier la mention du tribunal des activités économiques de Lyon).
+4. Même travail pour Contentieux civil, puis Conseil juridique (découpé en sections : Rédaction contractuelle, Propriété intellectuelle avec la formation, Support juridique des entreprises avec les idées notées dans le README).
+5. Mise en page différente pour chaque page domaine (garder le haut de page actuel).
+6. Ensuite : page Honoraires (dans le menu), référencement, rubrique articles.
+
+## À régler plus tard
+- Vidéos qui disparaissent par moments dans Firefox sur le Mac de Sarah (voir README, « Idées en attente »).
