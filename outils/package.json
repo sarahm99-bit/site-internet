@@ -1,0 +1,10 @@
+{
+  "name": "verification-site",
+  "private": true,
+  "description": "Contrôle de non-régression du site : erreurs, liens, débordements et comparaison visuelle avant/après.",
+  "type": "module",
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}

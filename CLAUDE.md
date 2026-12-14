@@ -1,0 +1,19 @@
+# Site de Sarah Mostfa : règles de travail
+
+- La version de référence à faire évoluer est `version-portrait/`. Les autres dossiers `version-*` et les maquettes sont des archives ou des propositions.
+- `PRODUCT.md` décrit le cabinet, les clients et ce qu'il ne faut jamais inventer.
+
+## Vérification obligatoire à chaque modification
+
+1. **Avant de modifier**, lancer `node outils/verifier.mjs`. Il doit afficher « 0 problème(s), 0 capture(s) différente(s) ». Sinon, signaler l'écart à l'utilisatrice avant de toucher à quoi que ce soit.
+2. **Après la modification**, relancer `node outils/verifier.mjs` :
+   - tout « problème » (erreur JavaScript, fichier ou lien cassé, image absente, débordement) est à corriger ;
+   - chaque capture différente indique les zones qui ont bougé. Ouvrir les captures de `outils/resultats/` : seules les zones volontairement modifiées doivent avoir changé, en ordinateur comme en mobile. Toute autre différence est une régression à corriger avant de continuer.
+3. **Regarder le rendu** des zones modifiées, en ordinateur et en mobile, avec les vraies polices quand c'est possible.
+4. Une fois le résultat validé, mettre à jour les références avec `node outils/verifier.mjs --reference` et les committer avec la modification.
+5. **Après le push**, attendre que le déploiement GitHub Pages du commit soit « completed success » avant de donner un lien. En cas d'échec, lire le journal et relancer.
+6. Dire à l'utilisatrice ce qui a été vérifié et ce qui ne l'a pas été (par exemple ce que l'environnement ne peut pas charger).
+
+Pour un changement important, garder une copie de la page d'avant (comme `version-portrait/avant-typeset.html`).
+
+Installation de l'outil dans un nouvel environnement : `cd outils && npm install`. Playwright est déjà installé globalement.
