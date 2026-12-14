@@ -15,7 +15,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -461,6 +461,16 @@
     .js-fly .pres-name > * { visibility: hidden; }
     .js-fly .pres-name.landed > * { visibility: visible; }
     @media (prefers-reduced-motion: reduce) { .js-fly .pres-name > * { visibility: visible; } .fly { display: none !important; } }
+    /* « rendez-vous » en italique ; phrase des domaines plus grasse ; lien vers les pages domaines */
+    .rdv h2 em { font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
+    .dom-phrase, .dom-phrase .rot { font-weight: 700; letter-spacing: -0.032em; word-spacing: -0.05em; }
+    .dom-panel > div { display: flex; flex-direction: column; }
+    .dom-more { align-self: flex-end; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 34px; padding: 11px 20px; border: 1px solid var(--vert); border-radius: 100px; color: var(--vert-dark); font-size: 0.875rem; font-weight: 500; transition: background-color 0.3s, color 0.3s; }
+    .dom-more:hover { background: var(--vert); color: var(--blanc); }
+    .dom-more:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+    .dom-more svg { transition: transform 0.4s var(--ease); }
+    .dom-more:hover svg { transform: translateX(4px); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -617,6 +627,7 @@
                         <li>Contentieux de la consommation</li>
                         <li>Litiges de la construction et malfaçons</li>
                     </ul>
+                    <a class="dom-more" href="../domaines/contentieux-civil.html">En savoir plus<span class="visually-hidden"> sur le contentieux civil</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
                 </div></div>
             </div>
             <div class="dom-item">
@@ -635,6 +646,7 @@
                         <li>Contrefaçon</li>
                         <li>Recouvrement de créances</li>
                     </ul>
+                    <a class="dom-more" href="../domaines/contentieux-commercial.html">En savoir plus<span class="visually-hidden"> sur le contentieux commercial</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
                 </div></div>
             </div>
             <div class="dom-item">
@@ -675,6 +687,7 @@
                             </ul>
                         </div>
                     </div>
+                    <a class="dom-more" href="../domaines/conseil-juridique.html">En savoir plus<span class="visually-hidden"> sur le conseil juridique</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
                 </div></div>
             </div>
         </div>
