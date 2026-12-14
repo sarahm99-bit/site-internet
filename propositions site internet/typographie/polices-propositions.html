@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polices : propositions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=Young+Serif&family=Bodoni+Moda:wght@500;600&family=Gloock&family=Syne:wght@600&family=Italiana&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --vert: #72785f; --vert-dark: #5a6049; --brun: #4a3329; --brun-mid: #6e4c3b; --espresso: #2a201b; --taupe: #d6c8b8; --sable: #ece3d8; --latte: #f6f0e8; --beige-l: #e9dcc6; --ink: #2a201b; }
+    html, body { overflow-x: clip; }
+    body { font-family: 'Albert Sans', sans-serif; background: var(--latte); color: var(--ink); -webkit-font-smoothing: antialiased; padding: 64px 5vw 120px; }
+    .intro h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 12px; }
+    .intro p { max-width: 60ch; line-height: 1.7; color: #5d5047; margin-bottom: 56px; }
+    .prop { margin: 0 auto 96px; max-width: 1200px; border-radius: 18px; overflow: hidden; background: #fdfcfa; box-shadow: 0 30px 60px -40px rgba(42, 32, 27, 0.45); }
+    .prop-head { padding: 28px 40px 24px; background: var(--sable); display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; align-items: baseline; }
+    .lab { font-weight: 600; font-size: 1.15rem; }
+    .pair { color: var(--brun-mid); font-size: 0.95rem; }
+    .desc { grid-column: 1 / -1; color: #5d5047; line-height: 1.6; max-width: 70ch; margin-top: 6px; }
+    .hero { position: relative; height: 420px; background: url("../../assets/videos/amphitheatre-latte.jpg") center / cover; display: grid; place-items: center; text-align: center; }
+    .veil { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(241, 231, 217, 0.9), rgba(241, 231, 217, 0.62) 60%, rgba(238, 226, 210, 0.4)); }
+    .hero-in { position: relative; padding: 0 24px; }
+    .name { font-family: var(--d); font-weight: var(--w); letter-spacing: var(--tr); font-size: clamp(3rem, 7vw, 6.2rem); line-height: 1; color: var(--espresso); }
+    .name span { color: var(--vert-dark); }
+    .sub { margin-top: 18px; font-family: var(--b); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); }
+    .tag { margin-top: 16px; font-family: var(--b); font-size: 0.95rem; color: #4a3f37; }
+    .body { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; padding: 56px 40px; font-family: var(--b); }
+    .statement { font-family: var(--d); font-weight: var(--w); letter-spacing: var(--tr); font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08; text-wrap: balance; }
+    .lead { margin-top: 22px; line-height: 1.7; color: #4a3f37; max-width: 52ch; }
+    .btn { display: inline-flex; margin-top: 26px; padding: 15px 26px; border-radius: 100px; background: var(--brun); color: #fdfcfa; font-size: 0.9rem; text-decoration: none; }
+    .doms { list-style: none; border-top: 1px solid rgba(42, 32, 27, 0.15); align-self: start; }
+    .doms li { display: flex; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(42, 32, 27, 0.15); font-family: var(--d); font-weight: var(--w); letter-spacing: var(--tr); font-size: 1.7rem; }
+    .doms span { font-family: var(--b); font-size: 0.85rem; color: var(--vert-dark); }
+    .dark { background: var(--espresso); color: #fdfcfa; padding: 44px 40px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+    .rdv { font-family: var(--d); font-weight: var(--w); letter-spacing: var(--tr); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; }
+    .rdv span { color: var(--beige-l); }
+    .dark p { font-family: var(--b); color: rgba(253, 252, 250, 0.75); }
+    @media (max-width: 800px) { .body { grid-template-columns: 1fr; padding: 40px 24px; } .prop-head, .dark { padding-inline: 24px; } .hero { height: 340px; } }
+</style>
+</head>
+<body>
+<div class="intro">
+    <h1>Polices : six pistes avec plus de personnalité</h1>
+    <p>Chaque proposition est appliquée aux mêmes morceaux de ton site : le haut de page, une phrase, les domaines, un bouton et la section rendez-vous, dans la DA marron glacé × pistache. Les textes restent en Albert Sans ; seule la police des titres change. Tout en haut, la version actuelle pour comparer.</p>
+</div>
+
+<section class="prop" style="--d:'Cormorant Garamond', serif;--w:500;--tr:-0.012em;--b:'Albert Sans', sans-serif">
+    <header class="prop-head"><p class="lab">Actuel</p><p class="pair">Cormorant Garamond + Albert Sans</p><p class="desc">La version en ligne aujourd'hui : élégante, mais très classique.</p></header>
+    <div class="hero">
+        <div class="veil"></div>
+        <div class="hero-in">
+            <h2 class="name">Sarah <span>Mostfa.</span></h2>
+            <p class="sub">Avocate au Barreau de Lyon</p>
+            <p class="tag">Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+        </div>
+    </div>
+    <div class="body">
+        <div>
+            <h3 class="statement">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h3>
+            <p class="lead">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment le 16 décembre 2024 devant la Cour d’appel de Lyon.</p>
+            <a class="btn" href="#">Prendre rendez-vous</a>
+        </div>
+        <ol class="doms">
+            <li><span>01</span>Contentieux civil</li>
+            <li><span>02</span>Contentieux commercial</li>
+            <li><span>03</span>Conseil juridique</li>
+        </ol>
+    </div>
+    <div class="dark"><h3 class="rdv">Prendre <span>rendez-vous</span>.</h3><p>14 rue de la Charité, 69002 Lyon</p></div>
+</section>
+<section class="prop" style="--d:'Marcellus', serif;--w:400;--tr:0;--b:'Albert Sans', sans-serif">
+    <header class="prop-head"><p class="lab">A — Lapidaire</p><p class="pair">Marcellus + Albert Sans</p><p class="desc">Lettres inspirées des inscriptions gravées dans la pierre, comme au fronton d'un palais de justice. Solennel, sobre, très « droit ».</p></header>
+    <div class="hero">
+        <div class="veil"></div>
+        <div class="hero-in">
+            <h2 class="name">Sarah <span>Mostfa.</span></h2>
+            <p class="sub">Avocate au Barreau de Lyon</p>
+            <p class="tag">Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+        </div>
+    </div>
+    <div class="body">
+        <div>
+            <h3 class="statement">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h3>
+            <p class="lead">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment le 16 décembre 2024 devant la Cour d’appel de Lyon.</p>
+            <a class="btn" href="#">Prendre rendez-vous</a>
+        </div>
+        <ol class="doms">
+            <li><span>01</span>Contentieux civil</li>
+            <li><span>02</span>Contentieux commercial</li>
+            <li><span>03</span>Conseil juridique</li>
+        </ol>
+    </div>
+    <div class="dark"><h3 class="rdv">Prendre <span>rendez-vous</span>.</h3><p>14 rue de la Charité, 69002 Lyon</p></div>
+</section>
+<section class="prop" style="--d:'Young Serif', serif;--w:400;--tr:-0.02em;--b:'Albert Sans', sans-serif">
+    <header class="prop-head"><p class="lab">B — Mid-century chaleureux</p><p class="pair">Young Serif + Albert Sans</p><p class="desc">Une serif ronde et généreuse des années 50-60, en écho au marron glacé. Plus chaleureux et plus personnel, sans perdre le sérieux.</p></header>
+    <div class="hero">
+        <div class="veil"></div>
+        <div class="hero-in">
+            <h2 class="name">Sarah <span>Mostfa.</span></h2>
+            <p class="sub">Avocate au Barreau de Lyon</p>
+            <p class="tag">Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+        </div>
+    </div>
+    <div class="body">
+        <div>
+            <h3 class="statement">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h3>
+            <p class="lead">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment le 16 décembre 2024 devant la Cour d’appel de Lyon.</p>
+            <a class="btn" href="#">Prendre rendez-vous</a>
+        </div>
+        <ol class="doms">
+            <li><span>01</span>Contentieux civil</li>
+            <li><span>02</span>Contentieux commercial</li>
+            <li><span>03</span>Conseil juridique</li>
+        </ol>
+    </div>
+    <div class="dark"><h3 class="rdv">Prendre <span>rendez-vous</span>.</h3><p>14 rue de la Charité, 69002 Lyon</p></div>
+</section>
+<section class="prop" style="--d:'Bodoni Moda', serif;--w:500;--tr:-0.02em;--b:'Albert Sans', sans-serif">
+    <header class="prop-head"><p class="lab">C — Couture</p><p class="pair">Bodoni Moda + Albert Sans</p><p class="desc">Très contrasté, pleins épais et déliés très fins, comme une couverture de magazine de mode. Chic et affirmé.</p></header>
+    <div class="hero">
+        <div class="veil"></div>
+        <div class="hero-in">
+            <h2 class="name">Sarah <span>Mostfa.</span></h2>
+            <p class="sub">Avocate au Barreau de Lyon</p>
+            <p class="tag">Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+        </div>
+    </div>
+    <div class="body">
+        <div>
+            <h3 class="statement">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h3>
+            <p class="lead">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment le 16 décembre 2024 devant la Cour d’appel de Lyon.</p>
+            <a class="btn" href="#">Prendre rendez-vous</a>
+        </div>
+        <ol class="doms">
+            <li><span>01</span>Contentieux civil</li>
+            <li><span>02</span>Contentieux commercial</li>
+            <li><span>03</span>Conseil juridique</li>
+        </ol>
+    </div>
+    <div class="dark"><h3 class="rdv">Prendre <span>rendez-vous</span>.</h3><p>14 rue de la Charité, 69002 Lyon</p></div>
+</section>
+<section class="prop" style="--d:'Gloock', serif;--w:400;--tr:-0.02em;--b:'Albert Sans', sans-serif">
+    <header class="prop-head"><p class="lab">D — Affiche</p><p class="pair">Gloock + Albert Sans</p><p class="desc">Une serif d'affiche, épaisse et contrastée. Le nom devient presque un logo. Le plus marqué des six.</p></header>
+    <div class="hero">
+        <div class="veil"></div>
+        <div class="hero-in">
+            <h2 class="name">Sarah <span>Mostfa.</span></h2>
+            <p class="sub">Avocate au Barreau de Lyon</p>
+            <p class="tag">Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+        </div>
+    </div>
+    <div class="body">
+        <div>
+            <h3 class="statement">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h3>
+            <p class="lead">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment le 16 décembre 2024 devant la Cour d’appel de Lyon.</p>
+            <a class="btn" href="#">Prendre rendez-vous</a>
+        </div>
+        <ol class="doms">
+            <li><span>01</span>Contentieux civil</li>
+            <li><span>02</span>Contentieux commercial</li>
+            <li><span>03</span>Conseil juridique</li>
+        </ol>
+    </div>
+    <div class="dark"><h3 class="rdv">Prendre <span>rendez-vous</span>.</h3><p>14 rue de la Charité, 69002 Lyon</p></div>
+</section>
+<section class="prop" style="--d:'Syne', sans-serif;--w:600;--tr:-0.03em;--b:'Albert Sans', sans-serif">
+    <header class="prop-head"><p class="lab">E — Créatif</p><p class="pair">Syne + Albert Sans</p><p class="desc">Une sans-serif moderne et un peu étrange, qu'on voit dans le monde de l'art et du design. Parle aux créateurs et artistes, plus inattendu pour un cabinet.</p></header>
+    <div class="hero">
+        <div class="veil"></div>
+        <div class="hero-in">
+            <h2 class="name">Sarah <span>Mostfa.</span></h2>
+            <p class="sub">Avocate au Barreau de Lyon</p>
+            <p class="tag">Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+        </div>
+    </div>
+    <div class="body">
+        <div>
+            <h3 class="statement">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h3>
+            <p class="lead">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment le 16 décembre 2024 devant la Cour d’appel de Lyon.</p>
+            <a class="btn" href="#">Prendre rendez-vous</a>
+        </div>
+        <ol class="doms">
+            <li><span>01</span>Contentieux civil</li>
+            <li><span>02</span>Contentieux commercial</li>
+            <li><span>03</span>Conseil juridique</li>
+        </ol>
+    </div>
+    <div class="dark"><h3 class="rdv">Prendre <span>rendez-vous</span>.</h3><p>14 rue de la Charité, 69002 Lyon</p></div>
+</section>
+<section class="prop" style="--d:'Italiana', serif;--w:400;--tr:0.01em;--b:'Albert Sans', sans-serif">
+    <header class="prop-head"><p class="lab">F — Mode, fin et aérien</p><p class="pair">Italiana + Albert Sans</p><p class="desc">Des lettres très fines et élancées, façon maison de couture. Très élégant, mais délicat sur les petites tailles : réservé aux grands titres.</p></header>
+    <div class="hero">
+        <div class="veil"></div>
+        <div class="hero-in">
+            <h2 class="name">Sarah <span>Mostfa.</span></h2>
+            <p class="sub">Avocate au Barreau de Lyon</p>
+            <p class="tag">Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
+        </div>
+    </div>
+    <div class="body">
+        <div>
+            <h3 class="statement">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h3>
+            <p class="lead">Formée en droit des affaires en France et au Canada, Maître Sarah Mostfa a prêté serment le 16 décembre 2024 devant la Cour d’appel de Lyon.</p>
+            <a class="btn" href="#">Prendre rendez-vous</a>
+        </div>
+        <ol class="doms">
+            <li><span>01</span>Contentieux civil</li>
+            <li><span>02</span>Contentieux commercial</li>
+            <li><span>03</span>Conseil juridique</li>
+        </ol>
+    </div>
+    <div class="dark"><h3 class="rdv">Prendre <span>rendez-vous</span>.</h3><p>14 rue de la Charité, 69002 Lyon</p></div>
+</section>
+</body>
+</html>
