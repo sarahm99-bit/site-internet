@@ -9,7 +9,7 @@ PAGES={
    num='01', title='Contentieux civil', design=1, h2='Faire valoir vos droits.',
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
    intro="Un différend avec un bailleur, une assurance, un professionnel ou un voisin peut vite devenir lourd à porter. J'analyse votre situation, je recherche une issue amiable lorsqu'elle est possible et, à défaut, je défends vos intérêts devant les juridictions civiles.",
-   video='civil-echecs-noir-blanc',
+   video='civil-livre-ouvert',
    items=["Actions en responsabilité civile","Cautionnements","Baux d'habitation et loyers impayés","Indemnisation par les assurances","Contentieux de la consommation","Litiges de la construction et malfaçons"]),
  'contentieux-commercial': dict(
    num='02', title='Contentieux commercial', design=1, h2='Défendre votre activité.',
@@ -189,7 +189,8 @@ def tail(key):
 '''
 
 # ═════ Design 1 — Partage (vidéo verticale à droite) ═════
-CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; background: var(--fond-1); }
+CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; height: 100svh; min-height: 620px; background: var(--fond-1); }
+    .h1-media video, .h1-media .vposter { position: absolute; inset: 0; }
     .h1-text { display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 140px 6vw 80px 7vw; }
     .h1-text h1 { font-size: clamp(3.4rem, 6.4vw, 6.2rem); }
     .h1-text .num { font-family: var(--serif); font-size: 1.4rem; color: var(--vert); }
@@ -204,7 +205,7 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; min-height:
     .group h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: 1.7rem; padding-bottom: 16px; margin-bottom: 6px; border-bottom: 1px solid rgba(95, 102, 80, 0.3); }
     .group .note { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--fond-1); font-size: 0.9rem; line-height: 1.6; color: var(--noir); }
 '''
-CSS1M='''        .h1wrap { grid-template-columns: 1fr; }
+CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-media { height: 60vh; order: -1; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
@@ -320,3 +321,12 @@ for key,p in PAGES.items():
     html=html.replace('{extra_js}','')
     open(OUT+key+'.html','w',encoding='utf-8').write(html)
     print(key, len(html))
+
+# Essais de vidéo pour Contentieux commercial (comparaison avant choix)
+for fichier,vid in [('contentieux-commercial-video-bois','conseil-echecs'),('contentieux-commercial-video-noir-blanc','civil-echecs-noir-blanc')]:
+    key='contentieux-commercial'; p=dict(PAGES[key], video=vid); PAGES['_essai']=p
+    css,cssm,fn=GEN[p['design']]
+    html=HEAD.format(title=p['title'],catch=p['catch'],css=css,css_m=cssm,idx=IDX,ddlinks=''.join(f'<a role="menuitem" href="{k}.html"'+(' class="cur"' if k==key else '')+f'>{PAGES[k]["title"]}</a>' for k in ORDER))+fn('_essai')+tail(key)
+    open(OUT+fichier+'.html','w',encoding='utf-8').write(html.replace('{extra_js}',''))
+    del PAGES['_essai']
+    print(fichier, len(html))

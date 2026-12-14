@@ -76,7 +76,8 @@
     .others a small { font-family: var(--sans); font-size: 1rem; color: var(--vert); }
     .footer { background: var(--noir); color: rgba(248, 243, 236, 0.7); border-top: 1px solid rgba(248, 243, 236, 0.1); padding: 34px 5vw; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 0.75rem; }
     .footer .logo { color: var(--blanc); font-size: 1.3rem; }
-    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; background: var(--fond-1); }
+    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; height: 100svh; min-height: 620px; background: var(--fond-1); }
+    .h1-media video, .h1-media .vposter { position: absolute; inset: 0; }
     .h1-text { display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 140px 6vw 80px 7vw; }
     .h1-text h1 { font-size: clamp(3.4rem, 6.4vw, 6.2rem); }
     .h1-text .num { font-family: var(--serif); font-size: 1.4rem; color: var(--vert); }
@@ -95,7 +96,7 @@
         .tabs { display: none; }
         .cta-nav { grid-column: 3; }
         .others-grid { grid-template-columns: 1fr; }
-        .h1wrap { grid-template-columns: 1fr; }
+        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-media { height: 60vh; order: -1; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
