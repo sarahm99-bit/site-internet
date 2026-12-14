@@ -15,7 +15,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -370,6 +370,7 @@
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
     }
+
 </style>
 <style>
     /* DA marron glacé × pistache */
@@ -422,6 +423,57 @@
     .cue { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: none; }
     .form-note { font-size: 0.8125rem; }
 
+    /* ══════════ ESSAI : polices, couleurs, fonds ══════════ */
+    /* Deux polices : Cormorant Garamond (nom comme avant, titres plus gras et resserrés) et Albert Sans */
+    .statement, .dom-phrase, .pubs-head h2, .rdv h2, .tl-title h3, .pub h3, .dom-title, .form-done p:first-child { font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; }
+    .rot { font-style: normal; font-weight: 600; }
+    /* Domaines : sans numéros, titre ouvert en noir */
+    .dom-row { grid-template-columns: 1fr 40px; }
+    .dom-services, .dom-groups { padding-left: 0; }
+    .dom-item.open .dom-title { color: var(--noir); }
+    /* Boutons verts partout */
+    .cta, .nav-cta { background: var(--vert); }
+    .cta::before { background: var(--vert-dark); }
+    .submit { background: var(--fond-1); color: var(--noir); }
+    .submit::before { background: var(--blanc); }
+    /* Frise du parcours couleur blazer */
+    .tl-title span, .timeline li.on .tl-year { color: var(--brun); }
+    .tl-fill { background: var(--brun); }
+    .timeline li.on::before { background: var(--brun); border-color: var(--brun); }
+    .pres-frame::before { background: var(--vert); }
+    /* Menu : pastille ton sur ton, quelle que soit la section */
+    .nav-tabs { background: rgba(43, 33, 28, 0.07); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .dd-panel { background: var(--fond-1); box-shadow: 0 10px 30px -12px rgba(43, 33, 28, 0.25); }
+    /* Si la vidéo ne se lance pas, l'image de l'amphithéâtre reste visible */
+    .vid { background: url("../assets/videos/amphitheatre-bancs.jpg") center / cover no-repeat; }
+    /* Fonds : piste 2, rendez-vous et pied de page en marron */
+    :root { --fond-1: #e8dfd1; --fond-2: #f2ece3; --fond-sombre: #2b211c; }
+    .pres, .pubs { background: var(--fond-1); }
+    .dom { background: var(--fond-2); }
+    .rdv, .footer { background: var(--fond-sombre); }
+    .rdv h2 em { color: var(--beige); }
+    /* Le nom glisse du haut de page jusqu'à la présentation */
+    .pres-head { margin-bottom: 70px; }
+    .pn-name { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 4.8vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+    .pn-name em { font-style: normal; font-weight: 600; color: var(--vert-dark); }
+    .pn-sub { margin-top: 16px; font-size: clamp(0.8rem, 1.05vw, 0.95rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); white-space: nowrap; }
+    .fly { position: fixed; left: 0; top: 0; z-index: 90; margin: 0; transform-origin: 0 0; pointer-events: none; display: none; will-change: transform; }
+    .js-fly .pres-name > * { visibility: hidden; }
+    .js-fly .pres-name.landed > * { visibility: visible; }
+    @media (prefers-reduced-motion: reduce) { .js-fly .pres-name > * { visibility: visible; } .fly { display: none !important; } }
+    /* « rendez-vous » en italique ; phrase des domaines plus grasse ; lien vers les pages domaines */
+    .rdv h2 em { font-style: italic; font-weight: 600; font-size: 1.07em; letter-spacing: -0.02em; line-height: 0; }
+    .dom-phrase, .dom-phrase .rot { font-weight: 700; letter-spacing: -0.032em; word-spacing: -0.05em; }
+    .dom-panel > div { display: flex; flex-direction: column; }
+    .dom-more { align-self: flex-end; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 34px; padding: 11px 20px; border: 1px solid var(--vert); border-radius: 100px; color: var(--vert-dark); font-size: 0.875rem; font-weight: 500; transition: background-color 0.3s, color 0.3s; }
+    .dom-more:hover { background: var(--vert); color: var(--blanc); }
+    .dom-more:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+    .dom-more svg { transition: transform 0.4s var(--ease); }
+    .dom-more:hover svg { transform: translateX(4px); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    /* Bouton de la présentation en marron, dans la continuité de la frise */
+    .pres .cta { background: #3a2a22; }
+    .pres .cta::before { background: var(--noir); }
 </style>
 </head>
 <body>
@@ -429,7 +481,7 @@
 <div class="intro" aria-hidden="true">
     <div class="intro-name">
         <span class="mask"><span>Sarah</span></span>
-        <span class="mask"><span><em>Mostfa</em><span style="color:var(--vert)">.</span></span></span>
+        <span class="mask"><span><em>Mostfa</em></span></span>
     </div>
     <div class="intro-line"></div>
 </div>
@@ -461,15 +513,15 @@
 
     <!-- Vidéo amphithéâtre -->
     <section class="hv hv-l vid is-active">
-        <video class="depth" poster="../assets/videos/amphitheatre-latte.jpg?v=2" muted loop playsinline autoplay preload="auto" aria-hidden="true">
-            <source src="../assets/videos/amphitheatre-latte.mp4?v=2" type="video/mp4">
-            <source src="../assets/videos/amphitheatre-latte.webm?v=2" type="video/webm">
+        <video class="depth" poster="../assets/videos/amphitheatre-bancs.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true">
+            <source src="../assets/videos/amphitheatre-bancs.mp4" type="video/mp4">
+            <source src="../assets/videos/amphitheatre-bancs.webm" type="video/webm">
         </video>
         <div class="veil"></div>
         <div class="center">
             <h1 class="name name-c">
                 <span class="mask"><span style="--d:300ms">Sarah</span></span>
-                <span class="mask"><span style="--d:420ms"><em>Mostfa</em><span class="dot">.</span></span></span>
+                <span class="mask"><span style="--d:420ms"><em>Mostfa</em></span></span>
             </h1>
             <p class="sub rise" style="--d:650ms">Avocate au Barreau de Lyon</p>
             <div class="tag rise" style="--d:800ms">
@@ -477,7 +529,6 @@
                 <p>Assure la défense de vos intérêts devant les juridictions civiles et commerciales</p>
             </div>
         </div>
-        <div class="cue-abs"><div class="cue rise" style="--d:1100ms"><span>Découvrir</span><i></i></div></div>
     </section>
   </div>
 </header>
@@ -485,7 +536,7 @@
 <!-- ═════════════════ PRÉSENTATION ═════════════════ -->
 <section class="pres" id="presentation" data-navbg="rgba(248, 243, 236, 0.97)">
     <div class="pres-head">
-        <h2 class="statement split">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h2>
+        <div class="pres-name"><h2 class="pn-name">Sarah <em>Mostfa</em></h2><p class="pn-sub">Avocate au Barreau de Lyon</p></div>
     </div>
 
     <div class="pres-grid" id="presGrid">
@@ -495,7 +546,6 @@
                     <div class="pres-photo-img" id="presPhotoImg" role="img" aria-label="Portrait de Sarah Mostfa"></div>
                 </div>
             </div>
-            <div class="caption"><span>Sarah Mostfa</span><span>Barreau de Lyon</span></div>
         </div>
 
         <div>
@@ -504,7 +554,6 @@
 
             <div class="tl-title reveal">
                 <h3>Parcours</h3>
-                <span>2021 à 2024</span>
             </div>
             <ol class="timeline" id="timeline">
                 <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
@@ -563,12 +612,12 @@
 
 <section class="dom" id="domaines" data-navbg="rgba(239, 231, 220, 0.97)">
     <div class="dom-inner">
-        <h2 class="dom-phrase reveal">Vous êtes <span class="rot" data-words="une entreprise|un particulier|un dirigeant|un créateur|un associé|un artiste"></span>.</h2>
+        <h2 class="dom-phrase reveal">Vous êtes <span class="rot" data-words="une entreprise|un particulier|un dirigeant|un créateur|un associé|un artiste"></span>&nbsp;?</h2>
         <p class="dom-sub reveal" style="--d:120ms">Je vous accompagne dans le développement de vos projets, la résolution de vos litiges et la sécurisation de vos relations contractuelles.</p>
         <div class="dom-list">
             <div class="dom-item open">
                 <button class="dom-row" type="button" aria-expanded="true">
-                    <span class="dom-num">01</span>
+                    
                     <span><span class="dom-title">Contentieux civil</span><span class="dom-catch">Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.</span></span>
                     <span class="dom-plus" aria-hidden="true"></span>
                 </button>
@@ -581,11 +630,12 @@
                         <li>Contentieux de la consommation</li>
                         <li>Litiges de la construction et malfaçons</li>
                     </ul>
+                    <a class="dom-more" href="../domaines/contentieux-civil.html">En savoir plus<span class="visually-hidden"> sur le contentieux civil</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
                 </div></div>
             </div>
             <div class="dom-item">
                 <button class="dom-row" type="button" aria-expanded="false">
-                    <span class="dom-num">02</span>
+                    
                     <span><span class="dom-title">Contentieux commercial</span><span class="dom-catch">Vous faites face à un différend dans le cadre de vos relations d'affaires.</span></span>
                     <span class="dom-plus" aria-hidden="true"></span>
                 </button>
@@ -599,11 +649,12 @@
                         <li>Contrefaçon</li>
                         <li>Recouvrement de créances</li>
                     </ul>
+                    <a class="dom-more" href="../domaines/contentieux-commercial.html">En savoir plus<span class="visually-hidden"> sur le contentieux commercial</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
                 </div></div>
             </div>
             <div class="dom-item">
                 <button class="dom-row" type="button" aria-expanded="false">
-                    <span class="dom-num">03</span>
+                    
                     <span><span class="dom-title">Conseil juridique</span><span class="dom-catch">Vous souhaitez sécuriser vos relations d'affaires, protéger vos créations ou bénéficier d'un appui juridique régulier.</span></span>
                     <span class="dom-plus" aria-hidden="true"></span>
                 </button>
@@ -639,6 +690,7 @@
                             </ul>
                         </div>
                     </div>
+                    <a class="dom-more" href="../domaines/conseil-juridique.html">En savoir plus<span class="visually-hidden"> sur le conseil juridique</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
                 </div></div>
             </div>
         </div>
@@ -677,7 +729,7 @@
     <div class="rdv-inner">
         <div>
             <h2 class="split">Prendre <em>rendez-vous</em>.</h2>
-            <p class="rdv-intro reveal">N'hésitez pas à me contacter pour toute question relative à un litige civil ou commercial, un besoin en rédaction contractuelle, la protection de vos créations ou l'accompagnement juridique de votre entreprise.</p>
+            <p class="rdv-intro reveal">Contactez-moi pour toute question relative à un litige civil ou commercial, un besoin en rédaction contractuelle, la protection de vos créations ou l'accompagnement juridique de votre entreprise.</p>
             <dl class="rdv-info reveal">
                 <div><dt>Cabinet</dt><dd>14 rue de la Charité, 69002 Lyon</dd></div>
                 <div><dt>Email</dt><dd><a href="mailto:sarah.mostfa@avocat.fr">sarah.mostfa@avocat.fr</a></dd></div>
@@ -803,7 +855,7 @@
         im.className = 'depth hero-anim';
         im.alt = '';
         im.setAttribute('aria-hidden', 'true');
-        im.src = '../assets/videos/amphitheatre-latte.jpg?v=2';
+        im.src = '../assets/videos/amphitheatre-bancs.jpg';
         im.style.transform = video.style.transform;
         video.pause();
         video.replaceWith(im);
@@ -927,7 +979,7 @@
         el.style.width = widthOf(words[0]) + 'px';
         var timer = null;
         new IntersectionObserver(function (en) {
-            if (en[0].isIntersecting) { if (!timer) timer = setInterval(next, 2400); }
+            if (en[0].isIntersecting) { if (!timer) timer = setTimeout(function () { next(); timer = setInterval(next, 2400); }, 1500); }
             else { clearInterval(timer); timer = null; }
         }, { threshold: 0.6 }).observe(el);
         function next() {
@@ -945,7 +997,7 @@
         window.addEventListener('resize', function () { el.style.width = widthOf(words[i]) + 'px'; });
     }
     var startRot = function () { document.querySelectorAll('.rot').forEach(Rotator); };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(startRot); else startRot();
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('italic 500 1em "Cormorant Garamond"'), document.fonts.ready]).then(startRot, startRot); else startRot();
 
     // Formulaire de rendez-vous (maquette, aucun envoi)
     var form = document.getElementById('rdvForm');
@@ -975,9 +1027,42 @@
             heroCenter.style.opacity = (1 - 0.7 * ce).toFixed(3);
         }
         var bg = '';
-        navSecs.forEach(function (sec) { var b = sec.getBoundingClientRect(); if (b.top <= 72 && b.bottom > 72) bg = sec.dataset.navbg; });
+        navSecs.forEach(function (sec) { var b = sec.getBoundingClientRect(); if (b.top <= 72 && b.bottom > 72) bg = getComputedStyle(sec.classList.contains('rdv') ? document.querySelector('.pres') : sec).backgroundColor; });
         nav.classList.toggle('scrolled', !!bg);
         if (bg) nav.style.setProperty('--navbg', bg);
+    }
+
+
+    // Le nom et « Avocate au Barreau de Lyon » quittent le haut de page et glissent jusqu'à la présentation
+    var flyBox = document.querySelector('.pres-name');
+    var flights = reduce || !flyBox ? [] : [[heroEl.querySelector('.name'), flyBox.querySelector('.pn-name')], [heroEl.querySelector('.sub'), flyBox.querySelector('.pn-sub')]].map(function (pair) {
+        var c = pair[1].cloneNode(true); c.classList.add('fly'); c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+        return { from: pair[0], to: pair[1], el: c, w: 0 };
+    });
+    if (flights.length) root.classList.add('js-fly');
+    function textBox(el) { var rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); }
+    function measureFly() { flights.forEach(function (f) { f.el.style.display = 'block'; f.el.style.transform = 'none'; f.w = textBox(f.el).width; f.el.style.display = 'none'; }); }
+    function flight() {
+        if (!flights.length) return;
+        var vh = window.innerHeight, top = flyBox.getBoundingClientRect().top;
+        var p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.72)));
+        var e = easeC(p), flying = p > 0 && p < 1;
+        flyBox.classList.toggle('landed', p >= 1);
+        flights.forEach(function (f) {
+            f.from.style.visibility = p > 0 ? 'hidden' : '';
+            f.el.style.display = flying ? 'block' : 'none';
+            if (!flying || !f.w) return;
+            // Ligne droite : on vise la position finale (quand la section sera arrivée), pas la position du moment
+            var a = textBox(f.from), b = textBox(f.to), yFin = b.top - top + vh * (1 - 0.72);
+            var s = (a.width + (b.width - a.width) * e) / f.w;
+            var x = a.left + (b.left - a.left) * e, y = a.top + (yFin - a.top) * e;
+            f.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+        });
+    }
+    if (flights.length) {
+        var startFly = function () { measureFly(); flight(); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(startFly); else startFly();
+        window.addEventListener('resize', startFly);
     }
 
     // Nav, frise et photo au défilement
@@ -992,6 +1077,7 @@
         ticking = false;
         var vh = window.innerHeight;
         curtain();
+        flight();
         spy();
         var r = tl.getBoundingClientRect();
         var p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
