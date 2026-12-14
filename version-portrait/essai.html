@@ -434,8 +434,8 @@
     /* Boutons verts partout */
     .cta, .nav-cta { background: var(--vert); }
     .cta::before { background: var(--vert-dark); }
-    .submit { background: var(--vert); color: var(--blanc); }
-    .submit::before { background: var(--vert-dark); }
+    .submit { background: var(--fond-1); color: var(--noir); }
+    .submit::before { background: var(--blanc); }
     /* Frise du parcours couleur blazer */
     .tl-title span, .timeline li.on .tl-year { color: var(--brun); }
     .tl-fill { background: var(--brun); }
@@ -462,7 +462,7 @@
     .js-fly .pres-name.landed > * { visibility: visible; }
     @media (prefers-reduced-motion: reduce) { .js-fly .pres-name > * { visibility: visible; } .fly { display: none !important; } }
     /* « rendez-vous » en italique ; phrase des domaines plus grasse ; lien vers les pages domaines */
-    .rdv h2 em { font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
+    .rdv h2 em { font-style: italic; font-weight: 600; font-size: 1.07em; letter-spacing: -0.02em; line-height: 0; }
     .dom-phrase, .dom-phrase .rot { font-weight: 700; letter-spacing: -0.032em; word-spacing: -0.05em; }
     .dom-panel > div { display: flex; flex-direction: column; }
     .dom-more { align-self: flex-end; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 34px; padding: 11px 20px; border: 1px solid var(--vert); border-radius: 100px; color: var(--vert-dark); font-size: 0.875rem; font-weight: 500; transition: background-color 0.3s, color 0.3s; }
@@ -472,7 +472,7 @@
     .dom-more:hover svg { transform: translateX(4px); }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* Bouton de la présentation en marron, dans la continuité de la frise */
-    .pres .cta { background: var(--brun); }
+    .pres .cta { background: #3a2a22; }
     .pres .cta::before { background: var(--noir); }
 </style>
 </head>
