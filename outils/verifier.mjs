@@ -123,6 +123,11 @@ async function controler(browser, base, page, ecran) {
   etat.images.forEach((s) => problemes.push('Image qui ne s’affiche pas : ' + s));
   if (etat.deborde > 1) problemes.push(`La page déborde horizontalement de ${etat.deborde} px`);
 
+  // Faire défiler toute la page pour déclencher les textes et images qui apparaissent au défilement
+  await p.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += Math.round(innerHeight * 0.6)) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); }
+  });
+  await p.waitForTimeout(600);
   // Capture pleine page, éléments animés masqués
   await p.evaluate(() => { document.querySelectorAll('video').forEach((v) => { v.pause(); v.currentTime = 0; }); window.scrollTo(0, 0); });
   await p.evaluate(() => document.fonts && document.fonts.ready);

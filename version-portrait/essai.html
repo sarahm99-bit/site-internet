@@ -15,7 +15,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Albert+Sans:wght@300;400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -424,41 +424,34 @@
     .form-note { font-size: 0.8125rem; }
 
     /* ══════════ ESSAI : polices, couleurs, fonds ══════════ */
-    /* Nom et domaines en Gloock ; grands titres en Cormorant plus gras et resserré */
-    .name-c, .intro-name, .logo, .dom-title { font-family: 'Gloock', Georgia, serif; font-weight: 400; }
-    .name-c { letter-spacing: -0.025em; font-size: clamp(3rem, 6.6vw, 6.2rem); }
-    .name em, .intro-name em, .logo em { font-weight: 400; }
-    .dom-title { letter-spacing: -0.01em; }
-    .statement, .dom-phrase, .pubs-head h2, .rdv h2, .tl-title h3, .pub h3, .form-done p:first-child { font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; }
+    /* Deux polices : Cormorant Garamond (nom comme avant, titres plus gras et resserrés) et Albert Sans */
+    .statement, .dom-phrase, .pubs-head h2, .rdv h2, .tl-title h3, .pub h3, .dom-title, .form-done p:first-child { font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; }
     .rot { font-style: italic; font-weight: 500; }
+    /* Domaines : sans numéros, titre ouvert en noir */
     .dom-row { grid-template-columns: 1fr 40px; }
     .dom-services, .dom-groups { padding-left: 0; }
-    /* Moins de marron : boutons, frise et filet de la photo reviennent au vert */
-    .cta { background: var(--vert); }
+    .dom-item.open .dom-title { color: var(--noir); }
+    /* Boutons verts partout */
+    .cta, .nav-cta { background: var(--vert); }
     .cta::before { background: var(--vert-dark); }
-    .kicker, .tl-title span, .timeline li.on .tl-year { color: var(--vert-dark); }
-    .tl-fill { background: var(--vert); }
-    .timeline li.on::before { background: var(--vert); border-color: var(--vert); }
+    .submit { background: var(--vert); color: var(--blanc); }
+    .submit::before { background: var(--vert-dark); }
+    /* Frise du parcours couleur blazer */
+    .tl-title span, .timeline li.on .tl-year { color: var(--brun); }
+    .tl-fill { background: var(--brun); }
+    .timeline li.on::before { background: var(--brun); border-color: var(--brun); }
     .pres-frame::before { background: var(--vert); }
     /* Menu : pastille ton sur ton, quelle que soit la section */
     .nav-tabs { background: rgba(43, 33, 28, 0.07); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .dd-panel { background: var(--fond-1); box-shadow: 0 10px 30px -12px rgba(43, 33, 28, 0.25); }
-    .nav-cta { background: var(--vert); }
     /* Si la vidéo ne se lance pas, l'image de l'amphithéâtre reste visible */
     .vid { background: url("../assets/videos/amphitheatre-latte.jpg?v=2") center / cover no-repeat; }
-    /* Fonds des sections (trois pistes, choix en bas à gauche) */
+    /* Fonds : piste 2, rendez-vous et pied de page en marron */
+    :root { --fond-1: #e8dfd1; --fond-2: #f2ece3; --fond-sombre: #2b211c; }
     .pres, .pubs { background: var(--fond-1); }
     .dom { background: var(--fond-2); }
     .rdv, .footer { background: var(--fond-sombre); }
-    .rdv h2 em { color: var(--accent-sombre); }
-    html, html.f1 { --fond-1: #efe7dc; --fond-2: #e2e4d6; --fond-sombre: #2b211c; --accent-sombre: #b9c39c; }
-    html.f2 { --fond-1: #e8dfd1; --fond-2: #f2ece3; --fond-sombre: #353a2d; --accent-sombre: #c9d1ac; }
-    html.f3 { --fond-1: #f2ece3; --fond-2: #dfe2d2; --fond-sombre: #4d5341; --accent-sombre: #dfe5c4; }
-    .fsw { position: fixed; left: 16px; bottom: 16px; z-index: 400; display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 100px; background: rgba(248, 243, 236, 0.95); box-shadow: 0 10px 30px -14px rgba(43, 33, 28, 0.4); font: 500 0.8125rem 'Albert Sans', sans-serif; color: var(--noir); }
-    .fsw span { padding: 0 6px; }
-    .fsw button { min-width: 36px; height: 32px; border-radius: 100px; border: 1px solid rgba(43, 33, 28, 0.2); background: none; font: inherit; color: inherit; cursor: pointer; }
-    .fsw button[aria-pressed="true"] { background: var(--noir); color: var(--blanc); border-color: var(--noir); }
-    .fsw button:focus-visible { outline: 2px solid var(--vert); outline-offset: 2px; }
+    .rdv h2 em { color: var(--beige); }
 </style>
 </head>
 <body>
@@ -521,7 +514,7 @@
 <!-- ═════════════════ PRÉSENTATION ═════════════════ -->
 <section class="pres" id="presentation" data-navbg="rgba(248, 243, 236, 0.97)">
     <div class="pres-head">
-        <h2 class="statement split">Éclairer vos décisions, puis défendre vos choix.</h2>
+        <h2 class="statement split">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h2>
     </div>
 
     <div class="pres-grid" id="presGrid">
@@ -979,7 +972,7 @@
         window.addEventListener('resize', function () { el.style.width = widthOf(words[i]) + 'px'; });
     }
     var startRot = function () { document.querySelectorAll('.rot').forEach(Rotator); };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(startRot); else startRot();
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('italic 500 1em "Cormorant Garamond"'), document.fonts.ready]).then(startRot, startRot); else startRot();
 
     // Formulaire de rendez-vous (maquette, aucun envoi)
     var form = document.getElementById('rdvForm');
@@ -1043,14 +1036,5 @@
 })();
 </script>
 
-<div class="fsw" role="group" aria-label="Fonds des sections"><span>Fonds</span><button type="button" data-f="f1">1</button><button type="button" data-f="f2">2</button><button type="button" data-f="f3">3</button></div>
-<script>
-(function () {
-    var root = document.documentElement, bts = document.querySelectorAll('.fsw button');
-    function set(f) { root.classList.remove('f1', 'f2', 'f3'); root.classList.add(f); bts.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f); }); try { history.replaceState(null, '', '?fond=' + f.slice(1)); } catch (e) {} window.dispatchEvent(new Event('scroll')); }
-    bts.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.f); }); });
-    set('f' + ((new URLSearchParams(location.search).get('fond') || '1').replace(/[^123]/g, '') || '1'));
-})();
-</script>
 </body>
 </html>
