@@ -2,7 +2,7 @@ import os
 import os
 OUT=os.path.dirname(os.path.abspath(__file__))+'/'
 V='../assets/videos/domaines/'
-IDX='../index.html'
+IDX='../version-portrait/index.html'
 
 PAGES={
  'contentieux-civil': dict(
@@ -22,6 +22,7 @@ PAGES={
    catch="Vous souhaitez sécuriser vos relations d'affaires, protéger vos créations ou bénéficier d'un appui juridique régulier.",
    intro="Bien rédiger un contrat, protéger une création, disposer d'un appui juridique au quotidien : le conseil permet d'anticiper les difficultés plutôt que de les subir, et de prendre vos décisions en connaissance de cause.",
    video='conseil-echecs',
+   pi_note="Je me forme régulièrement en propriété intellectuelle : droit des marques, droit d'auteur, procédures de saisie-contrefaçon.",
    groups=[("Rédaction contractuelle",["Négociation et renégociation de contrats","CGV","Contrats commerciaux","Contrats de prestations de service","Contrats fournisseurs","Accords de consortium","Protocoles d'accords transactionnels"]),
            ("Propriété intellectuelle",["Contrats de licence","Cessions de droits d'auteur","Accords de confidentialité et secret des affaires","Consultations sur les moyens de protection de vos créations et projets","Recherches d'antériorité de marques"]),
            ("Support juridique des entreprises",["Service juridique externalisé","Formations juridiques sur mesure pour vos équipes"])]),
@@ -33,53 +34,56 @@ HEAD='''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} — Sarah Mostfa, Avocate au Barreau de Lyon</title>
+<title>{title}, Sarah Mostfa, avocate au Barreau de Lyon</title>
 <meta name="description" content="{catch}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
     *, *::before, *::after {{ margin: 0; padding: 0; box-sizing: border-box; }}
     :root {{
-        --vert: #72785f; --vert-dark: #5a6049; --beige: #d6cdb8; --nacre: #f0ebe2; --noir: #1a1a1a; --blanc: #fdfcfa;
-        --serif: 'Cormorant Garamond', serif; --display: 'Instrument Serif', serif; --sans: 'Inter', sans-serif;
+        /* Même palette que la page principale */
+        --vert: #5f6650; --vert-dark: #4d5341; --beige: #e6dccb; --noir: #2b211c; --blanc: #f8f3ec; --brun: #4a3329; --texte-2: #6b5c51;
+        --fond-1: #e8dfd1; --fond-2: #f2ece3; --nacre: var(--fond-1);
+        --serif: 'Cormorant Garamond', Georgia, serif; --display: 'Cormorant Garamond', Georgia, serif; --sans: 'Albert Sans', system-ui, sans-serif;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }}
-    body {{ font-family: var(--sans); background: var(--blanc); color: var(--noir); -webkit-font-smoothing: antialiased; }}
+    body {{ font-family: var(--sans); background: var(--fond-2); color: var(--noir); -webkit-font-smoothing: antialiased; }}
     a {{ color: inherit; text-decoration: none; }}
 
     .nav {{ position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px 5vw; transition: background-color 0.6s, padding 0.4s; }}
-    .nav.scrolled {{ background: rgba(253, 252, 250, 0.97); padding: 14px 5vw; }}
+    .nav.scrolled {{ background: rgba(242, 236, 227, 0.97); padding: 14px 5vw; }}
     .logo {{ font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.04em; }}
-    .logo em {{ font-style: italic; font-weight: 400; color: var(--vert); }}
-    .tabs {{ display: flex; padding: 4px; background: #d9cfbc; border-radius: 100px; }}
-    .tabs a {{ padding: 10px 22px; border-radius: 100px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.3s, color 0.3s; }}
+    .logo em {{ font-style: normal; font-weight: 600; color: var(--vert); }}
+    .tabs {{ display: flex; padding: 4px; background: rgba(232, 223, 209, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 100px; }}
+    .tabs a {{ padding: 10px 22px; border-radius: 100px; font-size: 0.875rem; letter-spacing: 0.01em; transition: background 0.3s, color 0.3s; }}
     .tabs a:hover, .tabs a.on {{ background: var(--noir); color: var(--blanc); }}
     .dd {{ position: relative; display: flex; }}
     .chev {{ display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.4s var(--ease); }}
     .dd.open .chev {{ transform: translateY(1px) rotate(-135deg); }}
-    .dd-panel {{ position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; min-width: 270px; padding: 6px; background: #d9cfbc; border-radius: 22px; display: grid; gap: 2px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.45s var(--ease); }}
+    .dd-panel {{ position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; min-width: 270px; padding: 6px; background: var(--fond-1); box-shadow: 0 10px 30px -12px rgba(43, 33, 28, 0.25); border-radius: 22px; display: grid; gap: 2px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.45s var(--ease); }}
     .dd-panel::before {{ content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }}
     .dd.open .dd-panel {{ opacity: 1; transform: none; pointer-events: auto; }}
-    .tabs .dd-panel a {{ display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-radius: 100px; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; background: none; color: var(--noir); }}
+    .tabs .dd-panel a {{ display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-radius: 100px; font-size: 0.875rem; letter-spacing: 0.01em; background: none; color: var(--noir); }}
     .tabs .dd-panel a small {{ font-size: 0.62rem; color: var(--vert-dark); }}
     .tabs .dd-panel a:hover, .tabs .dd-panel a.cur {{ background: var(--noir); color: var(--blanc); }}
     .tabs .dd-panel a:hover small, .tabs .dd-panel a.cur small {{ color: var(--beige); }}
-    .cta-nav {{ justify-self: end; padding: 13px 24px; border-radius: 100px; background: var(--vert); color: var(--blanc); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }}
+    .cta-nav {{ justify-self: end; padding: 13px 24px; border-radius: 100px; background: var(--vert); color: var(--blanc); font-size: 0.875rem; letter-spacing: 0.01em; transition: background 0.3s; }}
+    .cta-nav:hover {{ background: var(--vert-dark); }}
 
-    .crumb {{ font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); display: flex; gap: 10px; flex-wrap: wrap; }}
+    .crumb {{ font-size: 0.8125rem; letter-spacing: 0.01em; color: var(--texte-2); display: flex; gap: 10px; flex-wrap: wrap; }}
     .crumb a:hover {{ color: var(--noir); }}
     .crumb span {{ opacity: 0.5; }}
-    h1 {{ font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }}
-    .catch {{ font-family: var(--serif); font-size: clamp(1.3rem, 1.8vw, 1.6rem); line-height: 1.4; }}
-    .intro {{ font-size: 1rem; line-height: 1.9; color: #555; max-width: 34em; }}
-    .tag {{ font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--vert); }}
-    .btn {{ display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 100px; background: var(--vert); color: var(--blanc); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; transition: background 0.3s; }}
+    h1 {{ font-family: var(--display); font-weight: 600; line-height: 1; letter-spacing: -0.028em; word-spacing: -0.06em; }}
+    .catch {{ font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 1.8vw, 1.6rem); line-height: 1.4; letter-spacing: -0.012em; }}
+    .intro {{ font-size: 1rem; line-height: 1.9; color: var(--texte-2); max-width: 34em; }}
+    .tag {{ font-size: 0.8125rem; color: var(--vert-dark); }}
+    .btn {{ display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 100px; background: var(--vert); color: var(--blanc); font-size: 0.875rem; letter-spacing: 0.01em; transition: background 0.3s; }}
     .btn:hover {{ background: var(--vert-dark); }}
     .btn svg {{ transition: transform 0.4s var(--ease); }}
     .btn:hover svg {{ transform: translateX(4px); }}
     .list {{ list-style: none; }}
-    .list li {{ position: relative; padding: 11px 0 11px 22px; font-size: 0.95rem; line-height: 1.55; color: #444; }}
+    .list li {{ position: relative; padding: 11px 0 11px 22px; font-size: 0.95rem; line-height: 1.55; color: var(--texte-2); }}
     .list li::before {{ content: ''; position: absolute; left: 0; top: 22px; width: 10px; height: 1px; background: var(--vert); }}
 
     .reveal {{ opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }}
@@ -90,16 +94,18 @@ HEAD='''<!DOCTYPE html>
     video, .vposter {{ display: block; width: 100%; height: 100%; object-fit: cover; }}
 
     /* Bloc d'appel au rendez-vous et autres domaines (communs) */
-    .callout {{ background: var(--nacre); padding: 110px 5vw; text-align: center; }}
-    .callout p.big {{ font-family: var(--display); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 28px; }}
-    .callout p.big em {{ color: var(--vert); }}
+    .callout {{ background: var(--noir); color: var(--blanc); padding: 110px 5vw; text-align: center; }}
+    .callout p.big {{ font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 28px; }}
+    .callout p.big em {{ font-style: italic; color: var(--beige); }}
+    .callout .btn {{ background: var(--fond-1); color: var(--noir); }}
+    .callout .btn:hover {{ background: var(--blanc); }}
     .others {{ padding: 90px 5vw 100px; max-width: 1200px; margin: 0 auto; }}
-    .others h2 {{ font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--vert-dark); font-weight: 500; margin-bottom: 26px; }}
+    .others h2 {{ font-size: 0.875rem; color: var(--texte-2); font-weight: 500; margin-bottom: 26px; }}
     .others-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }}
-    .others a {{ display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 26px 0; border-top: 1px solid rgba(26, 26, 26, 0.14); font-family: var(--display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); transition: color 0.3s, padding 0.5s var(--ease); }}
+    .others a {{ display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 26px 0; border-top: 1px solid rgba(43, 33, 28, 0.14); font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 2.6vw, 2.2rem); transition: color 0.3s, padding 0.5s var(--ease); }}
     .others a:hover {{ color: var(--vert-dark); padding-left: 10px; }}
-    .others a small {{ font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--vert); }}
-    .footer {{ background: var(--noir); color: rgba(255, 255, 255, 0.55); padding: 34px 5vw; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 0.75rem; }}
+    .others a small {{ font-family: var(--sans); font-size: 1rem; color: var(--vert); }}
+    .footer {{ background: var(--noir); color: rgba(248, 243, 236, 0.7); border-top: 1px solid rgba(248, 243, 236, 0.1); padding: 34px 5vw; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 0.75rem; }}
     .footer .logo {{ color: var(--blanc); font-size: 1.3rem; }}
 {css}
     @media (max-width: 900px) {{
@@ -134,11 +140,12 @@ def crumb(p):
     return f'<p class="crumb"><a href="{IDX}">Accueil</a><span>/</span><a href="{IDX}#domaines">Domaines</a><span>/</span>{p["title"]}</p>'
 def items_html(p):
     if 'groups' in p:
-        return '<div class="groups">'+''.join(f'<div class="group reveal" style="--d:{i*120}ms"><h3>{g}</h3><ul class="list">'+''.join(f'<li>{x}</li>' for x in xs)+'</ul></div>' for i,(g,xs) in enumerate(p['groups']))+'</div>'
+        note=lambda g: f'<p class="note">{p["pi_note"]}</p>' if g=='Propriété intellectuelle' and p.get('pi_note') else ''
+        return '<div class="groups">'+''.join(f'<div class="group reveal" style="--d:{i*120}ms"><h3>{g}</h3><ul class="list">'+''.join(f'<li>{x}</li>' for x in xs)+'</ul>'+note(g)+'</div>' for i,(g,xs) in enumerate(p['groups']))+'</div>'
     return '<ul class="list cols reveal">'+''.join(f'<li>{x}</li>' for x in p['items'])+'</ul>'
 def tail(key):
     p=PAGES[key]
-    others=''.join(f'<a href="{k}.html">{PAGES[k]["title"]}<small>{PAGES[k]["num"]} →</small></a>' for k in ORDER if k!=key)
+    others=''.join(f'<a href="{k}.html">{PAGES[k]["title"]}<small aria-hidden="true">→</small></a>' for k in ORDER if k!=key)
     return f'''
 <section class="callout">
     <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
@@ -148,7 +155,7 @@ def tail(key):
     <h2>Autres domaines d'intervention</h2>
     <div class="others-grid">{others}</div>
 </section>
-<footer class="footer"><a href="{IDX}" class="logo">S<em>M</em></a><span>Sarah Mostfa — Avocate au Barreau de Lyon · 14 rue de la Charité, 69002 Lyon</span></footer>
+<footer class="footer"><a href="{IDX}" class="logo">S<em>M</em></a><span>Sarah Mostfa, avocate au Barreau de Lyon, 14 rue de la Charité, 69002 Lyon</span></footer>
 
 <script>
 (function () {{
@@ -182,19 +189,20 @@ def tail(key):
 '''
 
 # ═════ Design 1 — Partage (vidéo verticale à droite) ═════
-CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; background: var(--nacre); }
+CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; background: var(--fond-1); }
     .h1-text { display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 140px 6vw 80px 7vw; }
     .h1-text h1 { font-size: clamp(3.4rem, 6.4vw, 6.2rem); }
     .h1-text .num { font-family: var(--serif); font-size: 1.4rem; color: var(--vert); }
     .h1-media { position: relative; overflow: hidden; }
-    .h1-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(240, 235, 226, 0.25), transparent 30%); pointer-events: none; }
+    .h1-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.25), transparent 30%); pointer-events: none; }
     .body1 { padding: 120px 7vw 110px; max-width: 1300px; margin: 0 auto; }
     .body1 .lead { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; margin-bottom: 80px; align-items: start; }
-    .body1 .lead h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; }
+    .body1 .lead h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; }
     .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
-    .body1 .list.cols { columns: 2; column-gap: 5vw; border-top: 1px solid rgba(114, 120, 95, 0.3); padding-top: 14px; }
+    .body1 .list.cols { columns: 2; column-gap: 5vw; border-top: 1px solid rgba(95, 102, 80, 0.3); padding-top: 14px; }
     .body1 .list.cols li { break-inside: avoid; }
-    .group h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; padding-bottom: 16px; margin-bottom: 6px; border-bottom: 1px solid rgba(114, 120, 95, 0.3); }
+    .group h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: 1.7rem; padding-bottom: 16px; margin-bottom: 6px; border-bottom: 1px solid rgba(95, 102, 80, 0.3); }
+    .group .note { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--fond-1); font-size: 0.9rem; line-height: 1.6; color: var(--noir); }
 '''
 CSS1M='''        .h1wrap { grid-template-columns: 1fr; }
         .h1-media { height: 60vh; order: -1; }
@@ -308,7 +316,7 @@ def page3(key):
 GEN={1:(CSS1,CSS1M,page1),2:(CSS2,CSS2M,page2),3:(CSS3,CSS3M,page3)}
 for key,p in PAGES.items():
     css,cssm,fn=GEN[p['design']]
-    html=HEAD.format(title=p['title'],catch=p['catch'],css=css,css_m=cssm,idx=IDX,ddlinks=''.join(f'<a role="menuitem" href="{k}.html"'+(' class="cur"' if k==key else '')+f'>{PAGES[k]["title"]}<small>{PAGES[k]["num"]}</small></a>' for k in ORDER))+fn(key)+tail(key).replace('{extra_js}','')
+    html=HEAD.format(title=p['title'],catch=p['catch'],css=css,css_m=cssm,idx=IDX,ddlinks=''.join(f'<a role="menuitem" href="{k}.html"'+(' class="cur"' if k==key else '')+f'>{PAGES[k]["title"]}</a>' for k in ORDER))+fn(key)+tail(key).replace('{extra_js}','')
     html=html.replace('{extra_js}','')
     open(OUT+key+'.html','w',encoding='utf-8').write(html)
     print(key, len(html))
