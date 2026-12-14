@@ -33,6 +33,12 @@
 - `archives/domaines/` — prototypes de mise en page des domaines
 
 ## Idées en attente
+- **Honoraires** (page à créer) : présenter les modes (temps passé, forfait, abonnement, honoraire de résultat) avec ses propres mots, sans afficher de taux horaire (adapté à chaque dossier, particulier ou entreprise). Déontologie : convention d'honoraires écrite obligatoire (loi de 1971, art. 10) ; l'honoraire de résultat ne vient qu'en complément d'un honoraire fixe (pacte de quota litis interdit). Premier rendez-vous gratuit : à décider.
+- **Propriété intellectuelle** : mentionner la formation continue (droit des marques, droit d'auteur, saisie-contrefaçon) sur la page Conseil juridique, ou sur une future page dédiée à la PI (à voir avec le référencement : une page par sous-domaine important).
+- **Analyses et décryptages** : une seule rubrique ; chaque article porte une étiquette visible sous ou au-dessus du titre pour distinguer les analyses de jurisprudence des fiches explicatives (libellés à choisir). Une page par article.
+- **Phrase d'approche** : « Éclairer vos décisions, puis défendre vos choix. » (pont entre conseil et contentieux), testée dans `version-portrait/essai.html`.
+- **Domaines** : présentation plus visuelle que la liste (sans numéros) ; icônes « classiques retravaillées » à dessiner (pistes : ressources en ligne puis retouche, ou Claude Design avec un prompt à préparer). Éviter de trop appuyer le thème des échecs.
+- **Référencement** : nom de domaine propre, fiche Google Business Profile, Google Search Console, titre et description par page, sitemap, données structurées « cabinet d'avocat ».
 - **Moyens d'action** (future section ou page, distincte des domaines) : pré-contentieux (mises en demeure, négociations amiables), référés et procédures d'urgence, procédures d'exécution, saisies-contrefaçon.
 - **SM = « Sur Mesure »** : jouer sur les initiales (mot qui se déplie dans la présentation, signature « SM — sur mesure »).
 - **Section domaines** : tout fermer à l'arrivée, phrase de clôture vers le rendez-vous, lien vers les futures pages dédiées.

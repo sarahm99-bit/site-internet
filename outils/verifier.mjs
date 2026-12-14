@@ -34,6 +34,7 @@ const RES = path.join(ICI, 'resultats');
 // Pages contrôlées : la version de référence, l'accueil et les pages domaines.
 const PAGES = [
   'version-portrait/index.html',
+  'version-portrait/essai.html',
   'index.html',
   'domaines/contentieux-civil.html',
   'domaines/contentieux-commercial.html',
