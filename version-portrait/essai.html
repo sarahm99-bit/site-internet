@@ -426,7 +426,7 @@
     /* ══════════ ESSAI : polices, couleurs, fonds ══════════ */
     /* Deux polices : Cormorant Garamond (nom comme avant, titres plus gras et resserrés) et Albert Sans */
     .statement, .dom-phrase, .pubs-head h2, .rdv h2, .tl-title h3, .pub h3, .dom-title, .form-done p:first-child { font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; }
-    .rot { font-style: italic; font-weight: 500; }
+    .rot { font-style: normal; font-weight: 600; }
     /* Domaines : sans numéros, titre ouvert en noir */
     .dom-row { grid-template-columns: 1fr 40px; }
     .dom-services, .dom-groups { padding-left: 0; }
@@ -452,6 +452,15 @@
     .dom { background: var(--fond-2); }
     .rdv, .footer { background: var(--fond-sombre); }
     .rdv h2 em { color: var(--beige); }
+    /* Le nom glisse du haut de page jusqu'à la présentation */
+    .pres-head { margin-bottom: 70px; }
+    .pn-name { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 4.8vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+    .pn-name em { font-style: normal; font-weight: 600; color: var(--vert-dark); }
+    .pn-sub { margin-top: 16px; font-size: clamp(0.8rem, 1.05vw, 0.95rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); white-space: nowrap; }
+    .fly { position: fixed; left: 0; top: 0; z-index: 90; margin: 0; transform-origin: 0 0; pointer-events: none; display: none; will-change: transform; }
+    .js-fly .pres-name > * { visibility: hidden; }
+    .js-fly .pres-name.landed > * { visibility: visible; }
+    @media (prefers-reduced-motion: reduce) { .js-fly .pres-name > * { visibility: visible; } .fly { display: none !important; } }
 </style>
 </head>
 <body>
@@ -514,7 +523,7 @@
 <!-- ═════════════════ PRÉSENTATION ═════════════════ -->
 <section class="pres" id="presentation" data-navbg="rgba(248, 243, 236, 0.97)">
     <div class="pres-head">
-        <h2 class="statement split">Des stratégies sur mesure, adaptées aux enjeux de chaque situation.</h2>
+        <div class="pres-name"><h2 class="pn-name">Sarah <em>Mostfa</em></h2><p class="pn-sub">Avocate au Barreau de Lyon</p></div>
     </div>
 
     <div class="pres-grid" id="presGrid">
@@ -1007,6 +1016,38 @@
         if (bg) nav.style.setProperty('--navbg', bg);
     }
 
+
+    // Le nom et « Avocate au Barreau de Lyon » quittent le haut de page et glissent jusqu'à la présentation
+    var flyBox = document.querySelector('.pres-name');
+    var flights = reduce || !flyBox ? [] : [[heroEl.querySelector('.name'), flyBox.querySelector('.pn-name')], [heroEl.querySelector('.sub'), flyBox.querySelector('.pn-sub')]].map(function (pair) {
+        var c = pair[1].cloneNode(true); c.classList.add('fly'); c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+        return { from: pair[0], to: pair[1], el: c, w: 0 };
+    });
+    if (flights.length) root.classList.add('js-fly');
+    function textBox(el) { var rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); }
+    function measureFly() { flights.forEach(function (f) { f.el.style.display = 'block'; f.el.style.transform = 'none'; f.w = textBox(f.el).width; f.el.style.display = 'none'; }); }
+    function flight() {
+        if (!flights.length) return;
+        var vh = window.innerHeight, top = flyBox.getBoundingClientRect().top;
+        var p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.72)));
+        var e = easeC(p), flying = p > 0 && p < 1;
+        flyBox.classList.toggle('landed', p >= 1);
+        flights.forEach(function (f) {
+            f.from.style.visibility = p > 0 ? 'hidden' : '';
+            f.el.style.display = flying ? 'block' : 'none';
+            if (!flying || !f.w) return;
+            var a = textBox(f.from), b = textBox(f.to);
+            var s = (a.width + (b.width - a.width) * e) / f.w;
+            var x = a.left + (b.left - a.left) * e, y = a.top + (b.top - a.top) * e;
+            f.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+        });
+    }
+    if (flights.length) {
+        var startFly = function () { measureFly(); flight(); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(startFly); else startFly();
+        window.addEventListener('resize', startFly);
+    }
+
     // Nav, frise et photo au défilement
     var nav = document.getElementById('nav');
     var tl = document.getElementById('timeline');
@@ -1019,6 +1060,7 @@
         ticking = false;
         var vh = window.innerHeight;
         curtain();
+        flight();
         spy();
         var r = tl.getBoundingClientRect();
         var p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
