@@ -30,7 +30,8 @@ Décisions de Sarah :
 - Retirés de cette page (pour le Contentieux civil) : baux commerciaux, vices cachés, responsabilité civile délictuelle.
 
 À décider :
-- **Phrase sous le titre** : en demande comme en défense, entreprises de toute taille, meilleure issue. Trois propositions faites (aucune encore validée ; ne pas reprendre « de la négociation jusqu'au tribunal », jugé trop niais).
+- **Phrase sous le titre** : décidé, on garde « Vous faites face à un différend dans le cadre de vos relations d'affaires. » Les idées « en demande comme en défense » et « entreprises de toute taille » passent dans le paragraphe d'introduction.
+- **Tous les textes de la page** : propositions envoyées le 15 décembre, en attente des corrections de Sarah.
 
 ## Mise en page des pages domaines (à appliquer avec les nouveaux textes)
 - Garder la phrase sous le titre du Contentieux commercial : « Vous faites face à un différend dans le cadre de vos relations d'affaires. »
