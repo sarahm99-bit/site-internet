@@ -16,13 +16,11 @@ PAGES={
    catch="Vous faites face à un différend dans le cadre de vos relations d'affaires.",
    intro="Un litige avec un partenaire, un concurrent ou un associé peut fragiliser votre activité. J'évalue les enjeux et les risques avec vous, puis je défends vos intérêts, par la négociation comme devant les juridictions commerciales.",
    video='civil-echecs-noir-blanc',
-   chapo="Litiges entre entreprises, avec vos clients ou au sein de votre société : voici les principaux dossiers dans lesquels j'interviens, en demande comme en défense, pour les entreprises de toute taille.",
    cards=[
      ("Responsabilité contractuelle", "Elle couvre les litiges nés de l'exécution d'un contrat : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'exécution forcée, une réduction du prix, la résolution du contrat ou des dommages et intérêts."),
      ("Rupture brutale de relations commerciales", "La loi sanctionne le fait de mettre fin, même partiellement, à une relation commerciale établie sans préavis écrit suffisant, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, sous la menace d'une rupture, des conditions manifestement abusives."),
-     ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un courrier d'avocat suffit souvent à débloquer la situation ; à défaut, l'injonction de payer ou le référé-provision permettent d'obtenir plus rapidement une décision. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due."),
+     ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un courrier d'avocat suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : injonction de payer, référé-provision ou action au fond. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due."),
      ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : concurrence déloyale (dénigrement, confusion, désorganisation d'une entreprise), parasitisme, ou encore pratiques restrictives de concurrence, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties."),
-     ("Contrefaçon", "Reproduire ou imiter une marque, une œuvre protégée ou un dessin et modèle sans l'autorisation de son titulaire constitue une contrefaçon. La saisie-contrefaçon, autorisée par le juge, permet de réunir rapidement les preuves de l'atteinte avant d'agir."),
      ("Conflits entre associés", "Désaccord sur la gestion, blocage des décisions, départ d'un associé, valeur de ses parts : un conflit entre associés peut paralyser la société. L'enjeu est de protéger vos droits tout en préservant, quand c'est possible, la continuité de l'entreprise."),
      ("Contentieux post-acquisition de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la garantie d'actif et de passif permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du prix définitif peut aussi donner lieu à contestation."),
      ("Responsabilité du dirigeant", "Le dirigeant d'une société répond des fautes de gestion et des violations de la loi ou des statuts qu'il commet. Sa responsabilité peut être recherchée par la société ou par les associés ; il peut aussi avoir besoin d'être défendu face à de telles mises en cause."),
@@ -38,7 +36,33 @@ PAGES={
            ("Propriété intellectuelle",["Contrats de licence","Cessions de droits d'auteur","Accords de confidentialité et secret des affaires","Consultations sur les moyens de protection de vos créations et projets","Recherches d'antériorité de marques"]),
            ("Support juridique des entreprises",["Service juridique externalisé","Formations juridiques sur mesure pour vos équipes"])]),
 }
-ORDER=['contentieux-civil','contentieux-commercial','conseil-juridique']
+PAGES['propriete-intellectuelle']=dict(
+   num='04', title='Propriété intellectuelle', design=1, video=None,
+   catch="Protéger vos créations, vos marques et vos savoir-faire, et les défendre en cas d'atteinte.",
+   parts=[
+     ("Conseil", [
+       ("Contrats de licence et cessions de droits", "Céder ou concéder des droits d'auteur, une marque ou un logiciel suppose un contrat précis : étendue des droits, territoire, durée, rémunération. En droit d'auteur, chaque droit cédé doit être mentionné distinctement et son domaine d'exploitation délimité."),
+       ("Protection de vos créations et de vos marques", "Dépôt de marque, protection par le droit d'auteur, dessins et modèles : je vous aide à choisir les moyens de protéger vos créations et vos projets, et à vérifier au préalable l'existence de marques antérieures."),
+       ("Confidentialité et secret des affaires", "Avant de partager des informations stratégiques avec un partenaire, un prestataire ou un investisseur, un accord de confidentialité et des clauses adaptées permettent de les protéger."),
+     ]),
+     ("Contentieux", [
+       ("Contrefaçon", "Reproduire ou imiter une marque, une œuvre protégée ou un dessin et modèle sans l'autorisation de son titulaire constitue une contrefaçon. Différentes procédures permettent d'en faire constater les actes, notamment par une saisie-contrefaçon, d'en obtenir la cessation et d'être indemnisé."),
+     ]),
+   ],
+   note="Je me forme régulièrement en propriété intellectuelle : droit des marques, droit d'auteur, procédures de saisie-contrefaçon.")
+ORDER=['contentieux-civil','contentieux-commercial','conseil-juridique','propriete-intellectuelle']
+HONORAIRES=dict(
+   num='', title='Honoraires', design=1, video=None, crumb_simple=True,
+   catch="Des honoraires adaptés à votre situation, convenus avec vous avant toute intervention.",
+   parts=[
+     ("Les modes de rémunération", [
+       ("Au temps passé", "Le temps consacré à votre dossier est facturé selon un taux horaire adapté à votre situation, que vous soyez un particulier ou une entreprise. La convention indique une estimation du temps nécessaire et un budget prévisionnel."),
+       ("Au forfait", "Pour une mission bien délimitée, un montant global est fixé à l'avance. La convention précise ce qu'il comprend et les éventuels frais en sus."),
+       ("Par abonnement", "Pour un accompagnement régulier, un abonnement définit le contenu des prestations, leur durée et leurs modalités."),
+       ("Honoraire de résultat", "En complément d'un honoraire fixe, un honoraire de résultat peut être convenu, versé en cas de succès. Les honoraires ne peuvent en revanche pas dépendre uniquement du résultat."),
+     ]),
+   ],
+   note="Dans tous les cas, une convention d'honoraires écrite est établie avec vous avant toute intervention.")
 
 HEAD='''<!DOCTYPE html>
 <html lang="fr">
@@ -113,7 +137,8 @@ HEAD='''<!DOCTYPE html>
     .callout-link:focus-visible {{ outline: 2px solid var(--beige); outline-offset: 4px; }}
     .others {{ padding: 90px 5vw 100px; max-width: 1200px; margin: 0 auto; }}
     .others h2 {{ font-size: 0.875rem; color: var(--texte-2); font-weight: 500; margin-bottom: 26px; }}
-    .others-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }}
+    .others-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 4vw; }}
+    .others-grid.deux {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
     .others a {{ display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 26px 0; border-top: 1px solid rgba(43, 33, 28, 0.14); font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 2.6vw, 2.2rem); transition: color 0.3s, padding 0.5s var(--ease); }}
     .others a:hover {{ color: var(--vert-dark); padding-left: 10px; }}
     .others a small {{ font-family: var(--sans); font-size: 1rem; color: var(--vert); }}
@@ -123,7 +148,7 @@ HEAD='''<!DOCTYPE html>
     @media (max-width: 900px) {{
         .tabs {{ display: none; }}
         .cta-nav {{ grid-column: 3; }}
-        .others-grid {{ grid-template-columns: 1fr; }}
+        .others-grid, .others-grid.deux {{ grid-template-columns: 1fr; }}
 {css_m}
     }}
     @media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }} }}
@@ -134,8 +159,9 @@ HEAD='''<!DOCTYPE html>
     <a href="{idx}" class="logo">S<em>M</em></a>
     <div class="tabs">
         <a href="{idx}#presentation">Présentation</a>
-        <div class="dd"><a href="{idx}#domaines" class="on" aria-haspopup="true" aria-expanded="false">Domaines<i class="chev"></i></a>
+        <div class="dd"><a href="{idx}#domaines" class="{on_dom}" aria-haspopup="true" aria-expanded="false">Domaines<i class="chev"></i></a>
             <div class="dd-panel" role="menu">{ddlinks}</div></div>
+        <a href="../version-portrait/honoraires.html" class="{on_hon}">Honoraires</a>
         <a href="{idx}#publications">Publications</a>
         <a href="{idx}#contact">Contact</a>
     </div>
@@ -149,19 +175,19 @@ def video(v):
             <source src="{V}{v}.webm" type="video/webm">
         </video>'''
 def crumb(p):
+    if p.get('crumb_simple'): return f'<p class="crumb"><a href="{IDX}">Accueil</a><span>/</span>{p["title"]}</p>'
     return f'<p class="crumb"><a href="{IDX}">Accueil</a><span>/</span><a href="{IDX}#domaines">Domaines</a><span>/</span>{p["title"]}</p>'
 def items_html(p):
     if 'groups' in p:
-        note=lambda g: f'<p class="note">{p["pi_note"]}</p>' if g=='Propriété intellectuelle' and p.get('pi_note') else ''
+        note=lambda g: f'<p class="note">{p["pi_note"]}</p><a class="pi-link" href="propriete-intellectuelle.html">La page Propriété intellectuelle {ARROW}</a>' if g=='Propriété intellectuelle' and p.get('pi_note') else ''
         return '<div class="groups">'+''.join(f'<div class="group reveal" style="--d:{i*120}ms"><h3>{g}</h3><ul class="list">'+''.join(f'<li>{x}</li>' for x in xs)+'</ul>'+note(g)+'</div>' for i,(g,xs) in enumerate(p['groups']))+'</div>'
     return '<ul class="list cols reveal">'+''.join(f'<li>{x}</li>' for x in p['items'])+'</ul>'
 def tail(key):
-    p=PAGES[key]
-    others=''.join(f'<a href="{k}.html">{PAGES[k]["title"]}<small aria-hidden="true">→</small></a>' for k in ORDER if k!=key)
+    others=''.join(f'<a href="../domaines/{k}.html">{PAGES[k]["title"]}<small aria-hidden="true">→</small></a>' for k in ORDER if k!=key)
     return f'''
 <section class="others">
-    <h2>Autres domaines d'intervention</h2>
-    <div class="others-grid">{others}</div>
+    <h2>{'Autres domaines' if key in ORDER else 'Domaines'} d'intervention</h2>
+    <div class="others-grid{' deux' if key not in ORDER else ''}">{others}</div>
 </section>
 <section class="callout">
     <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
@@ -214,6 +240,14 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .card { padding: 34px 36px 36px; border-radius: 18px; background: var(--fond-1); }
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
+    .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .pi-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--vert-dark); font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(95, 102, 80, 0.4); padding-bottom: 3px; }
+    .pi-link:hover { color: var(--noir); border-color: var(--noir); }
+    .h1wrap.solo { grid-template-columns: 1fr; height: auto; min-height: 0; }
+    .h1wrap.solo .h1-text { padding: 170px 7vw 90px; max-width: 1300px; margin: 0 auto; width: 100%; }
+    .part + .part { margin-top: 72px; }
+    .part-title { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 28px; }
+    .note-box { margin-top: 40px; padding: 22px 26px; border-radius: 18px; border: 1px solid rgba(95, 102, 80, 0.35); font-size: 0.95rem; line-height: 1.65; }
     .methode { max-width: 1300px; margin: 0 auto; padding: 20px 7vw 110px; }
     .methode h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 44px; }
     .m-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
@@ -242,8 +276,8 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .body1 .list.cols { columns: 1; }
 '''
 METHODE=[("Analyse du dossier","Contrats, échanges, pièces : nous faisons le point sur vos forces, vos faiblesses et vos options."),
-         ("Recherche d'une solution amiable","Courrier d'avocat, mise en demeure, négociation : un accord peut éviter une procédure longue et coûteuse."),
-         ("Procédure judiciaire","Devant le tribunal compétent, au fond ou en référé lorsque l'urgence le justifie."),
+         ("Recherche d'une solution amiable","Lorsque c'est opportun : courrier d'avocat, mise en demeure, négociation, en vue d'un accord."),
+         ("Procédure judiciaire","Mesures conservatoires (saisie conservatoire, saisie-contrefaçon…), action au fond ou en référé devant le tribunal compétent."),
          ("Exécution des décisions","Faire exécuter la décision obtenue, avec un commissaire de justice si nécessaire.")]
 def methode_html():
     etapes=''.join(f'<li class="reveal" style="--d:{i*110}ms"><span class="m-num" aria-hidden="true">{i+1}</span><h3>{t}</h3><p>{d}</p></li>' for i,(t,d) in enumerate(METHODE))
@@ -251,11 +285,19 @@ def methode_html():
     <h2 class="reveal">Comment se déroule un dossier contentieux</h2>
     <ol class="m-steps">{etapes}</ol>
 </section>'''
+def cartes_html(cards):
+    return '<div class="cards">'+''.join(f'<article class="card reveal" style="--d:{(i%2)*100}ms"><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(cards))+'</div>'
 def corps1(p):
+    if 'parts' in p:
+        parts=''.join(f'<section class="part"><h2 class="part-title reveal">{t}</h2>{cartes_html(c)}</section>' for t,c in p['parts'])
+        note=f'<p class="note-box reveal">{p["note"]}</p>' if p.get('note') else ''
+        return f'''<main class="body1">
+    {parts}
+    {note}
+</main>'''
     if 'cards' in p:
         cartes=''.join(f'<article class="card reveal" style="--d:{(i%2)*100}ms"><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(p['cards']))
         return f'''<main class="body1">
-    <p class="chapo reveal">{p["chapo"]}</p>
     <div class="cards">{cartes}</div>
 </main>
 {methode_html()}'''
@@ -268,13 +310,13 @@ def corps1(p):
 </main>'''
 def page1(key):
     p=PAGES[key]
-    return f'''<header class="h1wrap">
+    return f'''<header class="h1wrap{'' if p.get('video') else ' solo'}">
     <div class="h1-text">
         {crumb(p)}
         <h1><span class="rise"><span>{p["title"]}</span></span></h1>
         <p class="catch reveal" style="--d:300ms">{p["catch"]}</p>
     </div>
-    <div class="h1-media">{video(p["video"])}</div>
+    {f'<div class="h1-media">{video(p["video"])}</div>' if p.get("video") else ''}
 </header>
 {corps1(p)}'''
 
@@ -362,10 +404,15 @@ def page3(key):
 </main>'''
 
 GEN={1:(CSS1,CSS1M,page1),2:(CSS2,CSS2M,page2),3:(CSS3,CSS3M,page3)}
-for key,p in PAGES.items():
+def dd_links(courant):
+    return ''.join(f'<a role="menuitem" href="../domaines/{k}.html"'+(' class="cur"' if k==courant else '')+f'>{PAGES[k]["title"]}</a>' for k in ORDER)
+def ecrire(chemin, key, p, on_dom='on', on_hon=''):
     css,cssm,fn=GEN[p['design']]
-    html=HEAD.format(title=p['title'],catch=p['catch'],css=css,css_m=cssm,idx=IDX,ddlinks=''.join(f'<a role="menuitem" href="{k}.html"'+(' class="cur"' if k==key else '')+f'>{PAGES[k]["title"]}</a>' for k in ORDER))+fn(key)+tail(key).replace('{extra_js}','')
-    html=html.replace('{extra_js}','')
-    open(OUT+key+'.html','w',encoding='utf-8').write(html)
-    print(key, len(html))
-
+    PAGES.setdefault(key, p)
+    html=HEAD.format(title=p['title'],catch=p['catch'],css=css,css_m=cssm,idx=IDX,ddlinks=dd_links(key),on_dom=on_dom,on_hon=on_hon)+fn(key)+tail(key)
+    open(chemin,'w',encoding='utf-8').write(html.replace('{extra_js}',''))
+    print(os.path.relpath(chemin, OUT+'..'), len(html))
+for key in ORDER:
+    ecrire(OUT+key+'.html', key, PAGES[key])
+ecrire(OUT+'../version-portrait/honoraires.html', '_honoraires', HONORAIRES, on_dom='', on_hon='on')
+del PAGES['_honoraires']

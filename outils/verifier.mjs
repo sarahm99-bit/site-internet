@@ -39,13 +39,17 @@ const PAGES = [
   'domaines/contentieux-civil.html',
   'domaines/contentieux-commercial.html',
   'domaines/conseil-juridique.html',
+  'domaines/propriete-intellectuelle.html',
+  'version-portrait/honoraires.html',
 ];
 const ECRANS = [
   { nom: 'ordinateur', width: 1440, height: 900 },
   { nom: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true },
 ];
-const MASQUES = ['video', '.hero-anim', '.rot', '.tsw', '.cue'];
-const SEUIL_PCT = 0.05; // en dessous de 0,05 % de pixels différents, on considère que rien n'a bougé
+// Petits éléments qui bougent tout seuls : masqués. Les vidéos, elles, sont rendues invisibles
+// (l'image fixe derrière reste visible) pour ne pas masquer le menu et le texte posés dessus.
+const MASQUES = ['.rot', '.tsw', '.cue'];
+const SEUIL_PIXELS = 150; // au-delà de 150 pixels différents (quelle que soit la taille de la page), on signale un changement
 
 const args = process.argv.slice(2);
 const modeReference = args.includes('--reference');
@@ -90,7 +94,7 @@ function comparer(refPath, nouv, sections) {
     const touchees = sections.filter((s) => s.bas > y0 && s.haut < y1).map((s) => s.nom);
     (touchees.length ? touchees : [`y ${y0} à ${y1}`]).forEach((z) => zones.add(z));
   }
-  return { pct: (100 * n) / (w * h), hauteur: [a.height, b.height], zones: [...zones], diff: PNG.sync.write(D) };
+  return { n, pct: (100 * n) / (w * h), hauteur: [a.height, b.height], zones: [...zones], diff: PNG.sync.write(D) };
 }
 
 async function controler(browser, base, page, ecran) {
@@ -136,6 +140,7 @@ async function controler(browser, base, page, ecran) {
     const r = e.getBoundingClientRect();
     return { nom: e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''), haut: r.top + scrollY, bas: r.bottom + scrollY };
   }));
+  await p.addStyleTag({ content: 'video { visibility: hidden !important; }' });
   const masques = MASQUES.map((m) => p.locator(m));
   const png = await p.screenshot({ fullPage: true, mask: masques, maskColor: '#888888', animations: 'disabled' });
   await ctx.close();
@@ -164,11 +169,11 @@ for (const page of PAGES.filter((pg) => !filtre || pg.includes(filtre))) {
     if (!fs.existsSync(path.join(REF, f))) { console.log(`? ${titre} : pas encore de référence (lancer avec --reference)`); continue; }
     const c = comparer(path.join(REF, f), png, sections);
     const bougeHauteur = Math.abs(c.hauteur[0] - c.hauteur[1]) > 2;
-    if (c.pct < SEUIL_PCT && !bougeHauteur) { if (!problemes.length) console.log(`✓ ${titre} : identique`); continue; }
+    if (c.n < SEUIL_PIXELS && !bougeHauteur) { if (!problemes.length) console.log(`✓ ${titre} : identique`); continue; }
     changements++;
     fs.writeFileSync(path.join(RES, f), png);
     fs.writeFileSync(path.join(RES, f.replace('.png', '--differences.png')), c.diff);
-    console.log(`≠ ${titre} : ${c.pct.toFixed(2)} % des pixels ont changé` + (bougeHauteur ? `, hauteur ${c.hauteur[0]} → ${c.hauteur[1]} px` : ''));
+    console.log(`≠ ${titre} : ${c.n} pixels (${c.pct.toFixed(2)} %) ont changé` + (bougeHauteur ? `, hauteur ${c.hauteur[0]} → ${c.hauteur[1]} px` : ''));
     if (c.zones.length) console.log('    zones concernées : ' + c.zones.join(', '));
   }
 }

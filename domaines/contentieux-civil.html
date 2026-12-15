@@ -71,7 +71,8 @@
     .callout-link:focus-visible { outline: 2px solid var(--beige); outline-offset: 4px; }
     .others { padding: 90px 5vw 100px; max-width: 1200px; margin: 0 auto; }
     .others h2 { font-size: 0.875rem; color: var(--texte-2); font-weight: 500; margin-bottom: 26px; }
-    .others-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }
+    .others-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 4vw; }
+    .others-grid.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .others a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 26px 0; border-top: 1px solid rgba(43, 33, 28, 0.14); font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 2.6vw, 2.2rem); transition: color 0.3s, padding 0.5s var(--ease); }
     .others a:hover { color: var(--vert-dark); padding-left: 10px; }
     .others a small { font-family: var(--sans); font-size: 1rem; color: var(--vert); }
@@ -90,6 +91,14 @@
     .card { padding: 34px 36px 36px; border-radius: 18px; background: var(--fond-1); }
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
+    .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .pi-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--vert-dark); font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(95, 102, 80, 0.4); padding-bottom: 3px; }
+    .pi-link:hover { color: var(--noir); border-color: var(--noir); }
+    .h1wrap.solo { grid-template-columns: 1fr; height: auto; min-height: 0; }
+    .h1wrap.solo .h1-text { padding: 170px 7vw 90px; max-width: 1300px; margin: 0 auto; width: 100%; }
+    .part + .part { margin-top: 72px; }
+    .part-title { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 28px; }
+    .note-box { margin-top: 40px; padding: 22px 26px; border-radius: 18px; border: 1px solid rgba(95, 102, 80, 0.35); font-size: 0.95rem; line-height: 1.65; }
     .methode { max-width: 1300px; margin: 0 auto; padding: 20px 7vw 110px; }
     .methode h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 44px; }
     .m-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
@@ -109,7 +118,7 @@
     @media (max-width: 900px) {
         .tabs { display: none; }
         .cta-nav { grid-column: 3; }
-        .others-grid { grid-template-columns: 1fr; }
+        .others-grid, .others-grid.deux { grid-template-columns: 1fr; }
         .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-media { height: 60vh; order: -1; }
         .h1-text { padding: 50px 20px; }
@@ -131,7 +140,8 @@
     <div class="tabs">
         <a href="../version-portrait/index.html#presentation">Présentation</a>
         <div class="dd"><a href="../version-portrait/index.html#domaines" class="on" aria-haspopup="true" aria-expanded="false">Domaines<i class="chev"></i></a>
-            <div class="dd-panel" role="menu"><a role="menuitem" href="contentieux-civil.html" class="cur">Contentieux civil</a><a role="menuitem" href="contentieux-commercial.html">Contentieux commercial</a><a role="menuitem" href="conseil-juridique.html">Conseil juridique</a></div></div>
+            <div class="dd-panel" role="menu"><a role="menuitem" href="../domaines/contentieux-civil.html" class="cur">Contentieux civil</a><a role="menuitem" href="../domaines/contentieux-commercial.html">Contentieux commercial</a><a role="menuitem" href="../domaines/conseil-juridique.html">Conseil juridique</a><a role="menuitem" href="../domaines/propriete-intellectuelle.html">Propriété intellectuelle</a></div></div>
+        <a href="../version-portrait/honoraires.html" class="">Honoraires</a>
         <a href="../version-portrait/index.html#publications">Publications</a>
         <a href="../version-portrait/index.html#contact">Contact</a>
     </div>
@@ -157,7 +167,7 @@
 </main>
 <section class="others">
     <h2>Autres domaines d'intervention</h2>
-    <div class="others-grid"><a href="contentieux-commercial.html">Contentieux commercial<small aria-hidden="true">→</small></a><a href="conseil-juridique.html">Conseil juridique<small aria-hidden="true">→</small></a></div>
+    <div class="others-grid"><a href="../domaines/contentieux-commercial.html">Contentieux commercial<small aria-hidden="true">→</small></a><a href="../domaines/conseil-juridique.html">Conseil juridique<small aria-hidden="true">→</small></a><a href="../domaines/propriete-intellectuelle.html">Propriété intellectuelle<small aria-hidden="true">→</small></a></div>
 </section>
 <section class="callout">
     <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>

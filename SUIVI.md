@@ -45,6 +45,14 @@ Décisions de Sarah :
 - Méthode en 4 étapes en bas de page (Analyse du dossier, Recherche d'une solution amiable, Procédure judiciaire, Exécution des décisions), réutilisable pour le Contentieux civil (`methode_html()` dans le générateur).
 - Sur les 3 pages domaines : bouton du haut retiré, « Autres domaines » avant le bloc marron, bloc marron avec un simple lien « Prendre rendez-vous ».
 
+## Fait le 15 décembre (suite)
+- Contentieux commercial : phrase d'intro supprimée ; « Recouvrement de créances » corrigé (parfois ; injonction de payer, référé-provision ou action au fond) ; encadré Contrefaçon déplacé vers la page PI.
+- Méthode en 4 étapes : « Recherche d'une solution amiable » (lorsque c'est opportun) et « Procédure judiciaire » (mesures conservatoires, action au fond ou en référé) corrigées.
+- Nouvelle page **Propriété intellectuelle** (`domaines/propriete-intellectuelle.html`) : parties Conseil et Contentieux, formation de Sarah. Textes provisoires à retravailler. Pas encore de vidéo (haut de page sans image).
+- Nouvelle page **Honoraires** (`version-portrait/honoraires.html`) dans le menu : quatre modes (temps passé, forfait, abonnement, honoraire de résultat), mention de la convention écrite, sans taux. Textes provisoires à retravailler ; premier rendez-vous gratuit non décidé.
+- Menu : « Honoraires » ajouté ; « Propriété intellectuelle » dans la liste Domaines (page principale et pages domaines) ; numéros retirés du menu déroulant.
+- Outil de contrôle amélioré : les vidéos sont cachées au lieu d'être recouvertes (le menu et le texte du haut de page sont maintenant comparés) ; seuil en nombre de pixels (un petit changement n'est plus ignoré). Une fois, un passage a compté une différence de plus que les suivants : à surveiller.
+
 ## Idée de publication
 - « Contester une marque, ou défendre la vôtre » : les voies d'action (observations, opposition, preuve d'usage, nullité, déchéance, INPI ou tribunal), avec délais et articles du Code de la propriété intellectuelle. Inspiré d'un article de confrère : à réécrire entièrement avec les mots de Sarah, et vérifier chaque référence (articles et décisions) avant publication.
 
