@@ -1,4 +1,4 @@
-# Où on en est (dernière mise à jour : 14 décembre 2026)
+# Où on en est (dernière mise à jour : 15 décembre 2026)
 
 ## État du site
 - **Version principale** : `version-portrait/index.html`, en ligne sur https://sarahm99-bit.github.io/site-internet/version-portrait/
@@ -31,6 +31,12 @@ Décisions de Sarah :
 
 À décider :
 - **Phrase sous le titre** : en demande comme en défense, entreprises de toute taille, meilleure issue. Trois propositions faites (aucune encore validée ; ne pas reprendre « de la négociation jusqu'au tribunal », jugé trop niais).
+
+## Mise en page des pages domaines (à appliquer avec les nouveaux textes)
+- Garder la phrase sous le titre du Contentieux commercial : « Vous faites face à un différend dans le cadre de vos relations d'affaires. »
+- Retirer le bouton « Prendre rendez-vous » sous le titre (haut de page) et celui du bloc du bas : le bouton apparaît trop souvent.
+- Fin de page trop lourde (marron / beige / marron) : remonter « Autres domaines d'intervention » au-dessus du bloc « Votre situation appelle… », pour enchaîner le bloc marron et le pied de page.
+- Remplacer « Défendre votre activité. » et son paragraphe (formulation à revoir) : propositions de textes envoyées le 15 décembre.
 
 ## Prochaines étapes
 1. Valider la phrase sous le titre et la liste finale du Contentieux commercial.
