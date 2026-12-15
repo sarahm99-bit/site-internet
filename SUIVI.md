@@ -60,6 +60,8 @@ Décisions de Sarah :
 
 - Mosaïque du Contentieux commercial (version actuelle) : rangées de deux encadrés de même hauteur et titres de même taille ; le premier de chaque rangée est ouvert à l'arrivée, survoler (ou cliquer, ou Tab) l'autre l'élargit et rétracte le premier ; encadrés en verre dépoli sur l'image de la vidéo d'échecs ; tout empilé et ouvert sur mobile.
 
+- Mise à jour : un seul encadré ouvert à la fois sur toute la mosaïque (Responsabilité contractuelle à l'arrivée), rangées fermées en deux encadrés égaux, fond d'échecs retiré, encadrés un peu moins hauts (300 px). Sur les pages domaines, la barre du menu reste transparente au défilement (seuls la pastille et les boutons flottent).
+
 ## Idée de publication
 - « Contester une marque, ou défendre la vôtre » : les voies d'action (observations, opposition, preuve d'usage, nullité, déchéance, INPI ou tribunal), avec délais et articles du Code de la propriété intellectuelle. Inspiré d'un article de confrère : à réécrire entièrement avec les mots de Sarah, et vérifier chaque référence (articles et décisions) avant publication.
 

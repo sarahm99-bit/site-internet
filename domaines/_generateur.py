@@ -87,7 +87,7 @@ HEAD='''<!DOCTYPE html>
     a {{ color: inherit; text-decoration: none; }}
 
     .nav {{ position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px 5vw; transition: background-color 0.6s, padding 0.4s; }}
-    .nav.scrolled {{ background: rgba(242, 236, 227, 0.97); padding: 14px 5vw; }}
+    .nav.scrolled {{ background: transparent; padding: 14px 5vw; }}
     .logo {{ font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.04em; }}
     .logo em {{ font-style: normal; font-weight: 600; color: var(--vert); }}
     .tabs {{ display: flex; padding: 4px; background: rgba(232, 223, 209, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 100px; }}
@@ -212,13 +212,13 @@ def tail(key):
     }});
     var io = new IntersectionObserver(function (en) {{ en.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}); }}, {{ threshold: 0.15 }});
     document.querySelectorAll('.reveal').forEach(function (el) {{ io.observe(el); }});
-    document.querySelectorAll('.m-rang').forEach(function (rang) {{
-        var t = rang.querySelectorAll('.tuile');
+    (function () {{
+        var t = document.querySelectorAll('.mosaique .tuile');
         t.forEach(function (x) {{
             function ouvrir() {{ t.forEach(function (y) {{ y.classList.toggle('ouvert', y === x); }}); }}
             x.addEventListener('mouseenter', ouvrir); x.addEventListener('focus', ouvrir); x.addEventListener('click', ouvrir);
         }});
-    }});
+    }})();
     document.querySelectorAll('video').forEach(function (v) {{
         if (reduce) {{ v.removeAttribute('autoplay'); v.pause(); return; }}
         var pr = v.play(); if (pr && pr.catch) pr.catch(function () {{
@@ -249,11 +249,9 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
     /* Mosaïque : rangées de deux encadrés en verre dépoli sur l'image de la page ; l'un s'ouvre en poussant l'autre */
-    .mosaique { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px; border-radius: 28px; overflow: hidden; isolation: isolate; }
-    .mosaique::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--fond-img) center / cover no-repeat; filter: grayscale(0.2) sepia(0.25); }
-    .mosaique::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(242, 236, 227, 0.42); }
-    .m-rang { display: flex; gap: 18px; min-width: 0; min-height: 340px; }
-    .tuile { flex: 1 1 0; min-width: 0; overflow: hidden; padding: 30px 32px; border-radius: 20px; background: rgba(242, 236, 227, 0.58); border: 1px solid rgba(255, 255, 255, 0.6); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); color: var(--noir); cursor: pointer; outline: none; transition: flex-grow 0.7s var(--ease), background-color 0.4s; }
+    .mosaique { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .m-rang { display: flex; gap: 18px; min-width: 0; min-height: 300px; }
+    .tuile { flex: 1 1 0; min-width: 0; overflow: hidden; padding: 30px 32px; border-radius: 20px; background: rgba(232, 223, 209, 0.7); border: 1px solid rgba(255, 255, 255, 0.55); color: var(--noir); cursor: pointer; outline: none; transition: flex-grow 0.7s var(--ease), background-color 0.4s; }
     .tuile.ouvert { flex-grow: 2.3; cursor: default; }
     .tuile.brun { background: rgba(110, 84, 70, 0.72); border-color: rgba(255, 255, 255, 0.22); color: var(--blanc); }
     .tuile.vert { background: rgba(185, 188, 163, 0.62); }
@@ -296,7 +294,7 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
-        .mosaique { padding: 14px; gap: 14px; }
+        .mosaique { gap: 14px; }
         .m-rang { flex-direction: column; min-height: 0; gap: 14px; }
         .tuile { flex: none; padding: 24px 22px 26px; cursor: default; }
         .tuile .t-corps p, .tuile:not(.ouvert) .t-corps p { width: auto; opacity: 0.88; }
@@ -330,9 +328,9 @@ def corps1(p):
     if p.get('mosaique'):
         tuile=lambda t,d,c,o: f'''<article class="tuile {c}{' ouvert' if o else ''}" tabindex="0"><div class="t-tete"><h3>{t}</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><p>{d}</p></div></article>'''
         cs=p['cards']
-        tuiles=''.join('<div class="m-rang">'+tuile(*cs[i],True)+(tuile(*cs[i+1],False) if i+1<len(cs) else '')+'</div>' for i in range(0,len(cs),2))
+        tuiles=''.join('<div class="m-rang">'+tuile(*cs[i],i==0)+(tuile(*cs[i+1],False) if i+1<len(cs) else '')+'</div>' for i in range(0,len(cs),2))
         return f'''<main class="body1">
-    <div class="mosaique" style="--fond-img: url('{V}{p["video"]}.jpg')">{tuiles}</div>
+    <div class="mosaique">{tuiles}</div>
 </main>
 {methode_html()}'''
     if 'cards' in p:
