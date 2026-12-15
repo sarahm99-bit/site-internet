@@ -66,8 +66,9 @@
     .callout { background: var(--noir); color: var(--blanc); padding: 110px 5vw; text-align: center; }
     .callout p.big { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 28px; }
     .callout p.big em { font-style: italic; color: var(--beige); }
-    .callout .btn { background: var(--fond-1); color: var(--noir); }
-    .callout .btn:hover { background: var(--blanc); }
+    .callout-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid rgba(230, 220, 203, 0.5); color: var(--beige); font-size: 0.95rem; transition: border-color 0.3s, color 0.3s; }
+    .callout-link:hover { color: var(--blanc); border-color: var(--blanc); }
+    .callout-link:focus-visible { outline: 2px solid var(--beige); outline-offset: 4px; }
     .others { padding: 90px 5vw 100px; max-width: 1200px; margin: 0 auto; }
     .others h2 { font-size: 0.875rem; color: var(--texte-2); font-weight: 500; margin-bottom: 26px; }
     .others-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }
@@ -84,6 +85,19 @@
     .h1-media { position: relative; overflow: hidden; }
     .h1-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.25), transparent 30%); pointer-events: none; }
     .body1 { padding: 120px 7vw 110px; max-width: 1300px; margin: 0 auto; }
+    .chapo { max-width: 40em; margin-bottom: 64px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.38; letter-spacing: -0.012em; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { padding: 34px 36px 36px; border-radius: 18px; background: var(--fond-1); }
+    .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
+    .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
+    .methode { max-width: 1300px; margin: 0 auto; padding: 20px 7vw 110px; }
+    .methode h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 44px; }
+    .m-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+    .m-steps li { position: relative; padding-top: 26px; border-top: 1px solid rgba(74, 51, 41, 0.35); }
+    .m-num { position: absolute; top: -15px; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brun); color: var(--blanc); font-size: 0.85rem; font-weight: 600; }
+    .m-steps li:not(:last-child)::after { content: ''; position: absolute; top: -5px; right: -18px; width: 9px; height: 9px; border-top: 1px solid var(--brun); border-right: 1px solid var(--brun); transform: rotate(45deg); }
+    .m-steps h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; font-size: 1.35rem; line-height: 1.15; margin: 6px 0 10px; }
+    .m-steps p { font-size: 0.92rem; line-height: 1.65; color: var(--texte-2); }
     .body1 .lead { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; margin-bottom: 80px; align-items: start; }
     .body1 .lead h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; }
     .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
@@ -100,7 +114,11 @@
         .h1-media { height: 60vh; order: -1; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
-        .body1 .lead, .groups { grid-template-columns: 1fr; }
+        .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .card { padding: 26px 24px 28px; }
+        .methode { padding: 10px 20px 80px; }
+        .m-steps { grid-template-columns: 1fr; gap: 40px; }
+        .m-steps li:not(:last-child)::after { display: none; }
         .body1 .list.cols { columns: 1; }
 
     }
@@ -124,7 +142,6 @@
         <p class="crumb"><a href="../version-portrait/index.html">Accueil</a><span>/</span><a href="../version-portrait/index.html#domaines">Domaines</a><span>/</span>Contentieux commercial</p>
         <h1><span class="rise"><span>Contentieux commercial</span></span></h1>
         <p class="catch reveal" style="--d:300ms">Vous faites face à un différend dans le cadre de vos relations d'affaires.</p>
-        <div class="reveal" style="--d:450ms"><a href="../version-portrait/index.html#contact" class="btn"><span>Prendre rendez-vous</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a></div>
     </div>
     <div class="h1-media"><video muted loop playsinline autoplay preload="auto" poster="../assets/videos/domaines/civil-echecs-noir-blanc.jpg" aria-hidden="true">
             <source src="../assets/videos/domaines/civil-echecs-noir-blanc.mp4" type="video/mp4">
@@ -132,19 +149,20 @@
         </video></div>
 </header>
 <main class="body1">
-    <div class="lead">
-        <h2 class="reveal">Défendre votre activité.</h2>
-        <p class="intro reveal" style="--d:120ms">Un litige avec un partenaire, un concurrent ou un associé peut fragiliser votre activité. J'évalue les enjeux et les risques avec vous, puis je défends vos intérêts, par la négociation comme devant les juridictions commerciales.</p>
-    </div>
-    <ul class="list cols reveal"><li>Inexécution, retard ou mauvaise exécution contractuelle</li><li>Responsabilité civile délictuelle</li><li>Concurrence déloyale et parasitisme</li><li>Rupture brutale de relations commerciales</li><li>Conflits entre associés</li><li>Contrefaçon</li><li>Recouvrement de créances</li></ul>
+    <p class="chapo reveal">Litiges entre entreprises, avec vos clients ou au sein de votre société : voici les principaux dossiers dans lesquels j'interviens, en demande comme en défense, pour les entreprises de toute taille.</p>
+    <div class="cards"><article class="card reveal" style="--d:0ms"><h3>Responsabilité contractuelle</h3><p>Elle couvre les litiges nés de l'exécution d'un contrat : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'exécution forcée, une réduction du prix, la résolution du contrat ou des dommages et intérêts.</p></article><article class="card reveal" style="--d:100ms"><h3>Rupture brutale de relations commerciales</h3><p>La loi sanctionne le fait de mettre fin, même partiellement, à une relation commerciale établie sans préavis écrit suffisant, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, sous la menace d'une rupture, des conditions manifestement abusives.</p></article><article class="card reveal" style="--d:0ms"><h3>Recouvrement de créances</h3><p>Une facture reste impayée malgré les relances. Un courrier d'avocat suffit souvent à débloquer la situation ; à défaut, l'injonction de payer ou le référé-provision permettent d'obtenir plus rapidement une décision. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due.</p></article><article class="card reveal" style="--d:100ms"><h3>Contentieux de la concurrence</h3><p>Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : concurrence déloyale (dénigrement, confusion, désorganisation d'une entreprise), parasitisme, ou encore pratiques restrictives de concurrence, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.</p></article><article class="card reveal" style="--d:0ms"><h3>Contrefaçon</h3><p>Reproduire ou imiter une marque, une œuvre protégée ou un dessin et modèle sans l'autorisation de son titulaire constitue une contrefaçon. La saisie-contrefaçon, autorisée par le juge, permet de réunir rapidement les preuves de l'atteinte avant d'agir.</p></article><article class="card reveal" style="--d:100ms"><h3>Conflits entre associés</h3><p>Désaccord sur la gestion, blocage des décisions, départ d'un associé, valeur de ses parts : un conflit entre associés peut paralyser la société. L'enjeu est de protéger vos droits tout en préservant, quand c'est possible, la continuité de l'entreprise.</p></article><article class="card reveal" style="--d:0ms"><h3>Contentieux post-acquisition de société</h3><p>Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la garantie d'actif et de passif permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du prix définitif peut aussi donner lieu à contestation.</p></article><article class="card reveal" style="--d:100ms"><h3>Responsabilité du dirigeant</h3><p>Le dirigeant d'une société répond des fautes de gestion et des violations de la loi ou des statuts qu'il commet. Sa responsabilité peut être recherchée par la société ou par les associés ; il peut aussi avoir besoin d'être défendu face à de telles mises en cause.</p></article></div>
 </main>
-<section class="callout">
-    <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
-    <a href="../version-portrait/index.html#contact" class="btn reveal" style="--d:120ms"><span>Prendre rendez-vous</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
+<section class="methode">
+    <h2 class="reveal">Comment se déroule un dossier contentieux</h2>
+    <ol class="m-steps"><li class="reveal" style="--d:0ms"><span class="m-num" aria-hidden="true">1</span><h3>Analyse du dossier</h3><p>Contrats, échanges, pièces : nous faisons le point sur vos forces, vos faiblesses et vos options.</p></li><li class="reveal" style="--d:110ms"><span class="m-num" aria-hidden="true">2</span><h3>Recherche d'une solution amiable</h3><p>Courrier d'avocat, mise en demeure, négociation : un accord peut éviter une procédure longue et coûteuse.</p></li><li class="reveal" style="--d:220ms"><span class="m-num" aria-hidden="true">3</span><h3>Procédure judiciaire</h3><p>Devant le tribunal compétent, au fond ou en référé lorsque l'urgence le justifie.</p></li><li class="reveal" style="--d:330ms"><span class="m-num" aria-hidden="true">4</span><h3>Exécution des décisions</h3><p>Faire exécuter la décision obtenue, avec un commissaire de justice si nécessaire.</p></li></ol>
 </section>
 <section class="others">
     <h2>Autres domaines d'intervention</h2>
     <div class="others-grid"><a href="contentieux-civil.html">Contentieux civil<small aria-hidden="true">→</small></a><a href="conseil-juridique.html">Conseil juridique<small aria-hidden="true">→</small></a></div>
+</section>
+<section class="callout">
+    <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
+    <a href="../version-portrait/index.html#contact" class="callout-link reveal" style="--d:120ms">Prendre rendez-vous <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
 </section>
 <footer class="footer"><a href="../version-portrait/index.html" class="logo">S<em>M</em></a><span>Sarah Mostfa, avocate au Barreau de Lyon, 14 rue de la Charité, 69002 Lyon</span></footer>
 

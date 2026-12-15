@@ -16,6 +16,17 @@ PAGES={
    catch="Vous faites face à un différend dans le cadre de vos relations d'affaires.",
    intro="Un litige avec un partenaire, un concurrent ou un associé peut fragiliser votre activité. J'évalue les enjeux et les risques avec vous, puis je défends vos intérêts, par la négociation comme devant les juridictions commerciales.",
    video='civil-echecs-noir-blanc',
+   chapo="Litiges entre entreprises, avec vos clients ou au sein de votre société : voici les principaux dossiers dans lesquels j'interviens, en demande comme en défense, pour les entreprises de toute taille.",
+   cards=[
+     ("Responsabilité contractuelle", "Elle couvre les litiges nés de l'exécution d'un contrat : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'exécution forcée, une réduction du prix, la résolution du contrat ou des dommages et intérêts."),
+     ("Rupture brutale de relations commerciales", "La loi sanctionne le fait de mettre fin, même partiellement, à une relation commerciale établie sans préavis écrit suffisant, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, sous la menace d'une rupture, des conditions manifestement abusives."),
+     ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un courrier d'avocat suffit souvent à débloquer la situation ; à défaut, l'injonction de payer ou le référé-provision permettent d'obtenir plus rapidement une décision. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due."),
+     ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : concurrence déloyale (dénigrement, confusion, désorganisation d'une entreprise), parasitisme, ou encore pratiques restrictives de concurrence, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties."),
+     ("Contrefaçon", "Reproduire ou imiter une marque, une œuvre protégée ou un dessin et modèle sans l'autorisation de son titulaire constitue une contrefaçon. La saisie-contrefaçon, autorisée par le juge, permet de réunir rapidement les preuves de l'atteinte avant d'agir."),
+     ("Conflits entre associés", "Désaccord sur la gestion, blocage des décisions, départ d'un associé, valeur de ses parts : un conflit entre associés peut paralyser la société. L'enjeu est de protéger vos droits tout en préservant, quand c'est possible, la continuité de l'entreprise."),
+     ("Contentieux post-acquisition de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la garantie d'actif et de passif permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du prix définitif peut aussi donner lieu à contestation."),
+     ("Responsabilité du dirigeant", "Le dirigeant d'une société répond des fautes de gestion et des violations de la loi ou des statuts qu'il commet. Sa responsabilité peut être recherchée par la société ou par les associés ; il peut aussi avoir besoin d'être défendu face à de telles mises en cause."),
+   ],
    items=["Inexécution, retard ou mauvaise exécution contractuelle","Responsabilité civile délictuelle","Concurrence déloyale et parasitisme","Rupture brutale de relations commerciales","Conflits entre associés","Contrefaçon","Recouvrement de créances"]),
  'conseil-juridique': dict(
    num='03', title='Conseil juridique', design=1, h2='Anticiper plutôt que subir.',
@@ -97,8 +108,9 @@ HEAD='''<!DOCTYPE html>
     .callout {{ background: var(--noir); color: var(--blanc); padding: 110px 5vw; text-align: center; }}
     .callout p.big {{ font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 28px; }}
     .callout p.big em {{ font-style: italic; color: var(--beige); }}
-    .callout .btn {{ background: var(--fond-1); color: var(--noir); }}
-    .callout .btn:hover {{ background: var(--blanc); }}
+    .callout-link {{ display: inline-flex; align-items: center; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid rgba(230, 220, 203, 0.5); color: var(--beige); font-size: 0.95rem; transition: border-color 0.3s, color 0.3s; }}
+    .callout-link:hover {{ color: var(--blanc); border-color: var(--blanc); }}
+    .callout-link:focus-visible {{ outline: 2px solid var(--beige); outline-offset: 4px; }}
     .others {{ padding: 90px 5vw 100px; max-width: 1200px; margin: 0 auto; }}
     .others h2 {{ font-size: 0.875rem; color: var(--texte-2); font-weight: 500; margin-bottom: 26px; }}
     .others-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }}
@@ -147,13 +159,13 @@ def tail(key):
     p=PAGES[key]
     others=''.join(f'<a href="{k}.html">{PAGES[k]["title"]}<small aria-hidden="true">→</small></a>' for k in ORDER if k!=key)
     return f'''
-<section class="callout">
-    <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
-    <a href="{IDX}#contact" class="btn reveal" style="--d:120ms"><span>Prendre rendez-vous</span>{ARROW}</a>
-</section>
 <section class="others">
     <h2>Autres domaines d'intervention</h2>
     <div class="others-grid">{others}</div>
+</section>
+<section class="callout">
+    <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
+    <a href="{IDX}#contact" class="callout-link reveal" style="--d:120ms">Prendre rendez-vous {ARROW}</a>
 </section>
 <footer class="footer"><a href="{IDX}" class="logo">S<em>M</em></a><span>Sarah Mostfa, avocate au Barreau de Lyon, 14 rue de la Charité, 69002 Lyon</span></footer>
 
@@ -197,6 +209,19 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .h1-media { position: relative; overflow: hidden; }
     .h1-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.25), transparent 30%); pointer-events: none; }
     .body1 { padding: 120px 7vw 110px; max-width: 1300px; margin: 0 auto; }
+    .chapo { max-width: 40em; margin-bottom: 64px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.38; letter-spacing: -0.012em; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { padding: 34px 36px 36px; border-radius: 18px; background: var(--fond-1); }
+    .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
+    .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
+    .methode { max-width: 1300px; margin: 0 auto; padding: 20px 7vw 110px; }
+    .methode h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 44px; }
+    .m-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+    .m-steps li { position: relative; padding-top: 26px; border-top: 1px solid rgba(74, 51, 41, 0.35); }
+    .m-num { position: absolute; top: -15px; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brun); color: var(--blanc); font-size: 0.85rem; font-weight: 600; }
+    .m-steps li:not(:last-child)::after { content: ''; position: absolute; top: -5px; right: -18px; width: 9px; height: 9px; border-top: 1px solid var(--brun); border-right: 1px solid var(--brun); transform: rotate(45deg); }
+    .m-steps h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; font-size: 1.35rem; line-height: 1.15; margin: 6px 0 10px; }
+    .m-steps p { font-size: 0.92rem; line-height: 1.65; color: var(--texte-2); }
     .body1 .lead { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; margin-bottom: 80px; align-items: start; }
     .body1 .lead h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; }
     .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
@@ -209,9 +234,38 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-media { height: 60vh; order: -1; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
-        .body1 .lead, .groups { grid-template-columns: 1fr; }
+        .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .card { padding: 26px 24px 28px; }
+        .methode { padding: 10px 20px 80px; }
+        .m-steps { grid-template-columns: 1fr; gap: 40px; }
+        .m-steps li:not(:last-child)::after { display: none; }
         .body1 .list.cols { columns: 1; }
 '''
+METHODE=[("Analyse du dossier","Contrats, échanges, pièces : nous faisons le point sur vos forces, vos faiblesses et vos options."),
+         ("Recherche d'une solution amiable","Courrier d'avocat, mise en demeure, négociation : un accord peut éviter une procédure longue et coûteuse."),
+         ("Procédure judiciaire","Devant le tribunal compétent, au fond ou en référé lorsque l'urgence le justifie."),
+         ("Exécution des décisions","Faire exécuter la décision obtenue, avec un commissaire de justice si nécessaire.")]
+def methode_html():
+    etapes=''.join(f'<li class="reveal" style="--d:{i*110}ms"><span class="m-num" aria-hidden="true">{i+1}</span><h3>{t}</h3><p>{d}</p></li>' for i,(t,d) in enumerate(METHODE))
+    return f'''<section class="methode">
+    <h2 class="reveal">Comment se déroule un dossier contentieux</h2>
+    <ol class="m-steps">{etapes}</ol>
+</section>'''
+def corps1(p):
+    if 'cards' in p:
+        cartes=''.join(f'<article class="card reveal" style="--d:{(i%2)*100}ms"><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(p['cards']))
+        return f'''<main class="body1">
+    <p class="chapo reveal">{p["chapo"]}</p>
+    <div class="cards">{cartes}</div>
+</main>
+{methode_html()}'''
+    return f'''<main class="body1">
+    <div class="lead">
+        <h2 class="reveal">{p["h2"]}</h2>
+        <p class="intro reveal" style="--d:120ms">{p["intro"]}</p>
+    </div>
+    {items_html(p)}
+</main>'''
 def page1(key):
     p=PAGES[key]
     return f'''<header class="h1wrap">
@@ -219,17 +273,10 @@ def page1(key):
         {crumb(p)}
         <h1><span class="rise"><span>{p["title"]}</span></span></h1>
         <p class="catch reveal" style="--d:300ms">{p["catch"]}</p>
-        <div class="reveal" style="--d:450ms"><a href="{IDX}#contact" class="btn"><span>Prendre rendez-vous</span>{ARROW}</a></div>
     </div>
     <div class="h1-media">{video(p["video"])}</div>
 </header>
-<main class="body1">
-    <div class="lead">
-        <h2 class="reveal">{p["h2"]}</h2>
-        <p class="intro reveal" style="--d:120ms">{p["intro"]}</p>
-    </div>
-    {items_html(p)}
-</main>'''
+{corps1(p)}'''
 
 # ═════ Design 2 — Bandeau (vidéo pleine largeur) ═════
 CSS2='''    .h2wrap { position: relative; height: 82vh; min-height: 560px; overflow: hidden; }

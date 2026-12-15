@@ -66,8 +66,9 @@
     .callout { background: var(--noir); color: var(--blanc); padding: 110px 5vw; text-align: center; }
     .callout p.big { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 28px; }
     .callout p.big em { font-style: italic; color: var(--beige); }
-    .callout .btn { background: var(--fond-1); color: var(--noir); }
-    .callout .btn:hover { background: var(--blanc); }
+    .callout-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid rgba(230, 220, 203, 0.5); color: var(--beige); font-size: 0.95rem; transition: border-color 0.3s, color 0.3s; }
+    .callout-link:hover { color: var(--blanc); border-color: var(--blanc); }
+    .callout-link:focus-visible { outline: 2px solid var(--beige); outline-offset: 4px; }
     .others { padding: 90px 5vw 100px; max-width: 1200px; margin: 0 auto; }
     .others h2 { font-size: 0.875rem; color: var(--texte-2); font-weight: 500; margin-bottom: 26px; }
     .others-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }
@@ -84,6 +85,19 @@
     .h1-media { position: relative; overflow: hidden; }
     .h1-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.25), transparent 30%); pointer-events: none; }
     .body1 { padding: 120px 7vw 110px; max-width: 1300px; margin: 0 auto; }
+    .chapo { max-width: 40em; margin-bottom: 64px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.38; letter-spacing: -0.012em; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { padding: 34px 36px 36px; border-radius: 18px; background: var(--fond-1); }
+    .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
+    .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
+    .methode { max-width: 1300px; margin: 0 auto; padding: 20px 7vw 110px; }
+    .methode h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 44px; }
+    .m-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+    .m-steps li { position: relative; padding-top: 26px; border-top: 1px solid rgba(74, 51, 41, 0.35); }
+    .m-num { position: absolute; top: -15px; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brun); color: var(--blanc); font-size: 0.85rem; font-weight: 600; }
+    .m-steps li:not(:last-child)::after { content: ''; position: absolute; top: -5px; right: -18px; width: 9px; height: 9px; border-top: 1px solid var(--brun); border-right: 1px solid var(--brun); transform: rotate(45deg); }
+    .m-steps h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; font-size: 1.35rem; line-height: 1.15; margin: 6px 0 10px; }
+    .m-steps p { font-size: 0.92rem; line-height: 1.65; color: var(--texte-2); }
     .body1 .lead { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; margin-bottom: 80px; align-items: start; }
     .body1 .lead h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; }
     .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
@@ -100,7 +114,11 @@
         .h1-media { height: 60vh; order: -1; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
-        .body1 .lead, .groups { grid-template-columns: 1fr; }
+        .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .card { padding: 26px 24px 28px; }
+        .methode { padding: 10px 20px 80px; }
+        .m-steps { grid-template-columns: 1fr; gap: 40px; }
+        .m-steps li:not(:last-child)::after { display: none; }
         .body1 .list.cols { columns: 1; }
 
     }
@@ -124,7 +142,6 @@
         <p class="crumb"><a href="../version-portrait/index.html">Accueil</a><span>/</span><a href="../version-portrait/index.html#domaines">Domaines</a><span>/</span>Contentieux civil</p>
         <h1><span class="rise"><span>Contentieux civil</span></span></h1>
         <p class="catch reveal" style="--d:300ms">Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.</p>
-        <div class="reveal" style="--d:450ms"><a href="../version-portrait/index.html#contact" class="btn"><span>Prendre rendez-vous</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a></div>
     </div>
     <div class="h1-media"><video muted loop playsinline autoplay preload="auto" poster="../assets/videos/domaines/civil-livre-ouvert.jpg" aria-hidden="true">
             <source src="../assets/videos/domaines/civil-livre-ouvert.mp4" type="video/mp4">
@@ -138,13 +155,13 @@
     </div>
     <ul class="list cols reveal"><li>Actions en responsabilité civile</li><li>Cautionnements</li><li>Baux d'habitation et loyers impayés</li><li>Indemnisation par les assurances</li><li>Contentieux de la consommation</li><li>Litiges de la construction et malfaçons</li></ul>
 </main>
-<section class="callout">
-    <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
-    <a href="../version-portrait/index.html#contact" class="btn reveal" style="--d:120ms"><span>Prendre rendez-vous</span><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
-</section>
 <section class="others">
     <h2>Autres domaines d'intervention</h2>
     <div class="others-grid"><a href="contentieux-commercial.html">Contentieux commercial<small aria-hidden="true">→</small></a><a href="conseil-juridique.html">Conseil juridique<small aria-hidden="true">→</small></a></div>
+</section>
+<section class="callout">
+    <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
+    <a href="../version-portrait/index.html#contact" class="callout-link reveal" style="--d:120ms">Prendre rendez-vous <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
 </section>
 <footer class="footer"><a href="../version-portrait/index.html" class="logo">S<em>M</em></a><span>Sarah Mostfa, avocate au Barreau de Lyon, 14 rue de la Charité, 69002 Lyon</span></footer>
 

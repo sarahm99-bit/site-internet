@@ -39,6 +39,15 @@ Décisions de Sarah :
 - Fin de page trop lourde (marron / beige / marron) : remonter « Autres domaines d'intervention » au-dessus du bloc « Votre situation appelle… », pour enchaîner le bloc marron et le pied de page.
 - Remplacer « Défendre votre activité. » et son paragraphe (formulation à revoir) : propositions de textes envoyées le 15 décembre.
 
+## Fait le 15 décembre (Contentieux commercial)
+- Structure en encadrés (sans A, B, C) : Responsabilité contractuelle, Rupture brutale de relations commerciales, Recouvrement de créances, Contentieux de la concurrence, Contrefaçon, Conflits entre associés, Contentieux post-acquisition de société, Responsabilité du dirigeant. Textes en mode définition ou cas concret, à relire par Sarah.
+- Chapô d'en-tête à la place de la section d'introduction.
+- Méthode en 4 étapes en bas de page (Analyse du dossier, Recherche d'une solution amiable, Procédure judiciaire, Exécution des décisions), réutilisable pour le Contentieux civil (`methode_html()` dans le générateur).
+- Sur les 3 pages domaines : bouton du haut retiré, « Autres domaines » avant le bloc marron, bloc marron avec un simple lien « Prendre rendez-vous ».
+
+## Idée de publication
+- « Contester une marque, ou défendre la vôtre » : les voies d'action (observations, opposition, preuve d'usage, nullité, déchéance, INPI ou tribunal), avec délais et articles du Code de la propriété intellectuelle. Inspiré d'un article de confrère : à réécrire entièrement avec les mots de Sarah, et vérifier chaque référence (articles et décisions) avant publication.
+
 ## Prochaines étapes
 1. Valider la phrase sous le titre et la liste finale du Contentieux commercial.
 2. Rédiger un court texte par thème (situation, ce qu'on peut faire, exemple) → corrections de Sarah.
