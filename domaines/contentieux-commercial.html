@@ -92,32 +92,31 @@
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    /* Mosaïque : le titre seul au repos, le texte apparaît au survol ou au focus */
-    .mosaique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .tuile { display: grid; position: relative; padding: 32px 32px 34px; border-radius: 20px; background: var(--fond-1); color: var(--noir); cursor: default; outline: none; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+    /* Mosaïque : le titre seul au repos (encadrés compacts), l'encadré s'ouvre au survol ou au focus */
+    .mosaique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .tuile { padding: 28px 30px; border-radius: 20px; background: rgba(232, 223, 209, 0.55); border: 1px solid rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--noir); cursor: default; outline: none; transition: box-shadow 0.45s var(--ease); }
     .tuile.big { grid-column: span 2; }
-    .tuile.brun { background: #6e5446; color: var(--blanc); }
-    .tuile.vert { background: #b9bca3; }
-    .tuile > div { grid-area: 1 / 1; }
-    .tuile h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.45rem, 2vw, 1.75rem); }
-    .tuile.big h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
-    .t-face { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: opacity 0.35s var(--ease); }
-    .t-face h3 { max-width: 14em; }
-    .t-plus { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.45; }
+    .tuile.brun { background: rgba(110, 84, 70, 0.84); border-color: rgba(255, 255, 255, 0.18); color: var(--blanc); }
+    .tuile.vert { background: rgba(185, 188, 163, 0.62); }
+    .t-tete { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .tuile h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
+    .tuile.big h3 { font-size: clamp(1.6rem, 2.4vw, 2.05rem); }
+    .t-plus { position: relative; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.45; transition: transform 0.45s var(--ease), opacity 0.3s; }
     .t-plus::before, .t-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 1px; background: currentColor; translate: -50% -50%; }
     .t-plus::after { rotate: 90deg; }
-    .t-dos h3 { margin-bottom: 12px; }
-    .t-dos p { font-size: 0.95rem; line-height: 1.7; color: inherit; opacity: 0.82; }
-    .t-dos strong { font-weight: 600; opacity: 1; }
+    .t-corps { display: grid; grid-template-rows: 1fr; }
+    .t-corps > div { overflow: hidden; }
+    .t-corps p { padding-top: 14px; font-size: 0.95rem; line-height: 1.7; opacity: 0.85; }
+    .t-corps strong { font-weight: 600; }
     @media (hover: hover) {
-        .t-dos { opacity: 0; transform: translateY(10px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
-        .tuile:hover, .tuile:focus-visible { transform: scale(1.015); box-shadow: 0 18px 40px -24px rgba(43, 33, 28, 0.45); }
-        .tuile:hover .t-face, .tuile:focus-visible .t-face { opacity: 0; }
-        .tuile:hover .t-dos, .tuile:focus-visible .t-dos { opacity: 1; transform: none; }
+        .t-corps { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.4s var(--ease); }
+        .tuile:hover, .tuile:focus-visible { box-shadow: 0 18px 40px -24px rgba(43, 33, 28, 0.45); }
+        .tuile:hover .t-corps, .tuile:focus-visible .t-corps { grid-template-rows: 1fr; opacity: 1; }
+        .tuile:hover .t-plus, .tuile:focus-visible .t-plus { transform: rotate(45deg); opacity: 0.8; }
     }
-    @media (hover: none) { .t-face { display: none; } }
+    @media (hover: none) { .t-plus { display: none; } }
     .tuile:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .tuile, .t-dos, .t-face { transition: none; } .tuile:hover, .tuile:focus-visible { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .tuile, .t-corps, .t-plus { transition: none; } }
     .pi-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--vert-dark); font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(95, 102, 80, 0.4); padding-bottom: 3px; }
     .pi-link:hover { color: var(--noir); border-color: var(--noir); }
     .h1wrap.solo { grid-template-columns: 1fr; height: auto; min-height: 0; }
@@ -188,7 +187,7 @@
         </video></div>
 </header>
 <main class="body1">
-    <div class="mosaique"><article class="tuile big" tabindex="0"><div class="t-face" aria-hidden="true"><h3>Responsabilité contractuelle</h3><span class="t-plus"></span></div><div class="t-dos"><h3>Responsabilité contractuelle</h3><p>Elle couvre les litiges nés de <strong>l'exécution d'un contrat</strong> : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'<strong>exécution forcée</strong>, une réduction du prix, la <strong>résolution du contrat</strong> ou des <strong>dommages et intérêts</strong>.</p></div></article><article class="tuile brun" tabindex="0"><div class="t-face" aria-hidden="true"><h3>Rupture brutale de relations commerciales</h3><span class="t-plus"></span></div><div class="t-dos"><h3>Rupture brutale de relations commerciales</h3><p>La loi sanctionne le fait de mettre fin, même partiellement, à une <strong>relation commerciale établie</strong> sans <strong>préavis écrit suffisant</strong>, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, <strong>sous la menace d'une rupture</strong>, des conditions manifestement abusives.</p></div></article><article class="tuile " tabindex="0"><div class="t-face" aria-hidden="true"><h3>Recouvrement de créances</h3><span class="t-plus"></span></div><div class="t-dos"><h3>Recouvrement de créances</h3><p>Une facture reste impayée malgré les relances. Un <strong>courrier d'avocat</strong> suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : <strong>injonction de payer</strong>, <strong>référé-provision</strong> ou <strong>action au fond</strong>. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due.</p></div></article><article class="tuile big" tabindex="0"><div class="t-face" aria-hidden="true"><h3>Contentieux de la concurrence</h3><span class="t-plus"></span></div><div class="t-dos"><h3>Contentieux de la concurrence</h3><p>Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : <strong>concurrence déloyale</strong> (dénigrement, confusion, désorganisation d'une entreprise), <strong>parasitisme</strong>, ou encore <strong>pratiques restrictives de concurrence</strong>, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.</p></div></article><article class="tuile big vert" tabindex="0"><div class="t-face" aria-hidden="true"><h3>Contentieux post-acquisition de société</h3><span class="t-plus"></span></div><div class="t-dos"><h3>Contentieux post-acquisition de société</h3><p>Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la <strong>garantie d'actif et de passif</strong> permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du <strong>prix définitif</strong> peut aussi donner lieu à contestation.</p></div></article><article class="tuile " tabindex="0"><div class="t-face" aria-hidden="true"><h3>Associés et dirigeants</h3><span class="t-plus"></span></div><div class="t-dos"><h3>Associés et dirigeants</h3><p>J'interviens également dans les litiges qui touchent à la vie de la société : <strong>conflits entre associés</strong> ou mise en cause de la <strong>responsabilité d'un dirigeant</strong>.</p></div></article></div>
+    <div class="mosaique"><article class="tuile big" tabindex="0"><div class="t-tete"><h3>Responsabilité contractuelle</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>Elle couvre les litiges nés de <strong>l'exécution d'un contrat</strong> : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'<strong>exécution forcée</strong>, une réduction du prix, la <strong>résolution du contrat</strong> ou des <strong>dommages et intérêts</strong>.</p></div></div></article><article class="tuile brun" tabindex="0"><div class="t-tete"><h3>Rupture brutale de relations commerciales</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>La loi sanctionne le fait de mettre fin, même partiellement, à une <strong>relation commerciale établie</strong> sans <strong>préavis écrit suffisant</strong>, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, <strong>sous la menace d'une rupture</strong>, des conditions manifestement abusives.</p></div></div></article><article class="tuile " tabindex="0"><div class="t-tete"><h3>Recouvrement de créances</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>Une facture reste impayée malgré les relances. Un <strong>courrier d'avocat</strong> suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : <strong>injonction de payer</strong>, <strong>référé-provision</strong> ou <strong>action au fond</strong>. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due.</p></div></div></article><article class="tuile big" tabindex="0"><div class="t-tete"><h3>Contentieux de la concurrence</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : <strong>concurrence déloyale</strong> (dénigrement, confusion, désorganisation d'une entreprise), <strong>parasitisme</strong>, ou encore <strong>pratiques restrictives de concurrence</strong>, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.</p></div></div></article><article class="tuile big vert" tabindex="0"><div class="t-tete"><h3>Contentieux post-acquisition de société</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la <strong>garantie d'actif et de passif</strong> permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du <strong>prix définitif</strong> peut aussi donner lieu à contestation.</p></div></div></article><article class="tuile " tabindex="0"><div class="t-tete"><h3>Associés et dirigeants</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>J'interviens également dans les litiges qui touchent à la vie de la société : <strong>conflits entre associés</strong> ou mise en cause de la <strong>responsabilité d'un dirigeant</strong>.</p></div></div></article></div>
 </main>
 <section class="methode">
     <h2 class="reveal">Comment se déroule un dossier contentieux</h2>

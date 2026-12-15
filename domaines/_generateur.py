@@ -241,32 +241,31 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    /* Mosaïque : le titre seul au repos, le texte apparaît au survol ou au focus */
-    .mosaique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .tuile { display: grid; position: relative; padding: 32px 32px 34px; border-radius: 20px; background: var(--fond-1); color: var(--noir); cursor: default; outline: none; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+    /* Mosaïque : le titre seul au repos (encadrés compacts), l'encadré s'ouvre au survol ou au focus */
+    .mosaique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .tuile { padding: 28px 30px; border-radius: 20px; background: rgba(232, 223, 209, 0.55); border: 1px solid rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--noir); cursor: default; outline: none; transition: box-shadow 0.45s var(--ease); }
     .tuile.big { grid-column: span 2; }
-    .tuile.brun { background: #6e5446; color: var(--blanc); }
-    .tuile.vert { background: #b9bca3; }
-    .tuile > div { grid-area: 1 / 1; }
-    .tuile h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.45rem, 2vw, 1.75rem); }
-    .tuile.big h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
-    .t-face { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: opacity 0.35s var(--ease); }
-    .t-face h3 { max-width: 14em; }
-    .t-plus { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.45; }
+    .tuile.brun { background: rgba(110, 84, 70, 0.84); border-color: rgba(255, 255, 255, 0.18); color: var(--blanc); }
+    .tuile.vert { background: rgba(185, 188, 163, 0.62); }
+    .t-tete { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .tuile h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
+    .tuile.big h3 { font-size: clamp(1.6rem, 2.4vw, 2.05rem); }
+    .t-plus { position: relative; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.45; transition: transform 0.45s var(--ease), opacity 0.3s; }
     .t-plus::before, .t-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 1px; background: currentColor; translate: -50% -50%; }
     .t-plus::after { rotate: 90deg; }
-    .t-dos h3 { margin-bottom: 12px; }
-    .t-dos p { font-size: 0.95rem; line-height: 1.7; color: inherit; opacity: 0.82; }
-    .t-dos strong { font-weight: 600; opacity: 1; }
+    .t-corps { display: grid; grid-template-rows: 1fr; }
+    .t-corps > div { overflow: hidden; }
+    .t-corps p { padding-top: 14px; font-size: 0.95rem; line-height: 1.7; opacity: 0.85; }
+    .t-corps strong { font-weight: 600; }
     @media (hover: hover) {
-        .t-dos { opacity: 0; transform: translateY(10px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
-        .tuile:hover, .tuile:focus-visible { transform: scale(1.015); box-shadow: 0 18px 40px -24px rgba(43, 33, 28, 0.45); }
-        .tuile:hover .t-face, .tuile:focus-visible .t-face { opacity: 0; }
-        .tuile:hover .t-dos, .tuile:focus-visible .t-dos { opacity: 1; transform: none; }
+        .t-corps { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.4s var(--ease); }
+        .tuile:hover, .tuile:focus-visible { box-shadow: 0 18px 40px -24px rgba(43, 33, 28, 0.45); }
+        .tuile:hover .t-corps, .tuile:focus-visible .t-corps { grid-template-rows: 1fr; opacity: 1; }
+        .tuile:hover .t-plus, .tuile:focus-visible .t-plus { transform: rotate(45deg); opacity: 0.8; }
     }
-    @media (hover: none) { .t-face { display: none; } }
+    @media (hover: none) { .t-plus { display: none; } }
     .tuile:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .tuile, .t-dos, .t-face { transition: none; } .tuile:hover, .tuile:focus-visible { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .tuile, .t-corps, .t-plus { transition: none; } }
     .pi-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--vert-dark); font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(95, 102, 80, 0.4); padding-bottom: 3px; }
     .pi-link:hover { color: var(--noir); border-color: var(--noir); }
     .h1wrap.solo { grid-template-columns: 1fr; height: auto; min-height: 0; }
@@ -325,7 +324,7 @@ def corps1(p):
     {note}
 </main>'''
     if p.get('mosaique'):
-        tuiles=''.join(f'''<article class="tuile {c}" tabindex="0"><div class="t-face" aria-hidden="true"><h3>{t}</h3><span class="t-plus"></span></div><div class="t-dos"><h3>{t}</h3><p>{d}</p></div></article>''' for t,d,c in p['cards'])
+        tuiles=''.join(f'''<article class="tuile {c}" tabindex="0"><div class="t-tete"><h3>{t}</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>{d}</p></div></div></article>''' for t,d,c in p['cards'])
         return f'''<main class="body1">
     <div class="mosaique">{tuiles}</div>
 </main>
