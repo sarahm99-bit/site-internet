@@ -53,6 +53,11 @@ Décisions de Sarah :
 - Menu : « Honoraires » ajouté ; « Propriété intellectuelle » dans la liste Domaines (page principale et pages domaines) ; numéros retirés du menu déroulant.
 - Outil de contrôle amélioré : les vidéos sont cachées au lieu d'être recouvertes (le menu et le texte du haut de page sont maintenant comparés) ; seuil en nombre de pixels (un petit changement n'est plus ignoré). Une fois, un passage a compté une différence de plus que les suivants : à surveiller.
 
+## Fait le 15 décembre (mise en page du Contentieux commercial)
+- Propositions de mise en page : `propositions site internet/pages/mise-en-page-commercial.html` (grille, lignes éditoriales, sommaire, mosaïque, accordéon). Choix de Sarah : **mosaïque** pour le Contentieux commercial ; garder les autres pour varier sur les autres pages.
+- Mosaïque appliquée : titres seuls au repos, texte au survol (toujours visible sur mobile, au focus au clavier), mots clés en gras, un encadré marron éclairci (#6e5446), un encadré vert clair de la charte (#b9bca3, pas de vert menthe).
+- « Conflits entre associés » et « Responsabilité du dirigeant » fusionnés en un encadré court « Associés et dirigeants » (domaine moins pratiqué pour l'instant).
+
 ## Idée de publication
 - « Contester une marque, ou défendre la vôtre » : les voies d'action (observations, opposition, preuve d'usage, nullité, déchéance, INPI ou tribunal), avec délais et articles du Code de la propriété intellectuelle. Inspiré d'un article de confrère : à réécrire entièrement avec les mots de Sarah, et vérifier chaque référence (articles et décisions) avant publication.
 

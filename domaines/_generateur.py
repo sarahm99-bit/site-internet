@@ -16,14 +16,14 @@ PAGES={
    catch="Vous faites face à un différend dans le cadre de vos relations d'affaires.",
    intro="Un litige avec un partenaire, un concurrent ou un associé peut fragiliser votre activité. J'évalue les enjeux et les risques avec vous, puis je défends vos intérêts, par la négociation comme devant les juridictions commerciales.",
    video='civil-echecs-noir-blanc',
+   mosaique=True,
    cards=[
-     ("Responsabilité contractuelle", "Elle couvre les litiges nés de l'exécution d'un contrat : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'exécution forcée, une réduction du prix, la résolution du contrat ou des dommages et intérêts."),
-     ("Rupture brutale de relations commerciales", "La loi sanctionne le fait de mettre fin, même partiellement, à une relation commerciale établie sans préavis écrit suffisant, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, sous la menace d'une rupture, des conditions manifestement abusives."),
-     ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un courrier d'avocat suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : injonction de payer, référé-provision ou action au fond. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due."),
-     ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : concurrence déloyale (dénigrement, confusion, désorganisation d'une entreprise), parasitisme, ou encore pratiques restrictives de concurrence, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties."),
-     ("Conflits entre associés", "Désaccord sur la gestion, blocage des décisions, départ d'un associé, valeur de ses parts : un conflit entre associés peut paralyser la société. L'enjeu est de protéger vos droits tout en préservant, quand c'est possible, la continuité de l'entreprise."),
-     ("Contentieux post-acquisition de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la garantie d'actif et de passif permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du prix définitif peut aussi donner lieu à contestation."),
-     ("Responsabilité du dirigeant", "Le dirigeant d'une société répond des fautes de gestion et des violations de la loi ou des statuts qu'il commet. Sa responsabilité peut être recherchée par la société ou par les associés ; il peut aussi avoir besoin d'être défendu face à de telles mises en cause."),
+     ("Responsabilité contractuelle", "Elle couvre les litiges nés de <strong>l'exécution d'un contrat</strong> : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'<strong>exécution forcée</strong>, une réduction du prix, la <strong>résolution du contrat</strong> ou des <strong>dommages et intérêts</strong>.", "big"),
+     ("Rupture brutale de relations commerciales", "La loi sanctionne le fait de mettre fin, même partiellement, à une <strong>relation commerciale établie</strong> sans <strong>préavis écrit suffisant</strong>, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, <strong>sous la menace d'une rupture</strong>, des conditions manifestement abusives.", "brun"),
+     ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un <strong>courrier d'avocat</strong> suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : <strong>injonction de payer</strong>, <strong>référé-provision</strong> ou <strong>action au fond</strong>. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due.", ""),
+     ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : <strong>concurrence déloyale</strong> (dénigrement, confusion, désorganisation d'une entreprise), <strong>parasitisme</strong>, ou encore <strong>pratiques restrictives de concurrence</strong>, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.", "big"),
+     ("Contentieux post-acquisition de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la <strong>garantie d'actif et de passif</strong> permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du <strong>prix définitif</strong> peut aussi donner lieu à contestation.", "big vert"),
+     ("Associés et dirigeants", "J'interviens également dans les litiges qui touchent à la vie de la société : <strong>conflits entre associés</strong> ou mise en cause de la <strong>responsabilité d'un dirigeant</strong>.", ""),
    ],
    items=["Inexécution, retard ou mauvaise exécution contractuelle","Responsabilité civile délictuelle","Concurrence déloyale et parasitisme","Rupture brutale de relations commerciales","Conflits entre associés","Contrefaçon","Recouvrement de créances"]),
  'conseil-juridique': dict(
@@ -241,6 +241,32 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* Mosaïque : le titre seul au repos, le texte apparaît au survol ou au focus */
+    .mosaique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .tuile { display: grid; position: relative; padding: 32px 32px 34px; border-radius: 20px; background: var(--fond-1); color: var(--noir); cursor: default; outline: none; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+    .tuile.big { grid-column: span 2; }
+    .tuile.brun { background: #6e5446; color: var(--blanc); }
+    .tuile.vert { background: #b9bca3; }
+    .tuile > div { grid-area: 1 / 1; }
+    .tuile h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.45rem, 2vw, 1.75rem); }
+    .tuile.big h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+    .t-face { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: opacity 0.35s var(--ease); }
+    .t-face h3 { max-width: 14em; }
+    .t-plus { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.45; }
+    .t-plus::before, .t-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 1px; background: currentColor; translate: -50% -50%; }
+    .t-plus::after { rotate: 90deg; }
+    .t-dos h3 { margin-bottom: 12px; }
+    .t-dos p { font-size: 0.95rem; line-height: 1.7; color: inherit; opacity: 0.82; }
+    .t-dos strong { font-weight: 600; opacity: 1; }
+    @media (hover: hover) {
+        .t-dos { opacity: 0; transform: translateY(10px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
+        .tuile:hover, .tuile:focus-visible { transform: scale(1.015); box-shadow: 0 18px 40px -24px rgba(43, 33, 28, 0.45); }
+        .tuile:hover .t-face, .tuile:focus-visible .t-face { opacity: 0; }
+        .tuile:hover .t-dos, .tuile:focus-visible .t-dos { opacity: 1; transform: none; }
+    }
+    @media (hover: none) { .t-face { display: none; } }
+    .tuile:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .tuile, .t-dos, .t-face { transition: none; } .tuile:hover, .tuile:focus-visible { transform: none; } }
     .pi-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--vert-dark); font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(95, 102, 80, 0.4); padding-bottom: 3px; }
     .pi-link:hover { color: var(--noir); border-color: var(--noir); }
     .h1wrap.solo { grid-template-columns: 1fr; height: auto; min-height: 0; }
@@ -269,6 +295,9 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .mosaique { grid-template-columns: 1fr; }
+        .tuile.big { grid-column: auto; }
+        .tuile { padding: 26px 24px 28px; }
         .card { padding: 26px 24px 28px; }
         .methode { padding: 10px 20px 80px; }
         .m-steps { grid-template-columns: 1fr; gap: 40px; }
@@ -295,6 +324,12 @@ def corps1(p):
     {parts}
     {note}
 </main>'''
+    if p.get('mosaique'):
+        tuiles=''.join(f'''<article class="tuile {c}" tabindex="0"><div class="t-face" aria-hidden="true"><h3>{t}</h3><span class="t-plus"></span></div><div class="t-dos"><h3>{t}</h3><p>{d}</p></div></article>''' for t,d,c in p['cards'])
+        return f'''<main class="body1">
+    <div class="mosaique">{tuiles}</div>
+</main>
+{methode_html()}'''
     if 'cards' in p:
         cartes=''.join(f'<article class="card reveal" style="--d:{(i%2)*100}ms"><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(p['cards']))
         return f'''<main class="body1">
