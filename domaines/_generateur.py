@@ -18,11 +18,11 @@ PAGES={
    video='civil-echecs-noir-blanc',
    mosaique=True,
    cards=[
-     ("Responsabilité contractuelle", "Elle couvre les litiges nés de <strong>l'exécution d'un contrat</strong> : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'<strong>exécution forcée</strong>, une réduction du prix, la <strong>résolution du contrat</strong> ou des <strong>dommages et intérêts</strong>.", "big"),
+     ("Responsabilité contractuelle", "Elle couvre les litiges nés de <strong>l'exécution d'un contrat</strong> : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'<strong>exécution forcée</strong>, une réduction du prix, la <strong>résolution du contrat</strong> ou des <strong>dommages et intérêts</strong>.", ""),
      ("Rupture brutale de relations commerciales", "La loi sanctionne le fait de mettre fin, même partiellement, à une <strong>relation commerciale établie</strong> sans <strong>préavis écrit suffisant</strong>, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, <strong>sous la menace d'une rupture</strong>, des conditions manifestement abusives.", "brun"),
      ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un <strong>courrier d'avocat</strong> suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : <strong>injonction de payer</strong>, <strong>référé-provision</strong> ou <strong>action au fond</strong>. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due.", ""),
-     ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : <strong>concurrence déloyale</strong> (dénigrement, confusion, désorganisation d'une entreprise), <strong>parasitisme</strong>, ou encore <strong>pratiques restrictives de concurrence</strong>, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.", "big"),
-     ("Contentieux post-acquisition de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la <strong>garantie d'actif et de passif</strong> permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du <strong>prix définitif</strong> peut aussi donner lieu à contestation.", "big vert"),
+     ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : <strong>concurrence déloyale</strong> (dénigrement, confusion, désorganisation d'une entreprise), <strong>parasitisme</strong>, ou encore <strong>pratiques restrictives de concurrence</strong>, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.", ""),
+     ("Contentieux post-acquisition de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la <strong>garantie d'actif et de passif</strong> permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du <strong>prix définitif</strong> peut aussi donner lieu à contestation.", "vert"),
      ("Associés et dirigeants", "J'interviens également dans les litiges qui touchent à la vie de la société : <strong>conflits entre associés</strong> ou mise en cause de la <strong>responsabilité d'un dirigeant</strong>.", ""),
    ],
    items=["Inexécution, retard ou mauvaise exécution contractuelle","Responsabilité civile délictuelle","Concurrence déloyale et parasitisme","Rupture brutale de relations commerciales","Conflits entre associés","Contrefaçon","Recouvrement de créances"]),
@@ -212,6 +212,13 @@ def tail(key):
     }});
     var io = new IntersectionObserver(function (en) {{ en.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}); }}, {{ threshold: 0.15 }});
     document.querySelectorAll('.reveal').forEach(function (el) {{ io.observe(el); }});
+    document.querySelectorAll('.m-rang').forEach(function (rang) {{
+        var t = rang.querySelectorAll('.tuile');
+        t.forEach(function (x) {{
+            function ouvrir() {{ t.forEach(function (y) {{ y.classList.toggle('ouvert', y === x); }}); }}
+            x.addEventListener('mouseenter', ouvrir); x.addEventListener('focus', ouvrir); x.addEventListener('click', ouvrir);
+        }});
+    }});
     document.querySelectorAll('video').forEach(function (v) {{
         if (reduce) {{ v.removeAttribute('autoplay'); v.pause(); return; }}
         var pr = v.play(); if (pr && pr.catch) pr.catch(function () {{
@@ -241,31 +248,26 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    /* Mosaïque : le titre seul au repos (encadrés compacts), l'encadré s'ouvre au survol ou au focus */
-    .mosaique { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
-    .tuile { padding: 28px 30px; border-radius: 20px; background: rgba(232, 223, 209, 0.55); border: 1px solid rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--noir); cursor: default; outline: none; transition: box-shadow 0.45s var(--ease); }
-    .tuile.big { grid-column: span 2; }
-    .tuile.brun { background: rgba(110, 84, 70, 0.84); border-color: rgba(255, 255, 255, 0.18); color: var(--blanc); }
+    /* Mosaïque : rangées de deux encadrés en verre dépoli sur l'image de la page ; l'un s'ouvre en poussant l'autre */
+    .mosaique { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px; border-radius: 28px; overflow: hidden; isolation: isolate; }
+    .mosaique::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--fond-img) center / cover no-repeat; filter: grayscale(0.2) sepia(0.25); }
+    .mosaique::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(242, 236, 227, 0.42); }
+    .m-rang { display: flex; gap: 18px; min-width: 0; min-height: 340px; }
+    .tuile { flex: 1 1 0; min-width: 0; overflow: hidden; padding: 30px 32px; border-radius: 20px; background: rgba(242, 236, 227, 0.58); border: 1px solid rgba(255, 255, 255, 0.6); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); color: var(--noir); cursor: pointer; outline: none; transition: flex-grow 0.7s var(--ease), background-color 0.4s; }
+    .tuile.ouvert { flex-grow: 2.3; cursor: default; }
+    .tuile.brun { background: rgba(110, 84, 70, 0.72); border-color: rgba(255, 255, 255, 0.22); color: var(--blanc); }
     .tuile.vert { background: rgba(185, 188, 163, 0.62); }
-    .t-tete { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .tuile h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
-    .tuile.big h3 { font-size: clamp(1.6rem, 2.4vw, 2.05rem); }
-    .t-plus { position: relative; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.45; transition: transform 0.45s var(--ease), opacity 0.3s; }
+    .t-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+    .tuile h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 1.6rem; }
+    .t-plus { position: relative; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; border: 1px solid currentColor; opacity: 0.5; transition: transform 0.5s var(--ease), opacity 0.3s; }
     .t-plus::before, .t-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 1px; background: currentColor; translate: -50% -50%; }
     .t-plus::after { rotate: 90deg; }
-    .t-corps { display: grid; grid-template-rows: 1fr; }
-    .t-corps > div { overflow: hidden; }
-    .t-corps p { padding-top: 14px; font-size: 0.95rem; line-height: 1.7; opacity: 0.85; }
+    .tuile.ouvert .t-plus { transform: rotate(45deg); opacity: 0.25; }
+    .t-corps p { width: min(560px, 52vw); padding-top: 16px; font-size: 0.95rem; line-height: 1.7; opacity: 0.88; transition: opacity 0.45s var(--ease) 0.15s; }
+    .tuile:not(.ouvert) .t-corps p { opacity: 0; transition-delay: 0s; }
     .t-corps strong { font-weight: 600; }
-    @media (hover: hover) {
-        .t-corps { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.4s var(--ease); }
-        .tuile:hover, .tuile:focus-visible { box-shadow: 0 18px 40px -24px rgba(43, 33, 28, 0.45); }
-        .tuile:hover .t-corps, .tuile:focus-visible .t-corps { grid-template-rows: 1fr; opacity: 1; }
-        .tuile:hover .t-plus, .tuile:focus-visible .t-plus { transform: rotate(45deg); opacity: 0.8; }
-    }
-    @media (hover: none) { .t-plus { display: none; } }
     .tuile:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .tuile, .t-corps, .t-plus { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .tuile, .t-corps p, .t-plus { transition: none; } }
     .pi-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--vert-dark); font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(95, 102, 80, 0.4); padding-bottom: 3px; }
     .pi-link:hover { color: var(--noir); border-color: var(--noir); }
     .h1wrap.solo { grid-template-columns: 1fr; height: auto; min-height: 0; }
@@ -294,9 +296,11 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
-        .mosaique { grid-template-columns: 1fr; }
-        .tuile.big { grid-column: auto; }
-        .tuile { padding: 26px 24px 28px; }
+        .mosaique { padding: 14px; gap: 14px; }
+        .m-rang { flex-direction: column; min-height: 0; gap: 14px; }
+        .tuile { flex: none; padding: 24px 22px 26px; cursor: default; }
+        .tuile .t-corps p, .tuile:not(.ouvert) .t-corps p { width: auto; opacity: 0.88; }
+        .t-plus { display: none; }
         .card { padding: 26px 24px 28px; }
         .methode { padding: 10px 20px 80px; }
         .m-steps { grid-template-columns: 1fr; gap: 40px; }
@@ -324,9 +328,11 @@ def corps1(p):
     {note}
 </main>'''
     if p.get('mosaique'):
-        tuiles=''.join(f'''<article class="tuile {c}" tabindex="0"><div class="t-tete"><h3>{t}</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><div><p>{d}</p></div></div></article>''' for t,d,c in p['cards'])
+        tuile=lambda t,d,c,o: f'''<article class="tuile {c}{' ouvert' if o else ''}" tabindex="0"><div class="t-tete"><h3>{t}</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><p>{d}</p></div></article>'''
+        cs=p['cards']
+        tuiles=''.join('<div class="m-rang">'+tuile(*cs[i],True)+(tuile(*cs[i+1],False) if i+1<len(cs) else '')+'</div>' for i in range(0,len(cs),2))
         return f'''<main class="body1">
-    <div class="mosaique">{tuiles}</div>
+    <div class="mosaique" style="--fond-img: url('{V}{p["video"]}.jpg')">{tuiles}</div>
 </main>
 {methode_html()}'''
     if 'cards' in p:

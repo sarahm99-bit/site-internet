@@ -58,6 +58,8 @@ Décisions de Sarah :
 - Mosaïque appliquée : titres seuls au repos, texte au survol (toujours visible sur mobile, au focus au clavier), mots clés en gras, un encadré marron éclairci (#6e5446), un encadré vert clair de la charte (#b9bca3, pas de vert menthe).
 - « Conflits entre associés » et « Responsabilité du dirigeant » fusionnés en un encadré court « Associés et dirigeants » (domaine moins pratiqué pour l'instant).
 
+- Mosaïque du Contentieux commercial (version actuelle) : rangées de deux encadrés de même hauteur et titres de même taille ; le premier de chaque rangée est ouvert à l'arrivée, survoler (ou cliquer, ou Tab) l'autre l'élargit et rétracte le premier ; encadrés en verre dépoli sur l'image de la vidéo d'échecs ; tout empilé et ouvert sur mobile.
+
 ## Idée de publication
 - « Contester une marque, ou défendre la vôtre » : les voies d'action (observations, opposition, preuve d'usage, nullité, déchéance, INPI ou tribunal), avec délais et articles du Code de la propriété intellectuelle. Inspiré d'un article de confrère : à réécrire entièrement avec les mots de Sarah, et vérifier chaque référence (articles et décisions) avant publication.
 
