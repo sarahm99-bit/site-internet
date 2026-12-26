@@ -92,6 +92,13 @@
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* Lignes éditoriales : titre à gauche, texte à droite, filets fins */
+    .lignes { border-top: 1px solid rgba(43, 33, 28, 0.18); }
+    .ligne { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 36px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
+    .ligne h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+    .ligne p { font-size: 1rem; line-height: 1.75; color: var(--texte-2); }
+    .ligne strong { font-weight: 600; color: var(--noir); }
+    .etc { margin-top: 28px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.25rem; color: var(--texte-2); }
     /* Mosaïque : rangées de deux encadrés en verre dépoli sur l'image de la page ; l'un s'ouvre en poussant l'autre */
     .mosaique { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .m-rang { display: flex; gap: 18px; min-width: 0; min-height: 300px; }
@@ -142,6 +149,7 @@
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
         .mosaique { gap: 14px; }
         .m-rang { flex-direction: column; min-height: 0; gap: 14px; }
         .tuile { flex: none; padding: 24px 22px 26px; cursor: default; }
