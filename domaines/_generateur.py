@@ -190,9 +190,9 @@ def items_html(p):
         note=lambda g: f'<p class="note">{p["pi_note"]}</p><a class="pi-link" href="propriete-intellectuelle.html">La page Propriété intellectuelle {ARROW}</a>' if g=='Propriété intellectuelle' and p.get('pi_note') else ''
         return '<div class="groups">'+''.join(f'<div class="group reveal" style="--d:{i*120}ms"><h3>{g}</h3><ul class="list">'+''.join(f'<li>{x}</li>' for x in xs)+'</ul>'+note(g)+'</div>' for i,(g,xs) in enumerate(p['groups']))+'</div>'
     return '<ul class="list cols reveal">'+''.join(f'<li>{x}</li>' for x in p['items'])+'</ul>'
-def tail(key):
+def tail(key, fin=True):
     others=''.join(f'<a href="../domaines/{k}.html">{PAGES[k]["title"]}<small aria-hidden="true">→</small></a>' for k in ORDER if k!=key)
-    return f'''
+    debut = f'''
 <section class="others">
     <h2>{'Autres domaines' if key in ORDER else 'Domaines'} d'intervention</h2>
     <div class="others-grid{' deux' if key not in ORDER else ''}">{others}</div>
@@ -201,6 +201,8 @@ def tail(key):
     <p class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</p>
     <a href="{IDX}#contact" class="callout-link reveal" style="--d:120ms">Prendre rendez-vous {ARROW}</a>
 </section>
+''' if fin else ''
+    return debut + f'''
 <footer class="footer"><a href="{IDX}" class="logo">S<em>M</em></a><span>Sarah Mostfa, avocate au Barreau de Lyon, 14 rue de la Charité, 69002 Lyon</span></footer>
 
 <script>
@@ -256,6 +258,47 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* Articles */
+    .a-head { padding: 160px 7vw 70px; background: var(--fond-1); }
+    .a-head-in { max-width: 1100px; margin: 0 auto; }
+    .a-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 22px; }
+    .a-tag { padding: 6px 14px; border-radius: 100px; background: rgba(43, 33, 28, 0.08); font-size: 0.8125rem; font-weight: 500; }
+    .a-tag.type { background: var(--vert); color: var(--blanc); }
+    .a-head h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); max-width: 18em; }
+    .a-chapo { margin-top: 24px; max-width: 40em; font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.4; letter-spacing: -0.012em; }
+    .a-wrap { max-width: 1100px; margin: 0 auto; padding: 80px 7vw 100px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 5vw; align-items: start; }
+    .a-toc { position: sticky; top: 110px; }
+    .a-toc p { font-size: 0.8125rem; font-weight: 600; margin-bottom: 12px; }
+    .a-toc ol { list-style: none; border-left: 1px solid rgba(43, 33, 28, 0.18); }
+    .a-toc a { display: block; padding: 7px 0 7px 16px; font-size: 0.9rem; line-height: 1.35; color: var(--texte-2); transition: color 0.3s; }
+    .a-toc a:hover { color: var(--noir); }
+    .a-body { max-width: 68ch; }
+    .a-part + .a-part { margin-top: 56px; }
+    .a-body h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; word-spacing: -0.05em; font-size: clamp(1.8rem, 2.8vw, 2.3rem); line-height: 1.12; margin-bottom: 18px; scroll-margin-top: 100px; }
+    .a-body h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; font-size: 1.4rem; line-height: 1.2; margin: 30px 0 10px; }
+    .a-body p, .a-body li { font-size: 1.02rem; line-height: 1.8; color: #3d322b; }
+    .a-body p + p { margin-top: 12px; }
+    .a-body ul { margin: 6px 0 0; padding-left: 0; list-style: none; }
+    .a-body li { position: relative; padding: 6px 0 6px 22px; }
+    .a-body li::before { content: ''; position: absolute; left: 0; top: 19px; width: 10px; height: 1px; background: var(--brun); }
+    .a-body strong { font-weight: 600; color: var(--noir); }
+    .a-nb { margin-top: 14px; padding-left: 16px; border-left: 2px solid var(--vert); font-style: italic; }
+    .a-encadre { padding: 34px 36px 30px; border-radius: 20px; background: var(--fond-1); }
+    .a-encadre h2 { margin-bottom: 10px; }
+    .a-cta { margin-top: 56px; padding: 34px 36px; border-radius: 20px; background: var(--noir); color: var(--blanc); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .a-cta p { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: 1.45rem; line-height: 1.2; color: var(--blanc) !important; max-width: 22em; }
+    .a-cta-btn { padding: 14px 24px; border-radius: 100px; background: var(--fond-1); color: var(--noir); font-size: 0.9rem; font-weight: 500; white-space: nowrap; transition: background 0.3s; }
+    .a-cta-btn:hover { background: var(--blanc); }
+    .a-avert { margin-top: 28px; font-size: 0.875rem !important; font-style: italic; color: var(--texte-2) !important; }
+    .a-refs { margin-top: 36px; border-top: 1px solid rgba(43, 33, 28, 0.18); padding-top: 18px; }
+    .a-refs summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+    .a-refs li { font-size: 0.875rem !important; line-height: 1.6 !important; }
+    .a-refs a { color: var(--vert-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .pub-liste { max-width: 1100px; margin: 0 auto; padding: 70px 7vw 100px; display: grid; gap: 18px; }
+    .pub-item { display: block; padding: 32px 36px; border-radius: 20px; background: var(--fond-1); transition: background 0.3s; }
+    .pub-item:hover { background: #e2d7c6; }
+    .pub-item h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; margin: 14px 0 10px; }
+    .pub-item p { color: var(--texte-2); line-height: 1.7; max-width: 60ch; }
     /* Lignes éditoriales : titre à gauche, texte à droite, filets fins */
     .lignes { border-top: 1px solid rgba(43, 33, 28, 0.18); }
     .ligne { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 36px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
@@ -310,6 +353,11 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
         .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+        .a-head { padding: 130px 20px 50px; }
+        .a-wrap { grid-template-columns: 1fr; padding: 50px 20px 80px; }
+        .a-toc { position: static; }
+        .a-encadre, .a-cta { padding: 26px 22px; }
+        .pub-liste { padding: 50px 20px 80px; }
         .mosaique { gap: 14px; }
         .m-rang { flex-direction: column; min-height: 0; gap: 14px; }
         .tuile { flex: none; padding: 24px 22px 26px; cursor: default; }
@@ -478,3 +526,47 @@ for key in ORDER:
     ecrire(OUT+key+'.html', key, PAGES[key])
 ecrire(OUT+'../version-portrait/honoraires.html', '_honoraires', HONORAIRES, on_dom='', on_hon='on')
 del PAGES['_honoraires']
+
+# ═════ Publications ═════
+ARTICLES=[
+ dict(slug='creance-impayee-entre-commercants', titre="Créance impayée entre commerçants : comment agir ?",
+      type='Fiche pratique', domaine='Contentieux commercial', maj='Décembre 2026',
+      chapo="Vous avez livré, facturé, relancé, et votre client ne paie toujours pas. Entre commerçants, vous disposez de plusieurs moyens d’action.",
+      sommaire=[('sans-juge','Agir sans juge'),('devant-le-juge','Agir devant le juge'),('points-attention','Points d’attention'),('si-on-vous-reclame','Si l’on vous réclame une facture'),('consulter','Quand consulter un avocat'),('textes','Textes de référence')]),
+]
+PUB=OUT+'../publications/'
+def tags(a):
+    return f'<p class="a-meta"><span class="a-tag type">{a["type"]}</span><span class="a-tag">{a["domaine"]}</span><span class="a-tag">Mise à jour : {a["maj"]}</span></p>'
+def page_article(a):
+    corps=open(PUB+'_sources/'+a['slug']+'.html',encoding='utf-8').read()
+    toc=''.join(f'<li><a href="#{i}">{l}</a></li>' for i,l in a['sommaire'])
+    css,cssm,_=GEN[1]
+    html=HEAD.format(title=a['titre'],catch=a['chapo'],css=css,css_m=cssm,idx=IDX,ddlinks=dd_links(''),on_dom='',on_hon='')
+    html+=f'''<header class="a-head"><div class="a-head-in">
+    <p class="crumb"><a href="{IDX}">Accueil</a><span>/</span><a href="index.html">Publications</a><span>/</span>{a["type"]}</p>
+    {tags(a)}
+    <h1>{a["titre"]}</h1>
+    <p class="a-chapo">{a["chapo"]}</p>
+</div></header>
+<div class="a-wrap">
+    <nav class="a-toc" aria-label="Sommaire"><p>Sommaire</p><ol>{toc}</ol></nav>
+    <article class="a-body">
+{corps}
+    </article>
+</div>'''+tail('_article', fin=False)
+    open(PUB+a['slug']+'.html','w',encoding='utf-8').write(html.replace('{extra_js}',''))
+    print('publications/'+a['slug']+'.html', len(html))
+def page_publications():
+    css,cssm,_=GEN[1]
+    items=''.join(f'''<a class="pub-item" href="{a['slug']}.html">{tags(a)}<h2>{a['titre']}</h2><p>{a['chapo']}</p></a>''' for a in ARTICLES)
+    html=HEAD.format(title='Publications',catch="Analyses de jurisprudence et fiches pratiques de Maître Sarah Mostfa, avocate au Barreau de Lyon.",css=css,css_m=cssm,idx=IDX,ddlinks=dd_links(''),on_dom='',on_hon='')
+    html+=f'''<header class="a-head"><div class="a-head-in">
+    <p class="crumb"><a href="{IDX}">Accueil</a><span>/</span>Publications</p>
+    <h1 style="margin-top:22px">Analyses et décryptages</h1>
+    <p class="a-chapo">Des fiches pratiques pour comprendre les notions et les procédures, et des analyses de jurisprudence.</p>
+</div></header>
+<main class="pub-liste">{items}</main>'''+tail('_publications', fin=False)
+    open(PUB+'index.html','w',encoding='utf-8').write(html.replace('{extra_js}',''))
+    print('publications/index.html', len(html))
+for a in ARTICLES: page_article(a)
+page_publications()

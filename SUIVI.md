@@ -80,7 +80,8 @@ Décisions de Sarah :
 8. Icônes ou illustrations des domaines (prompt Claude Design à préparer).
 
 ### Étape 3 · Les publications
-9. Modèle de page d'article (étiquette « Analyse de jurisprudence » ou « Fiche pratique », date, domaine).
+9. ~~Modèle de page d'article~~ : fait le 26 décembre (`publications/`, généré par `domaines/_generateur.py`, source de chaque article dans `publications/_sources/`) : étiquettes, sommaire, encadré « Points d'attention », appel au rendez-vous, avertissement, textes de référence repliables. Page de liste `publications/index.html`.
+   - Premier article publié : « Créance impayée entre commerçants : comment agir ? » (texte de Sarah), en tête de la section Publications de la page principale.
 10. Premiers articles (idée : « Contester une marque, ou défendre la vôtre »).
 
 ### Étape 4 · Ce qui doit fonctionner avant l'ouverture

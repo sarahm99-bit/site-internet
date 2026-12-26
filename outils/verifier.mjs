@@ -41,6 +41,8 @@ const PAGES = [
   'domaines/conseil-juridique.html',
   'domaines/propriete-intellectuelle.html',
   'version-portrait/honoraires.html',
+  'publications/index.html',
+  'publications/creance-impayee-entre-commercants.html',
 ];
 const ECRANS = [
   { nom: 'ordinateur', width: 1440, height: 900 },
