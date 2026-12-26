@@ -1,4 +1,4 @@
-# Où on en est (dernière mise à jour : 15 décembre 2026)
+# Où on en est (dernière mise à jour : 26 décembre 2026)
 
 ## État du site
 - **Version principale** : `version-portrait/index.html`, en ligne sur https://sarahm99-bit.github.io/site-internet/version-portrait/
@@ -65,13 +65,46 @@ Décisions de Sarah :
 ## Idée de publication
 - « Contester une marque, ou défendre la vôtre » : les voies d'action (observations, opposition, preuve d'usage, nullité, déchéance, INPI ou tribunal), avec délais et articles du Code de la propriété intellectuelle. Inspiré d'un article de confrère : à réécrire entièrement avec les mots de Sarah, et vérifier chaque référence (articles et décisions) avant publication.
 
-## Prochaines étapes
-1. Valider la phrase sous le titre et la liste finale du Contentieux commercial.
-2. Rédiger un court texte par thème (situation, ce qu'on peut faire, exemple) → corrections de Sarah.
-3. Section « Comment ça se passe » (étapes : analyse, courrier et négociation, procédure, jugement, exécution ; vérifier la mention du tribunal des activités économiques de Lyon).
-4. Même travail pour Contentieux civil, puis Conseil juridique (découpé en sections : Rédaction contractuelle, Propriété intellectuelle avec la formation, Support juridique des entreprises avec les idées notées dans le README).
-5. Mise en page différente pour chaque page domaine (garder le haut de page actuel).
-6. Ensuite : page Honoraires (dans le menu), référencement, rubrique articles.
+## Plan d'action (établi le 26 décembre, à compléter par Sarah)
+
+### Étape 1 · Les textes des pages
+1. Contentieux civil : liste des thèmes (y mettre baux, vices cachés, responsabilité civile délictuelle), textes en mode définition ou cas concret, méthode en 4 étapes.
+2. Conseil juridique : sections Rédaction contractuelle, Propriété intellectuelle (renvoi vers la page PI), Support juridique des entreprises (idées notées dans le README : pré-contentieux, service juridique externalisé, recouvrement externalisé…).
+3. Propriété intellectuelle : textes définitifs des parties Conseil et Contentieux.
+4. Honoraires : textes définitifs ; décider du premier rendez-vous gratuit.
+5. Page principale : section Domaines à mettre à jour (4 domaines avec la PI), place de « Éclairer vos décisions, puis défendre vos choix ».
+
+### Étape 2 · La mise en page et les visuels
+6. Une mise en page différente par page domaine (pistes : lignes éditoriales, sommaire, mosaïque déjà prise par le commercial).
+7. Vidéos : Conseil juridique (piste : réunion avec signature), Propriété intellectuelle (à trouver).
+8. Icônes ou illustrations des domaines (prompt Claude Design à préparer).
+
+### Étape 3 · Les publications
+9. Modèle de page d'article (étiquette « Analyse de jurisprudence » ou « Fiche pratique », date, domaine).
+10. Premiers articles (idée : « Contester une marque, ou défendre la vôtre »).
+
+### Étape 4 · Ce qui doit fonctionner avant l'ouverture
+11. Menu sur mobile : aujourd'hui, sous 900 px de large, il ne reste que le bouton « Rendez-vous ».
+12. Formulaire de contact : le relier à un vrai envoi (ou à Cal.com) et retirer le faux message « envoyé ».
+13. Mentions légales et politique de confidentialité (obligatoires, surtout avec un formulaire).
+14. Accessibilité (audit impeccable) : contrastes trop faibles, bouton pause pour la vidéo et le mot qui change.
+15. Vidéos qui disparaissent dans Firefox : adresses fixes (jsDelivr).
+16. Vérification complète sur mobile et légèreté des pages (taille des vidéos et de la photo).
+
+### Étape 5 · La mise en ligne
+17. Nom de domaine (ex. sarahmostfa-avocat.fr) branché sur GitHub Pages.
+18. Faire de `version-portrait/` la page d'accueil réelle du site (aujourd'hui, la racine affiche encore l'ancienne version).
+19. Ranger ce qui ne doit pas être public : maquettes, propositions, essais, page de diagnostic (le dépôt et le site sont publics).
+20. Référencement : titre et description par page, sitemap, données « cabinet d'avocat », Google Search Console.
+21. Côté Sarah : fiche Google Business Profile, inscriptions aux annuaires (Barreau de Lyon, CNB).
+
+### Idées en réserve
+- Prise de rendez-vous en ligne avec Cal.com (maquette prête).
+- Page ou section « Moyens d'action » (en partie couverte par la méthode en 4 étapes).
+- SM = « Sur Mesure ».
+- Couvertures colorées façon nuancier pour la page PI.
+- FAQ par page domaine.
+- Logo et skyline de Lyon (en attente).
 
 ## À régler plus tard
 - Vidéos qui disparaissent par moments dans Firefox sur le Mac de Sarah (voir README, « Idées en attente »).
