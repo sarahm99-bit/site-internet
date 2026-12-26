@@ -17,7 +17,6 @@ PAGES={
      ("Vices cachés et malfaçons", "Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.", ""),
      ("Assurances", "Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.", ""),
      ("Cautionnement", "Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.", ""),
-     ("Consommation", "Litiges avec un professionnel : produit défectueux, prestation non conforme, <strong>clauses abusives</strong>.", ""),
    ],
    items=["Actions en responsabilité civile","Cautionnements","Baux d'habitation et loyers impayés","Indemnisation par les assurances","Contentieux de la consommation","Litiges de la construction et malfaçons"]),
  'contentieux-commercial': dict(
