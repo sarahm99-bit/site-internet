@@ -68,7 +68,7 @@ Décisions de Sarah :
 ## Plan d'action (établi le 26 décembre, à compléter par Sarah)
 
 ### Étape 1 · Les textes des pages
-1. Contentieux civil : liste des thèmes (y mettre baux, vices cachés, responsabilité civile délictuelle), textes en mode définition ou cas concret, méthode en 4 étapes.
+1. ~~Contentieux civil~~ : fait le 26 décembre, en lignes éditoriales (Responsabilité civile, Vices cachés et malfaçons, Assurances, Cautionnement, Consommation), mention « Et bien d'autres situations », méthode en 4 étapes. Baux retirés pour l'instant. Phrase sous le titre gardée. À relire par Sarah.
 2. Conseil juridique : sections Rédaction contractuelle, Propriété intellectuelle (renvoi vers la page PI), Support juridique des entreprises (idées notées dans le README : pré-contentieux, service juridique externalisé, recouvrement externalisé…).
 3. Propriété intellectuelle : textes définitifs des parties Conseil et Contentieux.
 4. Honoraires : textes définitifs ; décider du premier rendez-vous gratuit.

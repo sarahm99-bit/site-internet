@@ -10,6 +10,15 @@ PAGES={
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
    intro="Un différend avec un bailleur, une assurance, un professionnel ou un voisin peut vite devenir lourd à porter. J'analyse votre situation, je recherche une issue amiable lorsqu'elle est possible et, à défaut, je défends vos intérêts devant les juridictions civiles.",
    video='civil-livre-ouvert',
+   lignes=True,
+   etc="Et bien d'autres situations : chaque dossier est examiné au cas par cas.",
+   cards=[
+     ("Responsabilité civile", "Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.", ""),
+     ("Vices cachés et malfaçons", "Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.", ""),
+     ("Assurances", "Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.", ""),
+     ("Cautionnement", "La caution s'engage à payer la dette d'un autre si celui-ci ne le fait pas. La <strong>validité de l'engagement</strong>, son étendue, l'<strong>information due à la caution</strong> ou la <strong>disproportion</strong> de l'engagement au regard de ses biens et revenus peuvent être discutées.", ""),
+     ("Consommation", "Un professionnel ne livre pas, un produit tombe en panne, un contrat contient des <strong>clauses abusives</strong> : le droit de la consommation protège le consommateur, notamment par la <strong>garantie légale de conformité</strong>.", ""),
+   ],
    items=["Actions en responsabilité civile","Cautionnements","Baux d'habitation et loyers impayés","Indemnisation par les assurances","Contentieux de la consommation","Litiges de la construction et malfaçons"]),
  'contentieux-commercial': dict(
    num='02', title='Contentieux commercial', design=1, h2='Défendre votre activité.',
@@ -248,6 +257,13 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .card h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.12; margin-bottom: 14px; }
     .card p { font-size: 0.95rem; line-height: 1.7; color: var(--texte-2); }
     .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* Lignes éditoriales : titre à gauche, texte à droite, filets fins */
+    .lignes { border-top: 1px solid rgba(43, 33, 28, 0.18); }
+    .ligne { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 36px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
+    .ligne h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+    .ligne p { font-size: 1rem; line-height: 1.75; color: var(--texte-2); }
+    .ligne strong { font-weight: 600; color: var(--noir); }
+    .etc { margin-top: 28px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.25rem; color: var(--texte-2); }
     /* Mosaïque : rangées de deux encadrés en verre dépoli sur l'image de la page ; l'un s'ouvre en poussant l'autre */
     .mosaique { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .m-rang { display: flex; gap: 18px; min-width: 0; min-height: 300px; }
@@ -294,6 +310,7 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
         .mosaique { gap: 14px; }
         .m-rang { flex-direction: column; min-height: 0; gap: 14px; }
         .tuile { flex: none; padding: 24px 22px 26px; cursor: default; }
@@ -325,6 +342,14 @@ def corps1(p):
     {parts}
     {note}
 </main>'''
+    if p.get('lignes'):
+        lignes=''.join(f'<article class="ligne reveal"><h3>{t}</h3><p>{d}</p></article>' for t,d,c in p['cards'])
+        etc=f'<p class="etc reveal">{p["etc"]}</p>' if p.get('etc') else ''
+        return f'''<main class="body1">
+    <div class="lignes">{lignes}</div>
+    {etc}
+</main>
+{methode_html()}'''
     if p.get('mosaique'):
         tuile=lambda t,d,c,o: f'''<article class="tuile {c}{' ouvert' if o else ''}" tabindex="0"><div class="t-tete"><h3>{t}</h3><span class="t-plus" aria-hidden="true"></span></div><div class="t-corps"><p>{d}</p></div></article>'''
         cs=p['cards']
