@@ -8,7 +8,7 @@ PAGES={
  'contentieux-civil': dict(
    title='Contentieux civil', design=1,
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
-   video='civil-livre-ouvert', filigrane='--force: 0.9; --flou: 0px; --contraste: 1.4; --lumiere: 0.94; --voile: 0.5', cadre='net',
+   video='civil-livre-ouvert', filigrane='--lumiere: 0.5',
    suivi=True,
    etc=("Et bien d'autres situations", "Prêt entre particuliers non remboursé, contrat mal exécuté, annulation d'une vente, somme versée à tort, trouble anormal de voisinage, etc."),
    cards=[
@@ -20,21 +20,21 @@ PAGES={
  'contentieux-commercial': dict(
    title='Contentieux commercial', design=1,
    catch="Vous faites face à un différend dans le cadre de vos relations d'affaires.",
-   video='commercial-echecs-nb', filigrane='--force: 0.5; --flou: 0px', cadre='cote',
+   video='commercial-echecs-nb', filigrane='--lumiere: 0.62', cadre='cote',
    suivi=True,
    cards=[
      ("Responsabilité contractuelle", "Elle couvre les litiges nés de l'exécution d'un contrat : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'exécution forcée, une réduction du prix, la résolution du contrat ou des dommages et intérêts.", ""),
      ("Rupture brutale de relations commerciales", "La loi sanctionne le fait de mettre fin, même partiellement, à une relation commerciale établie sans préavis écrit suffisant, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, sous la menace d'une rupture, des conditions manifestement abusives.", ""),
      ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un courrier d'avocat suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : injonction de payer, référé-provision ou action au fond. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due.", ""),
      ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : concurrence déloyale (dénigrement, confusion, désorganisation d'une entreprise), parasitisme, ou encore pratiques restrictives de concurrence, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.", ""),
-     ("Contrefaçon", "Reproduire ou imiter une marque, une œuvre protégée ou un dessin et modèle sans l'autorisation de son titulaire constitue une contrefaçon. Différentes procédures permettent d'en faire constater les actes, notamment par une saisie-contrefaçon, d'en obtenir la cessation et d'être indemnisé.", ""),
      ("Contentieux <span class=\"nb\">post-acquisition</span> de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la garantie d'actif et de passif permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du prix définitif peut aussi donner lieu à contestation.", ""),
      ("Associés et dirigeants", "J'interviens également dans les litiges qui touchent à la vie de la société : conflits entre associés ou mise en cause de la responsabilité d'un dirigeant.", ""),
+     ("Contrefaçon", "Reproduire ou imiter une marque, une œuvre protégée ou un dessin et modèle sans l'autorisation de son titulaire constitue une contrefaçon. Différentes procédures permettent d'en faire constater les actes, notamment par une saisie-contrefaçon, d'en obtenir la cessation et d'être indemnisé.", ""),
    ]),
  'conseil-juridique': dict(
    title='Conseil', design=1, suivi=True,
    catch="Vous souhaitez sécuriser vos relations d'affaires, protéger vos créations ou bénéficier d'un appui juridique régulier.",
-   video='conseil-signature', filigrane='--force: 0.32',
+   video='conseil-signature', filigrane='--lumiere: 0.4',
    cards=[
      ("Rédaction contractuelle", "Un contrat bien rédigé prévient la plupart des litiges. Je rédige, relis et négocie vos contrats pour qu'ils traduisent fidèlement vos engagements : conditions générales de vente, contrats commerciaux, de prestation de services ou fournisseurs, accords de consortium, protocoles transactionnels, etc.", ""),
      ("Anticiper un litige", "Une relation se tend, un litige se dessine. Avant que la situation ne s'envenime, je vous aide à évaluer les forces et les faiblesses de votre position, à adopter la bonne posture et à explorer les pistes de résolution amiable.", ""),
@@ -143,6 +143,7 @@ HEAD='''<!DOCTYPE html>
         .cta-nav {{ grid-column: 3; }}
         .others {{ padding: 44px 20px; flex-direction: column; }}
         .callout-in {{ padding: 70px 20px; }}
+        .nav .logo {{ transition: opacity 0.3s; }} .nav.scrolled .logo {{ opacity: 0; pointer-events: none; }}
 {css_m}
     }}
     @media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }} }}
@@ -243,7 +244,7 @@ CSS1='''    /* En-tête commun */
     .a-toc { position: sticky; top: 110px; }
     .a-toc p { font-size: 0.8125rem; font-weight: 600; margin-bottom: 12px; }
     .a-toc ol { list-style: none; border-left: 1px solid rgba(43, 33, 28, 0.18); }
-    .a-toc a { display: block; padding: 7px 0 7px 16px; font-size: 0.9rem; line-height: 1.35; color: var(--texte-2); transition: color 0.3s; }
+    .a-toc a { display: block; padding: 7px 0 7px 16px; font-size: 0.875rem; line-height: 1.35; color: var(--texte-2); transition: color 0.3s; }
     .a-toc a:hover { color: var(--noir); }
     .a-body { max-width: 68ch; }
     .a-part + .a-part { margin-top: 56px; }
@@ -260,11 +261,11 @@ CSS1='''    /* En-tête commun */
     .a-encadre h2 { margin-bottom: 10px; }
     .a-cta { margin-top: 56px; padding: 34px 36px; border-radius: 20px; background: var(--noir); color: var(--blanc); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
     .a-cta p { font-weight: 500; font-size: 1.1875rem; line-height: 1.35; color: var(--blanc) !important; max-width: 22em; }
-    .a-cta-btn { padding: 14px 24px; border-radius: 100px; background: var(--fond-1); color: var(--noir); font-size: 0.9rem; font-weight: 500; white-space: nowrap; transition: background 0.3s; }
+    .a-cta-btn { padding: 14px 24px; border-radius: 100px; background: var(--fond-1); color: var(--noir); font-size: 0.875rem; font-weight: 500; white-space: nowrap; transition: background 0.3s; }
     .a-cta-btn:hover { background: var(--blanc); }
     .a-avert { margin-top: 28px; font-size: 0.875rem !important; font-style: italic; color: var(--texte-2) !important; }
     .a-refs { margin-top: 36px; border-top: 1px solid rgba(43, 33, 28, 0.18); padding-top: 18px; }
-    .a-refs summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+    .a-refs summary { cursor: pointer; font-weight: 600; font-size: 1rem; }
     .a-refs li { font-size: 0.875rem !important; line-height: 1.6 !important; }
     .a-refs a { color: var(--vert-dark); text-decoration: underline; text-underline-offset: 3px; }
     .pub-liste { max-width: 1300px; margin: 0 auto; padding: 70px 7vw 100px; display: grid; gap: 18px; }
@@ -273,32 +274,27 @@ CSS1='''    /* En-tête commun */
     .pub-item h2 { font-family: var(--titre); font-weight: 600; letter-spacing: -0.025em; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.12; margin: 14px 0 10px; }
     .pub-item.venir { background: none; border: 1px solid rgba(43, 33, 28, 0.2); } .pub-item.venir:hover { background: none; }
     .pub-item p { color: var(--texte-2); line-height: 1.7; max-width: 60ch; }
-    /* Thèmes : la liste suit la lecture, l'image de la page reste en filigrane */
-    .m-suivi { position: relative; background: var(--fond-1); }
+    /* Thèmes : la liste suit la lecture, texte clair posé sur l'image assombrie */
+    .m-suivi { position: relative; background: #211c18; color: var(--blanc); }
     .filigrane { position: absolute; inset: 0; }
     .filigrane-vue { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; }
-    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35) brightness(var(--lumiere, 1)) contrast(var(--contraste, 1)); opacity: var(--force, 0.4); }
-    .filigrane-vue::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.75), rgba(232, 223, 209, 0.35) 45%, rgba(232, 223, 209, 0.55)); opacity: var(--voile, 1); }
-    /* Image presque sans voile : haut éclairci pour le menu, thèmes en attente plus foncés */
-    .net .filigrane-vue::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(232, 223, 209, 0.62), rgba(232, 223, 209, 0) 26%); }
-    .net .filigrane-img { filter: sepia(0.2) brightness(var(--lumiere)) contrast(var(--contraste)); }
-    .net ~ .suivi .s-titres a:not(.on) { color: #4a3f37; }
+    .filigrane-img { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(var(--lumiere, 0.5)) sepia(0.25); }
     /* Vidéo verticale : posée à droite et fondue vers la gauche, pour voir les pièces en entier */
     .cote .filigrane-img, .cote .filigrane-img video { background-position: 50% 44%; object-position: 50% 44%; }
     @media (min-width: 901px) { .cote .filigrane-img { left: 32%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); } }
     .suivi { position: relative; max-width: 1300px; margin: 0 auto; padding: 0 7vw; display: grid; grid-template-columns: minmax(0, 6fr) 1px minmax(0, 7fr); gap: 3.6vw; }
     .s-titres, .s-filet { position: sticky; top: 19vh; height: 62vh; align-self: start; margin: 5vh 0; }
     .s-titres ul { list-style: none; position: relative; transition: transform 0.9s var(--ease); }
-    .s-titres a { display: block; width: fit-content; padding: min(6px, 0.65vh) 0; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; font-size: min(clamp(1.45rem, 2.3vw, 2.1rem), 3.5vh); text-wrap: balance; color: #6f6257; transform: scale(0.76); transform-origin: left center; transition: color 0.5s, transform 0.9s var(--ease); }
-    .s-titres a.pres, .s-titres a:hover { color: #544840; }
-    .s-titres a.on { color: var(--noir); transform: none; }
-    .s-groupe { margin-top: 1.6vh; font-size: 0.875rem; line-height: 1.5; color: var(--vert-dark); }
-    .s-filet { background: rgba(43, 33, 28, 0.25); }
-    .s-filet i { position: absolute; left: -1px; top: 0; width: 3px; height: 100%; background: var(--brun); transform-origin: top; transform: scaleY(0); }
+    .s-titres a { display: block; width: fit-content; padding: min(6px, 0.65vh) 0; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; font-size: min(clamp(1.45rem, 2.3vw, 2.1rem), 3.5vh); text-wrap: balance; color: #cfc4b7; transform: scale(0.76); transform-origin: left center; transition: color 0.5s, transform 0.9s var(--ease); }
+    .s-titres a.pres, .s-titres a:hover { color: #e2d9cd; }
+    .s-titres a.on { color: #fff; transform: none; }
+    .s-groupe { margin-top: 1.6vh; font-size: 0.875rem; line-height: 1.5; color: #cfc4b7; }
+    .s-filet { background: rgba(248, 243, 236, 0.28); }
+    .s-filet i { position: absolute; left: -1px; top: 0; width: 3px; height: 100%; background: var(--blanc); transform-origin: top; transform: scaleY(0); }
     .s-textes { padding: 5vh 0; }
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
     .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--noir); }
+    .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--blanc); }
     .nb { white-space: nowrap; }
     @media (min-width: 901px) {
         .anime .s-textes p { opacity: 0; transform: translateY(26px); transition: opacity 0.35s, transform 0.35s; }
@@ -320,7 +316,7 @@ CSS1M='''        .d-head-in { padding: 130px 20px 54px; }
         .suivi { display: block; padding: 20px 20px 30px; }
         .s-titres, .s-filet { display: none; }
         .s-textes { padding: 0; }
-        .s-textes article { min-height: 0; padding: 30px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.25); }
+        .s-textes article { min-height: 0; padding: 30px 0; border-bottom: 1px solid rgba(248, 243, 236, 0.28); }
         .s-textes article:last-child { border-bottom: 0; }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; font-size: 1.5rem; }
         .a-head { padding: 130px 20px 50px; }
@@ -396,7 +392,7 @@ def corps1(key):
     on=lambda i: ' class="on"' if i==0 else ''
     titres=''.join((f'<li class="s-groupe">{g}</li>' if g else '')+f'<li><a href="#theme-{i+1}"{on(i)}>{t}</a></li>' for i,(t,d,g) in enumerate(themes))
     textes=''.join(f'<article id="theme-{i+1}"{on(i)}><h2>{t}</h2><p>{d}</p></article>' for i,(t,d,g) in enumerate(themes))
-    return f'''<main class="m-suivi">
+    return f'''<main class="m-suivi" data-fonce>
     <div class="filigrane {p.get("cadre","")}" aria-hidden="true"{f' style="{p["filigrane"]}"' if p.get('filigrane') else ''}><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url({V}{p["video"]}.jpg)">{video(p["video"])}</div></div></div>
     <div class="suivi">
         <nav class="s-titres" aria-label="Thèmes"><ul>{titres}</ul></nav>

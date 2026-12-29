@@ -16,8 +16,8 @@
 ## Refonte du 29 décembre (demandes de Sarah, remplace les décisions plus anciennes ci-dessous)
 - Deux polices sur tout le site : une pour les titres de page et de section (Cormorant Garamond en attendant le choix de Sarah), Albert Sans pour tout le reste. Interlignes harmonisés.
 - Page principale : trois blocs (Contentieux civil, Contentieux commercial, Conseil), titres seuls, lien vers la page. Section publications retirée ; l'onglet Publications mène à la page « Analyses et décryptages » (`publications/index.html`).
-- Pages domaines, même modèle : en-tête brun avec titre et phrase, thèmes au défilement avec image en filigrane, sans gras, puis déroulement, rendez-vous, autres domaines en petit.
-- Contrefaçon : déplacée dans le Contentieux commercial. La page Propriété intellectuelle est fusionnée dans Conseil (l'ancienne adresse y renvoie).
+- Pages domaines, même modèle : en-tête brun avec titre et phrase, thèmes au défilement en texte clair sur l'image assombrie (choix de Sarah, inspiré de `relief/3.html`), sans gras, puis déroulement, rendez-vous, autres domaines en petit.
+- Contrefaçon : déplacée dans le Contentieux commercial, en dernier thème. La page Propriété intellectuelle est fusionnée dans Conseil (l'ancienne adresse y renvoie).
 - Conseil : textes à relire par Sarah (rédigés à partir de ses idées), ainsi que les quatre étapes « mission de conseil ».
 - **Choix attendus** : police des titres et style des blocs, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
 - Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
