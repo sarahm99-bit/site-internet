@@ -138,6 +138,7 @@
     .s-titres { position: sticky; top: 19vh; height: 62vh; align-self: start; }
     .s-titres ul { list-style: none; position: relative; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
     .s-titres a { display: block; width: fit-content; padding: 13px 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.04em; line-height: 1.05; font-size: clamp(2rem, 3.3vw, 3rem); color: #8f8378; transform: scale(0.8); transform-origin: left center; transition: color 0.5s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .s-titres a.suite { font-size: clamp(1.7rem, 2.8vw, 2.55rem); }
     .s-titres a:hover { color: var(--texte-2); }
     .s-titres a.on { color: var(--noir); transform: none; }
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
@@ -207,6 +208,7 @@
         .s-titres { display: none; }
         .s-textes article, .suivi.anime .s-textes article { min-height: 0; padding: 26px 0; opacity: 1; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 1.7rem; }
+        .s-textes .suite h2 { font-size: 1.5rem; }
         .s-textes p { font-size: 1rem; line-height: 1.75; }
         .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
         .a-head { padding: 130px 20px 50px; }
@@ -255,10 +257,9 @@
 </header>
 <main class="body1">
     <div class="suivi">
-        <nav class="s-titres" aria-label="Thèmes"><ul><li><a href="#theme-1" class="on">Responsabilité civile</a></li><li><a href="#theme-2">Vices cachés et malfaçons</a></li><li><a href="#theme-3">Assurances</a></li><li><a href="#theme-4">Cautionnement</a></li></ul></nav>
-        <div class="s-textes"><article id="theme-1" class="on"><h2>Responsabilité civile</h2><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article id="theme-2"><h2>Vices cachés et malfaçons</h2><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article id="theme-3"><h2>Assurances</h2><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article id="theme-4"><h2>Cautionnement</h2><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div>
+        <nav class="s-titres" aria-label="Thèmes"><ul><li><a href="#theme-1" class="on">Responsabilité civile</a></li><li><a href="#theme-2">Vices cachés et malfaçons</a></li><li><a href="#theme-3">Assurances</a></li><li><a href="#theme-4">Cautionnement</a></li><li><a href="#theme-5" class="suite">Et bien d'autres situations</a></li></ul></nav>
+        <div class="s-textes"><article id="theme-1" class="on"><h2>Responsabilité civile</h2><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article id="theme-2"><h2>Vices cachés et malfaçons</h2><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article id="theme-3"><h2>Assurances</h2><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article id="theme-4"><h2>Cautionnement</h2><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article><article id="theme-5" class="suite"><h2>Et bien d'autres situations</h2><p><strong>Prêt entre particuliers</strong> non remboursé, contrat mal exécuté, <strong>annulation d'une vente</strong>, somme versée à tort, <strong>trouble anormal de voisinage</strong>, etc.</p></article></div>
     </div>
-    <p class="etc reveal">Et bien d'autres situations.</p>
 </main>
 <script>
 (function () {
@@ -268,7 +269,8 @@
     bloc.classList.add('anime');
     function centrer() {
         var li = liens[actif].parentNode;
-        liste.style.transform = 'translateY(' + (liste.parentNode.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2) + 'px)';
+        var y = liste.parentNode.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2;
+        liste.style.transform = 'translateY(' + Math.max(y, 72 - innerHeight * 0.19) + 'px)';
     }
     function suivre() {
         attente = false;

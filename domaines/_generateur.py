@@ -11,7 +11,7 @@ PAGES={
    intro="Un différend avec un bailleur, une assurance, un professionnel ou un voisin peut vite devenir lourd à porter. J'analyse votre situation, je recherche une issue amiable lorsqu'elle est possible et, à défaut, je défends vos intérêts devant les juridictions civiles.",
    video='civil-livre-ouvert',
    suivi=True,
-   etc="Et bien d'autres situations.",
+   etc=("Et bien d'autres situations", "<strong>Prêt entre particuliers</strong> non remboursé, contrat mal exécuté, <strong>annulation d'une vente</strong>, somme versée à tort, <strong>trouble anormal de voisinage</strong>, etc."),
    cards=[
      ("Responsabilité civile", "Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.", ""),
      ("Vices cachés et malfaçons", "Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.", ""),
@@ -304,6 +304,7 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .s-titres { position: sticky; top: 19vh; height: 62vh; align-self: start; }
     .s-titres ul { list-style: none; position: relative; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
     .s-titres a { display: block; width: fit-content; padding: 13px 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.04em; line-height: 1.05; font-size: clamp(2rem, 3.3vw, 3rem); color: #8f8378; transform: scale(0.8); transform-origin: left center; transition: color 0.5s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .s-titres a.suite { font-size: clamp(1.7rem, 2.8vw, 2.55rem); }
     .s-titres a:hover { color: var(--texte-2); }
     .s-titres a.on { color: var(--noir); transform: none; }
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
@@ -369,6 +370,7 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .s-titres { display: none; }
         .s-textes article, .suivi.anime .s-textes article { min-height: 0; padding: 26px 0; opacity: 1; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 1.7rem; }
+        .s-textes .suite h2 { font-size: 1.5rem; }
         .s-textes p { font-size: 1rem; line-height: 1.75; }
         .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
         .a-head { padding: 130px 20px 50px; }
@@ -408,7 +410,8 @@ SUIVI_JS="""<script>
     bloc.classList.add('anime');
     function centrer() {
         var li = liens[actif].parentNode;
-        liste.style.transform = 'translateY(' + (liste.parentNode.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2) + 'px)';
+        var y = liste.parentNode.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2;
+        liste.style.transform = 'translateY(' + Math.max(y, 72 - innerHeight * 0.19) + 'px)';
     }
     function suivre() {
         attente = false;
@@ -438,15 +441,15 @@ def corps1(p):
     {note}
 </main>'''
     if p.get('suivi'):
-        titres=''.join(f'<li><a href="#theme-{i+1}"{" class=\"on\"" if i==0 else ""}>{t}</a></li>' for i,(t,d,c) in enumerate(p['cards']))
-        textes=''.join(f'<article id="theme-{i+1}"{" class=\"on\"" if i==0 else ""}><h2>{t}</h2><p>{d}</p></article>' for i,(t,d,c) in enumerate(p['cards']))
-        etc=f'<p class="etc reveal">{p["etc"]}</p>' if p.get('etc') else ''
+        themes=[(t,d,'') for t,d,c in p['cards']]+([(*p['etc'],'suite')] if p.get('etc') else [])
+        cl=lambda i,x: f' class="{" ".join(filter(None,["on" if i==0 else "",x]))}"' if i==0 or x else ''
+        titres=''.join(f'<li><a href="#theme-{i+1}"{cl(i,c)}>{t}</a></li>' for i,(t,d,c) in enumerate(themes))
+        textes=''.join(f'<article id="theme-{i+1}"{cl(i,c)}><h2>{t}</h2><p>{d}</p></article>' for i,(t,d,c) in enumerate(themes))
         return f'''<main class="body1">
     <div class="suivi">
         <nav class="s-titres" aria-label="Thèmes"><ul>{titres}</ul></nav>
         <div class="s-textes">{textes}</div>
     </div>
-    {etc}
 </main>
 {SUIVI_JS}
 {methode_html()}'''
