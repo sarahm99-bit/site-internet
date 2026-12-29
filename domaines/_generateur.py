@@ -591,7 +591,7 @@ del PAGES['_honoraires']
 # ═════ Publications ═════
 ARTICLES=[
  dict(slug='creance-impayee-entre-commercants', titre="Créance impayée entre commerçants : comment agir ?",
-      type='Fiche pratique', domaine='Contentieux commercial', maj='Décembre 2026',
+      type='Guide du dirigeant', domaine='Contentieux commercial', maj='Décembre 2026',
       chapo="Vous avez livré, facturé, relancé, et votre client ne paie toujours pas. Entre commerçants, vous disposez de plusieurs moyens d’action.",
       sommaire=[('sans-juge','Agir sans juge'),('devant-le-juge','Agir devant le juge'),('points-attention','Points d’attention'),('si-on-vous-reclame','Si l’on vous réclame une facture'),('consulter','Quand consulter un avocat'),('textes','Textes de référence')]),
 ]
