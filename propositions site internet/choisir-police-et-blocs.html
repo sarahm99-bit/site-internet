@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Choisir la police des titres et le style des blocs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Besley:wght@400&family=Brygada+1918:wght@500&family=Ysabeau:wght@600&family=Gupter:wght@500&family=Familjen+Grotesk:wght@500&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; font: 400 1rem/1.5 'Albert Sans', sans-serif; background: #f2ece3; color: #2b211c; }
+.barre { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 12px 20px; background: #fffdf9; border-bottom: 1px solid #cfc3b2; }
+.barre label { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; }
+select { font: 500 0.9375rem 'Albert Sans', sans-serif; padding: 9px 12px; border: 1px solid #8d7f72; border-radius: 6px; background: #fff; color: inherit; max-width: 60vw; }
+iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
+.compare { flex: 1; overflow: auto; padding: 40px 5vw 60px; }
+.compare > p { max-width: 44em; margin-bottom: 34px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 0 5vw; }
+.spec { padding: 24px 0 34px; border-top: 1px solid #a89a8b; }
+.spec h2 { font-size: 1rem; font-weight: 600; }
+.spec .n { color: #6b5c51; }
+.spec .t { margin: 18px 0 10px; font-size: clamp(2.5rem, 4.4vw, 3.9rem); line-height: 1.06; letter-spacing: -0.015em; font-size-adjust: 0.42; }
+.spec button { margin-top: 16px; font: 500 0.9375rem 'Albert Sans', sans-serif; padding: 10px 18px; border: 1px solid #2b211c; border-radius: 100px; background: none; color: inherit; cursor: pointer; }
+.spec button:hover { background: #2b211c; color: #f8f3ec; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="barre">
+    <label>Page <select id="page">
+        <option value="">Comparer les polices</option>
+        <option value="version-portrait/index.html#domaines">Accueil, les trois blocs</option>
+        <option value="version-portrait/index.html#presentation">Accueil, présentation</option>
+        <option value="domaines/contentieux-civil.html">Contentieux civil</option>
+        <option value="domaines/contentieux-commercial.html">Contentieux commercial</option>
+        <option value="domaines/conseil-juridique.html">Conseil</option>
+        <option value="publications/index.html">Publications</option>
+    </select></label>
+    <label>Police des titres <select id="police"></select></label>
+    <label id="lblocs">Blocs <select id="blocs">
+        <option value="a">A. Images teintées (en place)</option>
+        <option value="b">B. Colonnes et filets, sans image</option>
+        <option value="c">C. Images claires, titre dessous</option>
+    </select></label>
+</div>
+<div class="compare" id="compare">
+    <p>Seule la police des titres change. Le reste du site reste en Albert Sans, comme ce texte.</p>
+    <div class="grille" id="grille"></div>
+</div>
+<iframe id="vue" title="Aperçu du site" hidden></iframe>
+<script>
+var POLICES = [
+    ['Besley', 400, "Caractère à empattements épais, dans la tradition des imprimés juridiques et des en-têtes de journaux. Présence forte."],
+    ['Brygada 1918', 500, "Caractère de livre dessiné en Pologne en 1918. Doux, posé, peu vu sur le web."],
+    ['Gupter', 500, "Étroit et sobre, proche d'un caractère d'édition. Discret, efficace pour les titres longs."],
+    ['Ysabeau', 600, "Sans empattement, aux proportions d'un Garamond. Classique et contemporain, le plus proche du texte."],
+    ['Familjen Grotesk', 500, "Sans empattement, franc. Le plus moderne, le moins « cabinet traditionnel »."],
+    ['Cormorant Garamond', 600, "La police actuelle, pour comparer."]
+];
+var BLOCS = {
+    a: '',
+    b: '.dom .blocs{margin-left:0;margin-right:0;margin-bottom:0;padding-bottom:110px;height:auto}.bloc{min-height:300px;justify-content:space-between;color:var(--noir)!important;padding:26px 28px 30px!important;border-top:1px solid var(--noir);border-left:1px solid rgba(43,33,28,.28);transition:background-color .4s,color .4s}.bloc:first-child{border-left:0}.bloc::before,.bloc::after{display:none}.bloc:hover,.bloc:focus-visible{flex-grow:1!important;background:var(--teinte);color:var(--blanc)!important}@media(max-width:900px){.dom .blocs{padding-bottom:70px}.bloc{min-height:150px;border-left:0}}',
+    c: '.dom .blocs{gap:28px;margin-left:0;margin-right:0;padding-bottom:110px;height:auto}.bloc{overflow:visible;flex-direction:row;align-items:center;justify-content:space-between;color:var(--noir)!important;padding:calc(clamp(240px,40vh,400px) + 20px) 0 0!important}.bloc::before{inset:0 0 auto 0;height:clamp(240px,40vh,400px);filter:sepia(.25)!important;transform:none!important}.bloc::after{display:none}.bloc-t{font-size:clamp(1.6rem,2.3vw,2.2rem)!important}.bloc:hover,.bloc:focus-visible{flex-grow:1!important}.bloc:hover::before{filter:none!important}@media(max-width:900px){.dom .blocs{padding-bottom:70px}}'
+};
+var $ = function (i) { return document.getElementById(i); }, vue = $('vue');
+try { sessionStorage.setItem('v3-intro', '1'); } catch (e) {}
+POLICES.forEach(function (p, i) {
+    $('police').add(new Option(p[0] + (i === 5 ? ' (actuelle)' : ''), i));
+    var d = document.createElement('div'); d.className = 'spec';
+    d.innerHTML = '<h2></h2><p class="n"></p><p class="t">Contentieux commercial<br>Sarah Mostfa</p><p>Vous faites face à un différend dans le cadre de vos relations d\'affaires.</p><button type="button">Voir sur le site</button>';
+    d.querySelector('h2').textContent = p[0]; d.querySelector('.n').textContent = p[2];
+    d.querySelector('.t').style.fontFamily = "'" + p[0] + "', serif"; d.querySelector('.t').style.fontWeight = p[1];
+    d.querySelector('button').onclick = function () { $('police').value = i; $('page').value = 'version-portrait/index.html#domaines'; charger(); };
+    $('grille').appendChild(d);
+});
+function appliquer() {
+    var doc; try { doc = vue.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.head || !doc.body) return;
+    if (!doc.getElementById('essai-police')) {
+        var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = document.querySelector('link[href*="googleapis"]').href; doc.head.appendChild(l);
+        var s = doc.createElement('style'); s.id = 'essai-police'; doc.head.appendChild(s);
+    }
+    var p = POLICES[$('police').value], f = "'" + p[0] + "', Georgia, serif", css = '';
+    if (+$('police').value !== 5) css = ':root{--titre:' + f + '!important;--serif:' + f + '!important;--display:' + f + '!important}'
+        + 'h1,h1 *,.t2,.logo,.name,.pn-name,.fly,.dom-phrase,.dom-phrase *,.bloc-t,.rdv h2,.rdv h2 *,.tl-title h3,.pub-item h2,.form-done p:first-child{font-weight:' + p[1] + '!important;font-size-adjust:.42;letter-spacing:-.015em!important;word-spacing:0!important}';
+    doc.getElementById('essai-police').textContent = css + BLOCS[$('blocs').value];
+    if (vue.contentWindow) vue.contentWindow.dispatchEvent(new Event('resize'));
+}
+function charger() {
+    var v = $('page').value;
+    $('compare').hidden = !!v; vue.hidden = !v; $('lblocs').hidden = v.indexOf('#domaines') < 0;
+    if (v) vue.src = '../' + v.replace('.html', '.html?essai=' + Date.now());
+}
+vue.addEventListener('load', function () {
+    appliquer();
+    var h = $('page').value.split('#')[1];
+    if (h) setTimeout(function () { var d = vue.contentDocument, e = d.getElementById(h); d.documentElement.style.scrollBehavior = 'auto'; if (e) e.scrollIntoView(); }, 500);
+});
+$('page').onchange = charger; $('police').onchange = appliquer; $('blocs').onchange = appliquer; charger();
+</script>
+</body>
+</html>

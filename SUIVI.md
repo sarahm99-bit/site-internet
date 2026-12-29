@@ -1,4 +1,4 @@
-# Où on en est (dernière mise à jour : 26 décembre 2026)
+# Où on en est (dernière mise à jour : 29 décembre 2026)
 
 ## État du site
 - **Version principale** : `version-portrait/index.html`, en ligne sur https://sarahm99-bit.github.io/site-internet/version-portrait/
@@ -12,6 +12,15 @@
   - Contentieux commercial : vidéo d'échecs noir et blanc.
   - Conseil juridique : vidéo d'échecs en bois pour l'instant, à remplacer (piste : `propositions site internet/videos-a-garder/reunion-signature-documents.mp4`).
 - **Vérifications** : `node outils/verifier.mjs` avant et après chaque modification (règles dans `CLAUDE.md`).
+
+## Refonte du 29 décembre (demandes de Sarah, remplace les décisions plus anciennes ci-dessous)
+- Deux polices sur tout le site : une pour les titres de page et de section (Cormorant Garamond en attendant le choix de Sarah), Albert Sans pour tout le reste. Interlignes harmonisés.
+- Page principale : trois blocs (Contentieux civil, Contentieux commercial, Conseil), titres seuls, lien vers la page. Section publications retirée ; l'onglet Publications mène à la page « Analyses et décryptages » (`publications/index.html`).
+- Pages domaines, même modèle : en-tête brun avec titre et phrase, thèmes au défilement avec image en filigrane, sans gras, puis déroulement, rendez-vous, autres domaines en petit.
+- Contrefaçon : déplacée dans le Contentieux commercial. La page Propriété intellectuelle est fusionnée dans Conseil (l'ancienne adresse y renvoie).
+- Conseil : textes à relire par Sarah (rédigés à partir de ses idées), ainsi que les quatre étapes « mission de conseil ».
+- **Choix attendus** : police des titres et style des blocs, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
+- Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
 
 ## En cours : textes du Contentieux commercial
 Décisions de Sarah :

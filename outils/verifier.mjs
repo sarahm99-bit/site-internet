@@ -39,7 +39,6 @@ const PAGES = [
   'domaines/contentieux-civil.html',
   'domaines/contentieux-commercial.html',
   'domaines/conseil-juridique.html',
-  'domaines/propriete-intellectuelle.html',
   'version-portrait/honoraires.html',
   'publications/index.html',
   'publications/creance-impayee-entre-commercants.html',
