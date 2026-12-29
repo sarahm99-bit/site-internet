@@ -1,3 +1,4 @@
+import re
 import os
 import os
 OUT=os.path.dirname(os.path.abspath(__file__))+'/'
@@ -24,13 +25,14 @@ PAGES={
    catch="Vous faites face à un différend dans le cadre de vos relations d'affaires.",
    intro="Un litige avec un partenaire, un concurrent ou un associé peut fragiliser votre activité. J'évalue les enjeux et les risques avec vous, puis je défends vos intérêts, par la négociation comme devant les juridictions commerciales.",
    video='civil-echecs-noir-blanc',
-   mosaique=True,
+   suivi=True,
+   fonds=['#f2ece3','#ebe2d5','#e9e4d5','#eee2d7','#e6ddcf','#f2ece3'],
    cards=[
      ("Responsabilité contractuelle", "Elle couvre les litiges nés de <strong>l'exécution d'un contrat</strong> : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'<strong>exécution forcée</strong>, une réduction du prix, la <strong>résolution du contrat</strong> ou des <strong>dommages et intérêts</strong>.", ""),
      ("Rupture brutale de relations commerciales", "La loi sanctionne le fait de mettre fin, même partiellement, à une <strong>relation commerciale établie</strong> sans <strong>préavis écrit suffisant</strong>, compte tenu notamment de sa durée. Elle sanctionne aussi le fait d'obtenir, <strong>sous la menace d'une rupture</strong>, des conditions manifestement abusives.", "brun"),
      ("Recouvrement de créances", "Une facture reste impayée malgré les relances. Un <strong>courrier d'avocat</strong> suffit parfois à débloquer la situation ; à défaut, plusieurs voies s'offrent au créancier : <strong>injonction de payer</strong>, <strong>référé-provision</strong> ou <strong>action au fond</strong>. À l'inverse, une somme réclamée peut être contestée si elle n'est pas due.", ""),
      ("Contentieux de la concurrence", "Ce contentieux regroupe les litiges nés des relations avec vos concurrents et vos partenaires sur le marché. La concurrence est libre, mais encadrée : <strong>concurrence déloyale</strong> (dénigrement, confusion, désorganisation d'une entreprise), <strong>parasitisme</strong>, ou encore <strong>pratiques restrictives de concurrence</strong>, comme le fait d'imposer à un partenaire un déséquilibre significatif dans les obligations des parties.", ""),
-     ("Contentieux post-acquisition de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la <strong>garantie d'actif et de passif</strong> permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du <strong>prix définitif</strong> peut aussi donner lieu à contestation.", "vert"),
+     ("Contentieux <span class=\"nb\">post-acquisition</span> de société", "Après le rachat d'une société, des dettes ou des risques non révélés peuvent apparaître : la <strong>garantie d'actif et de passif</strong> permet alors, dans les conditions prévues par l'acte de cession, d'en obtenir la prise en charge par le cédant. Le calcul du <strong>prix définitif</strong> peut aussi donner lieu à contestation.", "vert"),
      ("Associés et dirigeants", "J'interviens également dans les litiges qui touchent à la vie de la société : <strong>conflits entre associés</strong> ou mise en cause de la <strong>responsabilité d'un dirigeant</strong>.", ""),
    ],
    items=["Inexécution, retard ou mauvaise exécution contractuelle","Responsabilité civile délictuelle","Concurrence déloyale et parasitisme","Rupture brutale de relations commerciales","Conflits entre associés","Contrefaçon","Recouvrement de créances"]),
@@ -300,19 +302,28 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .pub-item h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; margin: 14px 0 10px; }
     .pub-item p { color: var(--texte-2); line-height: 1.7; max-width: 60ch; }
     /* Titres qui suivent la lecture */
-    .suivi { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 5vw; }
-    .s-titres { position: sticky; top: 19vh; height: 62vh; align-self: start; }
+    .nb { white-space: nowrap; }
+    .m-suivi { background: var(--fond-theme, transparent); box-shadow: 0 0 0 100vmax var(--fond-theme, transparent); clip-path: inset(0 -100vmax); transition: background-color 1.1s, box-shadow 1.1s; }
+    .suivi { display: grid; grid-template-columns: minmax(0, 6fr) 1px minmax(0, 7fr); gap: 3.2vw; }
+    .s-titres, .s-filet { position: sticky; top: 19vh; height: 62vh; align-self: start; }
     .s-titres ul { list-style: none; position: relative; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-    .s-titres a { display: block; width: fit-content; padding: 13px 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.04em; line-height: 1.05; font-size: clamp(2rem, 3.3vw, 3rem); color: #8f8378; transform: scale(0.8); transform-origin: left center; transition: color 0.5s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-    .s-titres a.suite { font-size: clamp(1.7rem, 2.8vw, 2.55rem); }
-    .s-titres a:hover { color: var(--texte-2); }
+    .s-titres a { display: block; width: fit-content; padding: min(9px, 0.95vh) 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.04em; line-height: 1.04; font-size: min(clamp(1.7rem, 2.5vw, 2.3rem), 3.9vh); text-wrap: balance; color: #7a6f64; transform: scale(0.82); transform-origin: left center; transition: color 0.5s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .s-titres a.suite { font-size: min(clamp(1.5rem, 2.2vw, 2rem), 3.5vh); }
+    .s-titres a.pres, .s-titres a:hover { color: #5d5047; }
     .s-titres a.on { color: var(--noir); transform: none; }
+    .s-filet { background: rgba(43, 33, 28, 0.15); }
+    .s-filet i { position: absolute; left: -0.5px; top: 0; width: 2px; height: 100%; background: var(--brun); transform-origin: top; transform: scaleY(0); }
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
-    .suivi.anime .s-textes article { opacity: 0.3; transition: opacity 0.6s; }
-    .suivi.anime .s-textes article.on { opacity: 1; }
     .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .s-textes p { font-size: 1.1rem; line-height: 1.8; color: var(--texte-2); }
+    .s-textes p { max-width: 31rem; margin: 0 auto; color: var(--texte-2); }
+    .s-textes .acc { display: block; font-size: 1.1875rem; line-height: 1.6; color: var(--noir); }
+    .s-textes .reste { display: block; margin-top: 16px; font-size: 1rem; line-height: 1.7; }
     .s-textes strong { font-weight: 600; color: var(--noir); }
+    @media (min-width: 901px) {
+        .anime .s-textes .acc, .anime .s-textes .reste { opacity: 0; transform: translateY(26px); transition: opacity 0.35s, transform 0.35s; }
+        .anime .s-textes .on .acc, .anime .s-textes .on .reste { opacity: 1; transform: none; transition: opacity 0.9s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: 0.12s; }
+        .anime .s-textes .on .reste { transition-delay: 0.32s; }
+    }
     /* Lignes éditoriales : titre à gauche, texte à droite, filets fins */
     .lignes { border-top: 1px solid rgba(43, 33, 28, 0.18); }
     .ligne { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 36px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
@@ -367,11 +378,14 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
         .suivi { display: block; border-top: 1px solid rgba(43, 33, 28, 0.18); }
-        .s-titres { display: none; }
-        .s-textes article, .suivi.anime .s-textes article { min-height: 0; padding: 26px 0; opacity: 1; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
+        .s-titres, .s-filet { display: none; }
+        .m-suivi { background: none; box-shadow: none; }
+        .s-textes article { min-height: 0; padding: 26px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 1.7rem; }
         .s-textes .suite h2 { font-size: 1.5rem; }
-        .s-textes p { font-size: 1rem; line-height: 1.75; }
+        .s-textes p { max-width: none; }
+        .s-textes .acc { font-size: 1.0625rem; }
+        .s-textes .reste { margin-top: 10px; }
         .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
         .a-head { padding: 130px 20px 50px; }
         .a-wrap { grid-template-columns: 1fr; padding: 50px 20px 80px; }
@@ -407,6 +421,7 @@ SUIVI_JS="""<script>
     var bloc = document.querySelector('.suivi'), liste = bloc.querySelector('ul');
     var liens = [].slice.call(liste.querySelectorAll('a')), textes = [].slice.call(bloc.querySelectorAll('article'));
     var reduit = matchMedia('(prefers-reduced-motion: reduce)'), actif = -1, attente = false;
+    var main = bloc.parentNode, zone = bloc.querySelector('.s-textes'), jauge = bloc.querySelector('.s-filet i'), fonds = (bloc.dataset.fonds || '').split(',');
     bloc.classList.add('anime');
     function centrer() {
         var li = liens[actif].parentNode;
@@ -417,10 +432,13 @@ SUIVI_JS="""<script>
         attente = false;
         var c = innerHeight / 2, choix = 0, min = Infinity;
         textes.forEach(function (t, i) { var b = t.getBoundingClientRect(), e = Math.abs((b.top + b.bottom) / 2 - c); if (e < min) { min = e; choix = i; } });
+        var z = zone.getBoundingClientRect();
+        jauge.style.transform = 'scaleY(' + Math.max(0, Math.min(1, (c - z.top) / z.height)) + ')';
         if (choix === actif) return;
         actif = choix;
+        if (fonds[choix]) main.style.setProperty('--fond-theme', fonds[choix]);
         textes.forEach(function (t, i) { t.classList.toggle('on', i === choix); });
-        liens.forEach(function (l, i) { l.classList.toggle('on', i === choix); if (i === choix) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        liens.forEach(function (l, i) { l.classList.toggle('on', i === choix); l.classList.toggle('pres', Math.abs(i - choix) === 1); if (i === choix) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
         centrer();
     }
     liens.forEach(function (l, i) {
@@ -432,6 +450,10 @@ SUIVI_JS="""<script>
     suivre();
 })();
 </script>"""
+def deux_temps(d):
+    # première phrase (l'essentiel), puis le détail
+    m=re.search(r'[.?] (?=[A-ZÀ-Ý])',d)
+    return f'<span class="acc">{d[:m.start()+1]}</span> <span class="reste">{d[m.end():]}</span>' if m else f'<span class="acc">{d}</span>'
 def corps1(p):
     if 'parts' in p:
         parts=''.join(f'<section class="part"><h2 class="part-title reveal">{t}</h2>{cartes_html(c)}</section>' for t,c in p['parts'])
@@ -444,10 +466,12 @@ def corps1(p):
         themes=[(t,d,'') for t,d,c in p['cards']]+([(*p['etc'],'suite')] if p.get('etc') else [])
         cl=lambda i,x: f' class="{" ".join(filter(None,["on" if i==0 else "",x]))}"' if i==0 or x else ''
         titres=''.join(f'<li><a href="#theme-{i+1}"{cl(i,c)}>{t}</a></li>' for i,(t,d,c) in enumerate(themes))
-        textes=''.join(f'<article id="theme-{i+1}"{cl(i,c)}><h2>{t}</h2><p>{d}</p></article>' for i,(t,d,c) in enumerate(themes))
-        return f'''<main class="body1">
-    <div class="suivi">
+        textes=''.join(f'<article id="theme-{i+1}"{cl(i,c)}><h2>{t}</h2><p>{deux_temps(d)}</p></article>' for i,(t,d,c) in enumerate(themes))
+        fonds=f' data-fonds="{",".join(p["fonds"])}"' if p.get('fonds') else ''
+        return f'''<main class="body1 m-suivi">
+    <div class="suivi"{fonds}>
         <nav class="s-titres" aria-label="Thèmes"><ul>{titres}</ul></nav>
+        <div class="s-filet" aria-hidden="true"><i></i></div>
         <div class="s-textes">{textes}</div>
     </div>
 </main>

@@ -2,7 +2,7 @@
 import os, re
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOM = os.path.join(ICI, '..', '..', 'domaines')
-src = open(os.path.join(DOM, 'contentieux-commercial.html'), encoding='utf-8').read()
+src = open(os.path.join(ICI, 'contentieux-commercial-mosaique.html'), encoding='utf-8').read()
 civil = open(os.path.join(DOM, 'contentieux-civil.html'), encoding='utf-8').read()
 suivi_js = re.search(r'</main>\s*(<script>.*?</script>)', civil, re.S).group(1)
 T = re.findall(r'<article class="tuile[^>]*>.*?<h3>(.*?)</h3>.*?<div class="t-corps"><p>(.*?)</p></div></article>', src, re.S)
