@@ -133,8 +133,11 @@
     .m-suivi { position: relative; background: var(--fond-1); }
     .filigrane { position: absolute; inset: 0; }
     .filigrane-vue { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; }
-    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35); opacity: var(--force, 0.4); }
+    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35) contrast(var(--contraste, 1)); opacity: var(--force, 0.4); }
     .filigrane-vue::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.75), rgba(232, 223, 209, 0.35) 45%, rgba(232, 223, 209, 0.55)); }
+    /* Vidéo verticale : posée à droite et fondue vers la gauche, pour voir les pièces en entier */
+    .cote .filigrane-img, .cote .filigrane-img video { background-position: 50% 44%; object-position: 50% 44%; }
+    @media (min-width: 901px) { .cote .filigrane-img { left: 32%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); } }
     .suivi { position: relative; max-width: 1300px; margin: 0 auto; padding: 0 7vw; display: grid; grid-template-columns: minmax(0, 6fr) 1px minmax(0, 7fr); gap: 3.6vw; }
     .s-titres, .s-filet { position: sticky; top: 19vh; height: 62vh; align-self: start; margin: 5vh 0; }
     .s-titres ul { list-style: none; position: relative; transition: transform 0.9s var(--ease); }
@@ -208,9 +211,9 @@
     <p class="catch reveal" style="--d:300ms">Vous faites face à un différend dans le cadre de vos relations d'affaires.</p>
 </div></header>
 <main class="m-suivi">
-    <div class="filigrane" aria-hidden="true"><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url(../assets/videos/domaines/civil-echecs-noir-blanc.jpg)"><video muted loop playsinline autoplay preload="auto" poster="../assets/videos/domaines/civil-echecs-noir-blanc.jpg" aria-hidden="true">
-            <source src="../assets/videos/domaines/civil-echecs-noir-blanc.mp4" type="video/mp4">
-            <source src="../assets/videos/domaines/civil-echecs-noir-blanc.webm" type="video/webm">
+    <div class="filigrane cote" aria-hidden="true" style="--force: 0.5; --flou: 0px"><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url(../assets/videos/domaines/commercial-echecs-nb.jpg)"><video muted loop playsinline autoplay preload="auto" poster="../assets/videos/domaines/commercial-echecs-nb.jpg" aria-hidden="true">
+            <source src="../assets/videos/domaines/commercial-echecs-nb.mp4" type="video/mp4">
+            <source src="../assets/videos/domaines/commercial-echecs-nb.webm" type="video/webm">
         </video></div></div></div>
     <div class="suivi">
         <nav class="s-titres" aria-label="Thèmes"><ul><li><a href="#theme-1" class="on">Responsabilité contractuelle</a></li><li><a href="#theme-2">Rupture brutale de relations commerciales</a></li><li><a href="#theme-3">Recouvrement de créances</a></li><li><a href="#theme-4">Contentieux de la concurrence</a></li><li><a href="#theme-5">Contrefaçon</a></li><li><a href="#theme-6">Contentieux <span class="nb">post-acquisition</span> de société</a></li><li><a href="#theme-7">Associés et dirigeants</a></li></ul></nav>

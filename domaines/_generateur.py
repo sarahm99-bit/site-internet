@@ -8,7 +8,7 @@ PAGES={
  'contentieux-civil': dict(
    title='Contentieux civil', design=1,
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
-   video='civil-livre-ouvert', filigrane='--force: 0.62',
+   video='civil-livre-ouvert', filigrane='--force: 0.8; --flou: 0px; --contraste: 1.35',
    suivi=True,
    etc=("Et bien d'autres situations", "Prêt entre particuliers non remboursé, contrat mal exécuté, annulation d'une vente, somme versée à tort, trouble anormal de voisinage, etc."),
    cards=[
@@ -20,7 +20,7 @@ PAGES={
  'contentieux-commercial': dict(
    title='Contentieux commercial', design=1,
    catch="Vous faites face à un différend dans le cadre de vos relations d'affaires.",
-   video='civil-echecs-noir-blanc',
+   video='commercial-echecs-nb', filigrane='--force: 0.5; --flou: 0px', cadre='cote',
    suivi=True,
    cards=[
      ("Responsabilité contractuelle", "Elle couvre les litiges nés de l'exécution d'un contrat : marchandise non livrée ou non conforme, prestation mal exécutée, retard, engagement non tenu. Selon les cas, il est possible de demander l'exécution forcée, une réduction du prix, la résolution du contrat ou des dommages et intérêts.", ""),
@@ -277,8 +277,11 @@ CSS1='''    /* En-tête commun */
     .m-suivi { position: relative; background: var(--fond-1); }
     .filigrane { position: absolute; inset: 0; }
     .filigrane-vue { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; }
-    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35); opacity: var(--force, 0.4); }
+    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35) contrast(var(--contraste, 1)); opacity: var(--force, 0.4); }
     .filigrane-vue::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.75), rgba(232, 223, 209, 0.35) 45%, rgba(232, 223, 209, 0.55)); }
+    /* Vidéo verticale : posée à droite et fondue vers la gauche, pour voir les pièces en entier */
+    .cote .filigrane-img, .cote .filigrane-img video { background-position: 50% 44%; object-position: 50% 44%; }
+    @media (min-width: 901px) { .cote .filigrane-img { left: 32%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); } }
     .suivi { position: relative; max-width: 1300px; margin: 0 auto; padding: 0 7vw; display: grid; grid-template-columns: minmax(0, 6fr) 1px minmax(0, 7fr); gap: 3.6vw; }
     .s-titres, .s-filet { position: sticky; top: 19vh; height: 62vh; align-self: start; margin: 5vh 0; }
     .s-titres ul { list-style: none; position: relative; transition: transform 0.9s var(--ease); }
@@ -390,7 +393,7 @@ def corps1(key):
     titres=''.join((f'<li class="s-groupe">{g}</li>' if g else '')+f'<li><a href="#theme-{i+1}"{on(i)}>{t}</a></li>' for i,(t,d,g) in enumerate(themes))
     textes=''.join(f'<article id="theme-{i+1}"{on(i)}><h2>{t}</h2><p>{d}</p></article>' for i,(t,d,g) in enumerate(themes))
     return f'''<main class="m-suivi">
-    <div class="filigrane" aria-hidden="true"{f' style="{p["filigrane"]}"' if p.get('filigrane') else ''}><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url({V}{p["video"]}.jpg)">{video(p["video"])}</div></div></div>
+    <div class="filigrane {p.get("cadre","")}" aria-hidden="true"{f' style="{p["filigrane"]}"' if p.get('filigrane') else ''}><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url({V}{p["video"]}.jpg)">{video(p["video"])}</div></div></div>
     <div class="suivi">
         <nav class="s-titres" aria-label="Thèmes"><ul>{titres}</ul></nav>
         <div class="s-filet" aria-hidden="true"><i></i></div>
