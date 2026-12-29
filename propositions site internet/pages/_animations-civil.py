@@ -1,7 +1,7 @@
-# Génère animations-civil.html à partir des vrais textes de domaines/contentieux-civil.html
+# Génère animations-civil.html à partir des vrais textes de la page civile du 29 décembre (copie contentieux-civil-avant-titres-fixes.html)
 import os, re
 ICI = os.path.dirname(os.path.abspath(__file__))
-src = open(os.path.join(ICI, '..', '..', 'domaines', 'contentieux-civil.html'), encoding='utf-8').read()
+src = open(os.path.join(ICI, 'contentieux-civil-avant-titres-fixes.html'), encoding='utf-8').read()
 T = re.findall(r'<article class="ligne[^"]*"><h3>(.*?)</h3><p>(.*?)</p></article>', src)
 assert T, 'aucun thème trouvé'
 N = len(T)

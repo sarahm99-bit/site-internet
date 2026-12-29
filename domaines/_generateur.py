@@ -10,7 +10,7 @@ PAGES={
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
    intro="Un différend avec un bailleur, une assurance, un professionnel ou un voisin peut vite devenir lourd à porter. J'analyse votre situation, je recherche une issue amiable lorsqu'elle est possible et, à défaut, je défends vos intérêts devant les juridictions civiles.",
    video='civil-livre-ouvert',
-   lignes=True,
+   suivi=True,
    etc="Et bien d'autres situations.",
    cards=[
      ("Responsabilité civile", "Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.", ""),
@@ -299,6 +299,19 @@ CSS1='''    .h1wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100
     .pub-item:hover { background: #e2d7c6; }
     .pub-item h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; margin: 14px 0 10px; }
     .pub-item p { color: var(--texte-2); line-height: 1.7; max-width: 60ch; }
+    /* Titres qui suivent la lecture */
+    .suivi { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 5vw; }
+    .s-titres { position: sticky; top: 19vh; height: 62vh; align-self: start; }
+    .s-titres ul { list-style: none; position: relative; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .s-titres a { display: block; width: fit-content; padding: 13px 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.04em; line-height: 1.05; font-size: clamp(2rem, 3.3vw, 3rem); color: #8f8378; transform: scale(0.8); transform-origin: left center; transition: color 0.5s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .s-titres a:hover { color: var(--texte-2); }
+    .s-titres a.on { color: var(--noir); transform: none; }
+    .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
+    .suivi.anime .s-textes article { opacity: 0.3; transition: opacity 0.6s; }
+    .suivi.anime .s-textes article.on { opacity: 1; }
+    .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .s-textes p { font-size: 1.1rem; line-height: 1.8; color: var(--texte-2); }
+    .s-textes strong { font-weight: 600; color: var(--noir); }
     /* Lignes éditoriales : titre à gauche, texte à droite, filets fins */
     .lignes { border-top: 1px solid rgba(43, 33, 28, 0.18); }
     .ligne { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 36px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
@@ -352,6 +365,11 @@ CSS1M='''        .h1wrap { grid-template-columns: 1fr; height: auto; }
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .suivi { display: block; border-top: 1px solid rgba(43, 33, 28, 0.18); }
+        .s-titres { display: none; }
+        .s-textes article, .suivi.anime .s-textes article { min-height: 0; padding: 26px 0; opacity: 1; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
+        .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 1.7rem; }
+        .s-textes p { font-size: 1rem; line-height: 1.75; }
         .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
         .a-head { padding: 130px 20px 50px; }
         .a-wrap { grid-template-columns: 1fr; padding: 50px 20px 80px; }
@@ -381,6 +399,36 @@ def methode_html():
 </section>'''
 def cartes_html(cards):
     return '<div class="cards">'+''.join(f'<article class="card reveal" style="--d:{(i%2)*100}ms"><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(cards))+'</div>'
+# Titres qui suivent la lecture : le thème lu reste au centre, les autres restent visibles en plus clair
+SUIVI_JS="""<script>
+(function () {
+    var bloc = document.querySelector('.suivi'), liste = bloc.querySelector('ul');
+    var liens = [].slice.call(liste.querySelectorAll('a')), textes = [].slice.call(bloc.querySelectorAll('article'));
+    var reduit = matchMedia('(prefers-reduced-motion: reduce)'), actif = -1, attente = false;
+    bloc.classList.add('anime');
+    function centrer() {
+        var li = liens[actif].parentNode;
+        liste.style.transform = 'translateY(' + (liste.parentNode.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2) + 'px)';
+    }
+    function suivre() {
+        attente = false;
+        var c = innerHeight / 2, choix = 0, min = Infinity;
+        textes.forEach(function (t, i) { var b = t.getBoundingClientRect(), e = Math.abs((b.top + b.bottom) / 2 - c); if (e < min) { min = e; choix = i; } });
+        if (choix === actif) return;
+        actif = choix;
+        textes.forEach(function (t, i) { t.classList.toggle('on', i === choix); });
+        liens.forEach(function (l, i) { l.classList.toggle('on', i === choix); if (i === choix) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        centrer();
+    }
+    liens.forEach(function (l, i) {
+        l.addEventListener('click', function (e) { e.preventDefault(); textes[i].scrollIntoView({ block: 'center', behavior: reduit.matches ? 'auto' : 'smooth' }); });
+    });
+    addEventListener('scroll', function () { if (!attente) { attente = true; requestAnimationFrame(suivre); } }, { passive: true });
+    addEventListener('resize', function () { suivre(); centrer(); });
+    if (document.fonts) document.fonts.ready.then(centrer);
+    suivre();
+})();
+</script>"""
 def corps1(p):
     if 'parts' in p:
         parts=''.join(f'<section class="part"><h2 class="part-title reveal">{t}</h2>{cartes_html(c)}</section>' for t,c in p['parts'])
@@ -389,6 +437,19 @@ def corps1(p):
     {parts}
     {note}
 </main>'''
+    if p.get('suivi'):
+        titres=''.join(f'<li><a href="#theme-{i+1}"{" class=\"on\"" if i==0 else ""}>{t}</a></li>' for i,(t,d,c) in enumerate(p['cards']))
+        textes=''.join(f'<article id="theme-{i+1}"{" class=\"on\"" if i==0 else ""}><h2>{t}</h2><p>{d}</p></article>' for i,(t,d,c) in enumerate(p['cards']))
+        etc=f'<p class="etc reveal">{p["etc"]}</p>' if p.get('etc') else ''
+        return f'''<main class="body1">
+    <div class="suivi">
+        <nav class="s-titres" aria-label="Thèmes"><ul>{titres}</ul></nav>
+        <div class="s-textes">{textes}</div>
+    </div>
+    {etc}
+</main>
+{SUIVI_JS}
+{methode_html()}'''
     if p.get('lignes'):
         lignes=''.join(f'<article class="ligne reveal"><h3>{t}</h3><p>{d}</p></article>' for t,d,c in p['cards'])
         etc=f'<p class="etc reveal">{p["etc"]}</p>' if p.get('etc') else ''

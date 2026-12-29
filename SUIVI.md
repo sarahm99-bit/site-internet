@@ -69,7 +69,7 @@ Décisions de Sarah :
 
 ### Étape 1 · Les textes des pages
 1. ~~Contentieux civil~~ : fait le 26 décembre, en lignes éditoriales (Responsabilité civile, Vices cachés et malfaçons, Assurances, Cautionnement ; Consommation retirée), mention « Et bien d'autres situations », méthode en 4 étapes. Baux retirés pour l'instant. Phrase sous le titre gardée. À relire par Sarah.
-   - 29 décembre : phrase de fin raccourcie (« Et bien d'autres situations. »). Cinq animations proposées pour annoncer les catégories : `propositions site internet/pages/animations-civil.html` (filets, grand index, titre qui reste, livre, surligneur). Choix de Sarah attendu.
+   - 29 décembre : phrase de fin raccourcie (« Et bien d'autres situations. »). Cinq animations proposées pour annoncer les catégories : `propositions site internet/pages/animations-civil.html` (filets, grand index, titre qui reste, livre, surligneur). Choix de Sarah : **le titre qui reste**, avec les autres catégories visibles en plus clair avant et après (appliqué à la page ; copie d'avant : `propositions site internet/pages/contentieux-civil-avant-titres-fixes.html`). Le **surligneur** est gardé pour plus tard, peut-être pour les Analyses et décryptages.
 2. Conseil juridique : sections Rédaction contractuelle, Propriété intellectuelle (renvoi vers la page PI), Support juridique des entreprises (idées notées dans le README : pré-contentieux, service juridique externalisé, recouvrement externalisé…).
 3. Propriété intellectuelle : textes définitifs des parties Conseil et Contentieux.
 4. Honoraires : textes définitifs ; décider du premier rendez-vous gratuit.

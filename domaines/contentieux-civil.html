@@ -133,6 +133,19 @@
     .pub-item:hover { background: #e2d7c6; }
     .pub-item h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; margin: 14px 0 10px; }
     .pub-item p { color: var(--texte-2); line-height: 1.7; max-width: 60ch; }
+    /* Titres qui suivent la lecture */
+    .suivi { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 5vw; }
+    .s-titres { position: sticky; top: 19vh; height: 62vh; align-self: start; }
+    .s-titres ul { list-style: none; position: relative; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .s-titres a { display: block; width: fit-content; padding: 13px 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.04em; line-height: 1.05; font-size: clamp(2rem, 3.3vw, 3rem); color: #8f8378; transform: scale(0.8); transform-origin: left center; transition: color 0.5s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .s-titres a:hover { color: var(--texte-2); }
+    .s-titres a.on { color: var(--noir); transform: none; }
+    .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
+    .suivi.anime .s-textes article { opacity: 0.3; transition: opacity 0.6s; }
+    .suivi.anime .s-textes article.on { opacity: 1; }
+    .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .s-textes p { font-size: 1.1rem; line-height: 1.8; color: var(--texte-2); }
+    .s-textes strong { font-weight: 600; color: var(--noir); }
     /* Lignes éditoriales : titre à gauche, texte à droite, filets fins */
     .lignes { border-top: 1px solid rgba(43, 33, 28, 0.18); }
     .ligne { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 36px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
@@ -190,6 +203,11 @@
         .h1-text { padding: 50px 20px; }
         .body1 { padding: 80px 20px; }
         .body1 .lead, .groups, .cards { grid-template-columns: 1fr; }
+        .suivi { display: block; border-top: 1px solid rgba(43, 33, 28, 0.18); }
+        .s-titres { display: none; }
+        .s-textes article, .suivi.anime .s-textes article { min-height: 0; padding: 26px 0; opacity: 1; border-bottom: 1px solid rgba(43, 33, 28, 0.18); }
+        .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 1.7rem; }
+        .s-textes p { font-size: 1rem; line-height: 1.75; }
         .ligne { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
         .a-head { padding: 130px 20px 50px; }
         .a-wrap { grid-template-columns: 1fr; padding: 50px 20px 80px; }
@@ -236,9 +254,41 @@
         </video></div>
 </header>
 <main class="body1">
-    <div class="lignes"><article class="ligne reveal"><h3>Responsabilité civile</h3><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article class="ligne reveal"><h3>Vices cachés et malfaçons</h3><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article class="ligne reveal"><h3>Assurances</h3><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article class="ligne reveal"><h3>Cautionnement</h3><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div>
+    <div class="suivi">
+        <nav class="s-titres" aria-label="Thèmes"><ul><li><a href="#theme-1" class="on">Responsabilité civile</a></li><li><a href="#theme-2">Vices cachés et malfaçons</a></li><li><a href="#theme-3">Assurances</a></li><li><a href="#theme-4">Cautionnement</a></li></ul></nav>
+        <div class="s-textes"><article id="theme-1" class="on"><h2>Responsabilité civile</h2><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article id="theme-2"><h2>Vices cachés et malfaçons</h2><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article id="theme-3"><h2>Assurances</h2><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article id="theme-4"><h2>Cautionnement</h2><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div>
+    </div>
     <p class="etc reveal">Et bien d'autres situations.</p>
 </main>
+<script>
+(function () {
+    var bloc = document.querySelector('.suivi'), liste = bloc.querySelector('ul');
+    var liens = [].slice.call(liste.querySelectorAll('a')), textes = [].slice.call(bloc.querySelectorAll('article'));
+    var reduit = matchMedia('(prefers-reduced-motion: reduce)'), actif = -1, attente = false;
+    bloc.classList.add('anime');
+    function centrer() {
+        var li = liens[actif].parentNode;
+        liste.style.transform = 'translateY(' + (liste.parentNode.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2) + 'px)';
+    }
+    function suivre() {
+        attente = false;
+        var c = innerHeight / 2, choix = 0, min = Infinity;
+        textes.forEach(function (t, i) { var b = t.getBoundingClientRect(), e = Math.abs((b.top + b.bottom) / 2 - c); if (e < min) { min = e; choix = i; } });
+        if (choix === actif) return;
+        actif = choix;
+        textes.forEach(function (t, i) { t.classList.toggle('on', i === choix); });
+        liens.forEach(function (l, i) { l.classList.toggle('on', i === choix); if (i === choix) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        centrer();
+    }
+    liens.forEach(function (l, i) {
+        l.addEventListener('click', function (e) { e.preventDefault(); textes[i].scrollIntoView({ block: 'center', behavior: reduit.matches ? 'auto' : 'smooth' }); });
+    });
+    addEventListener('scroll', function () { if (!attente) { attente = true; requestAnimationFrame(suivre); } }, { passive: true });
+    addEventListener('resize', function () { suivre(); centrer(); });
+    if (document.fonts) document.fonts.ready.then(centrer);
+    suivre();
+})();
+</script>
 <section class="methode">
     <h2 class="reveal">Comment se déroule un dossier contentieux</h2>
     <ol class="m-steps"><li class="reveal" style="--d:0ms"><span class="m-num" aria-hidden="true">1</span><h3>Analyse du dossier</h3><p>Contrats, échanges, pièces : nous faisons le point sur vos forces, vos faiblesses et vos options.</p></li><li class="reveal" style="--d:110ms"><span class="m-num" aria-hidden="true">2</span><h3>Recherche d'une solution amiable</h3><p>Lorsque c'est opportun : courrier d'avocat, mise en demeure, négociation, en vue d'un accord.</p></li><li class="reveal" style="--d:220ms"><span class="m-num" aria-hidden="true">3</span><h3>Procédure judiciaire</h3><p>Mesures conservatoires (saisie conservatoire, saisie-contrefaçon…), action au fond ou en référé devant le tribunal compétent.</p></li><li class="reveal" style="--d:330ms"><span class="m-num" aria-hidden="true">4</span><h3>Exécution des décisions</h3><p>Faire exécuter la décision obtenue, avec un commissaire de justice si nécessaire.</p></li></ol>
