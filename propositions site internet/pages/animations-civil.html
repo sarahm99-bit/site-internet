@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contentieux civil : propositions d’animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --vert: #5f6650; --vert-dark: #4d5341; --noir: #2b211c; --blanc: #f8f3ec; --brun: #4a3329; --texte-2: #6b5c51; --fond-1: #e8dfd1; --fond-2: #f2ece3; --page: #fbf7f0; --trait: rgba(43, 33, 28, 0.2);
+        --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Albert Sans', system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html, body { overflow-x: clip; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--fond-2); color: var(--noir); -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--vert); outline-offset: 4px; }
+    h1, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.025em; word-spacing: -0.04em; line-height: 1.1; }
+    strong { font-weight: 600; color: var(--noir); }
+    .intro, .prop { max-width: 1200px; margin: 0 auto; padding-inline: 5vw; }
+    .intro { padding-top: 64px; padding-bottom: 40px; }
+    .intro h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); margin-bottom: 10px; }
+    .intro p { color: var(--texte-2); line-height: 1.7; }
+    .intro nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .intro nav a { padding: 9px 16px; border-radius: 100px; background: var(--fond-1); font-size: 0.875rem; text-decoration: none; color: inherit; }
+    .intro nav a:hover { background: var(--noir); color: var(--blanc); }
+    .prop { padding-block: 70px 90px; border-top: 1px solid var(--trait); }
+    .ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; margin-bottom: 44px; }
+    .ph h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .ph p { max-width: 66ch; color: var(--texte-2); font-size: 0.95rem; line-height: 1.6; }
+    .rejouer { flex-shrink: 0; padding: 10px 18px; border: 1px solid var(--vert); border-radius: 100px; font-size: 0.875rem; color: var(--vert-dark); }
+    .rejouer:hover { background: var(--vert); color: var(--blanc); }
+    .etc { margin-top: 30px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.3rem; color: var(--texte-2); }
+
+    /* 1. Filets */
+    .p1 article { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 38px 0; }
+    .p1 article::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--brun); opacity: 0.55; transform-origin: left; }
+    .p1 h3 { overflow: hidden; padding-bottom: 0.12em; font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+    .p1 h3 span { display: block; }
+    .p1 p { font-size: 1rem; line-height: 1.75; color: var(--texte-2); }
+    .js .p1 article::before { transform: scaleX(0); transition: transform 1.3s var(--ease); }
+    .js .p1 h3 span { transform: translateY(110%); transition: transform 0.95s var(--ease) 0.25s; }
+    .js .p1 p { opacity: 0; transform: translateY(12px); transition: opacity 0.8s var(--ease) 0.5s, transform 0.8s var(--ease) 0.5s; }
+    .js .p1 .in::before, .js .p1 .in h3 span { transform: none; }
+    .js .p1 .in p { opacity: 1; transform: none; }
+
+    /* 2. Grand index */
+    .p2 article { border-top: 1px solid var(--trait); }
+    .p2 article:last-child { border-bottom: 1px solid var(--trait); }
+    .p2 h3 { font-size: clamp(2rem, 5.2vw, 4.3rem); line-height: 1; }
+    .p2 button { display: block; width: 100%; padding: 22px 0; text-align: left; font: inherit; letter-spacing: inherit; word-spacing: inherit; line-height: inherit; transition: opacity 0.45s var(--ease), transform 0.6s var(--ease); }
+    .p2 article:not(.on) button { opacity: 0.32; }
+    .p2 article.on button { transform: translateX(18px); color: var(--vert-dark); }
+    .p2 .x { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease), opacity 0.45s var(--ease); }
+    .p2 .x > div { overflow: hidden; }
+    .p2 .on .x { grid-template-rows: 1fr; opacity: 1; }
+    .p2 p { max-width: 62ch; margin-left: 18px; padding-bottom: 32px; font-size: 1.02rem; line-height: 1.75; color: var(--texte-2); }
+
+    /* 3. Titre qui reste */
+    .p3 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 7vw; }
+    .p3 .fixe { position: sticky; top: calc(50vh - 90px); align-self: start; height: 180px; padding-left: 28px; }
+    .p3 .titres { position: relative; height: 100%; overflow: hidden; }
+    .p3 .titres span { position: absolute; inset: 0; display: flex; align-items: center; font-family: var(--serif); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.04em; line-height: 1.02; font-size: clamp(2.2rem, 4.4vw, 3.7rem); opacity: 0; transform: translateY(60%); transition: opacity 0.5s var(--ease), transform 0.8s var(--ease); }
+    .p3 .titres span.avant { transform: translateY(-60%); }
+    .p3 .titres span.on { opacity: 1; transform: none; }
+    .p3 .jauge { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(43, 33, 28, 0.14); }
+    .p3 .jauge i { display: block; width: 100%; height: 100%; background: var(--brun); transform-origin: top; transform: scaleY(0); }
+    .p3 article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.25; transition: opacity 0.6s var(--ease); }
+    .p3 article.on { opacity: 1; }
+    .p3 article h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .p3 article p { font-size: 1.12rem; line-height: 1.8; color: var(--texte-2); }
+
+    /* 4. Livre */
+    .livre { position: relative; height: 440px; perspective: 2400px; filter: drop-shadow(0 26px 34px rgba(43, 33, 28, 0.2)); }
+    .base, .feuille { position: absolute; top: 0; width: 50%; height: 100%; }
+    .base.g { left: 0; } .base.d, .feuille { left: 50%; }
+    .feuille { transform-style: preserve-3d; transform-origin: left center; transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1); }
+    .feuille.tournee { transform: rotateY(-180deg); }
+    .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .face.ar { transform: rotateY(180deg); }
+    .pg { height: 100%; padding: 44px 48px; display: flex; align-items: center; background-color: var(--page); }
+    .pg.g { justify-content: flex-start; border-radius: 10px 0 0 10px; background-image: linear-gradient(270deg, rgba(43, 33, 28, 0.13), transparent 11%); }
+    .pg.d { border-radius: 0 10px 10px 0; background-image: linear-gradient(90deg, rgba(43, 33, 28, 0.13), transparent 11%); }
+    .pg h3 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+    .pg p { font-size: 1.02rem; line-height: 1.75; color: var(--texte-2); }
+    .signets { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+    .signets button { padding: 11px 18px; border-radius: 100px; background: var(--fond-1); font-size: 0.9rem; transition: background 0.3s, color 0.3s; }
+    .signets button:hover { background: #ddd1bf; }
+    .signets button.on { background: var(--brun); color: var(--blanc); }
+    .p4 .simple { display: none; }
+
+    /* 5. Surligneur */
+    .p5 article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 4vw; padding: 34px 0; }
+    .p5 h3 { font-size: 1.5rem; line-height: 1.2; padding-top: 0.25em; color: var(--brun); }
+    .p5 p { font-family: var(--serif); font-weight: 500; font-size: clamp(1.4rem, 2.1vw, 1.8rem); line-height: 1.45; letter-spacing: -0.012em; }
+    .p5 strong { font-weight: 600; background: linear-gradient(#c9cdb0, #c9cdb0) no-repeat 0 82% / 100% 46%; }
+    .js .p5 strong { background-size: 0% 46%; transition: background-size 0.9s cubic-bezier(0.5, 0, 0.2, 1); transition-delay: calc(0.25s + var(--k, 0) * 0.38s); }
+    .js .p5 .in strong { background-size: 100% 46%; }
+
+    @media (max-width: 860px) {
+        .ph { flex-direction: column; }
+        .p1 article, .p5 article { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 26px 0; }
+        .p2 button { padding: 16px 0; } .p2 article.on button { transform: none; } .p2 p { margin-left: 0; }
+        .p3 { display: block; } .p3 .fixe { display: none; }
+        .p3 article { min-height: 0; opacity: 1; padding: 24px 0; border-top: 1px solid var(--trait); }
+        .p3 article h3 { position: static; width: auto; height: auto; clip-path: none; font-size: 1.8rem; margin-bottom: 10px; }
+        .livre, .signets { display: none; }
+        .p4 .simple { display: grid; gap: 14px; }
+        .p4 .simple article { padding: 26px 24px; border-radius: 10px; background: var(--page); }
+        .p4 .simple h3 { font-size: 1.7rem; margin-bottom: 10px; } .p4 .simple p { line-height: 1.7; color: var(--texte-2); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; }
+        .js .p1 article::before, .js .p1 h3 span, .js .p1 p { transform: none; opacity: 1; }
+        .js .p5 strong { background-size: 100% 46%; }
+    }
+</style>
+</head>
+<body>
+<header class="intro">
+    <h1>Contentieux civil : annoncer les catégories</h1>
+    <p>Cinq animations sur les mêmes textes. Survole, clique et fais défiler pour les voir vivre.</p>
+    <nav aria-label="Propositions"><a href="#p1">1. Filets</a><a href="#p2">2. Grand index</a><a href="#p3">3. Titre qui reste</a><a href="#p4">4. Livre</a><a href="#p5">5. Surligneur</a></nav>
+</header>
+<section class="prop" id="p1"><header class="ph"><div><h2>1. Les filets qui se tracent</h2><p>La mise en page actuelle, animée : au défilement, chaque filet se trace de gauche à droite, le titre monte derrière lui, puis le texte apparaît. Le plus sobre.</p></div><button type="button" class="rejouer">Rejouer</button></header><div class="p1"><article class="obs"><h3><span>Responsabilité civile</span></h3><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article class="obs"><h3><span>Vices cachés et malfaçons</span></h3><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article class="obs"><h3><span>Assurances</span></h3><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article class="obs"><h3><span>Cautionnement</span></h3><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div><p class="etc">Et bien d’autres situations.</p></section><section class="prop" id="p2"><header class="ph"><div><h2>2. Le grand index</h2><p>Les catégories en très grand, comme un sommaire de revue. Celle qu’on survole (ou qu’on touche) reste nette et s’ouvre, les autres s’estompent.</p></div></header><div class="p2"><article class="on"><h3><button type="button" aria-expanded="true">Responsabilité civile</button></h3><div class="x"><div><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></div></div></article><article class=""><h3><button type="button" aria-expanded="false">Vices cachés et malfaçons</button></h3><div class="x"><div><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></div></div></article><article class=""><h3><button type="button" aria-expanded="false">Assurances</button></h3><div class="x"><div><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></div></div></article><article class=""><h3><button type="button" aria-expanded="false">Cautionnement</button></h3><div class="x"><div><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></div></div></article></div><p class="etc">Et bien d’autres situations.</p></section><section class="prop" id="p3"><header class="ph"><div><h2>3. Le titre qui reste</h2><p>La catégorie reste fixe à gauche pendant que les textes défilent à droite ; elle change quand on passe au sujet suivant. Fais défiler la page pour voir l’effet.</p></div></header><div class="p3"><div class="fixe"><div class="titres" aria-hidden="true"><span class="on">Responsabilité civile</span><span class="">Vices cachés et malfaçons</span><span class="">Assurances</span><span class="">Cautionnement</span></div><div class="jauge" aria-hidden="true"><i></i></div></div><div class="textes"><article class="on"><h3>Responsabilité civile</h3><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article class=""><h3>Vices cachés et malfaçons</h3><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article class=""><h3>Assurances</h3><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article class=""><h3>Cautionnement</h3><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div></div><p class="etc">Et bien d’autres situations.</p></section><section class="prop" id="p4"><header class="ph"><div><h2>4. Le livre</h2><p>En écho à la vidéo du livre ouvert : la catégorie sur la page de gauche, l’explication à droite, et la page se tourne d’un sujet à l’autre.</p></div></header><div class="p4"><div class="livre"><div class="base g"><div class="pg g"><h3>Responsabilité civile</h3></div></div><div class="base d"><div class="pg d"><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></div></div><div class="feuille" style="z-index:4"><div class="face av"><div class="pg d"><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></div></div><div class="face ar"><div class="pg g"><h3>Vices cachés et malfaçons</h3></div></div></div><div class="feuille" style="z-index:3"><div class="face av"><div class="pg d"><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></div></div><div class="face ar"><div class="pg g"><h3>Assurances</h3></div></div></div><div class="feuille" style="z-index:2"><div class="face av"><div class="pg d"><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></div></div><div class="face ar"><div class="pg g"><h3>Cautionnement</h3></div></div></div></div><div class="signets" role="group" aria-label="Catégories"><button type="button" class="on">Responsabilité civile</button><button type="button" class="">Vices cachés et malfaçons</button><button type="button" class="">Assurances</button><button type="button" class="">Cautionnement</button></div><div class="simple"><article><h3>Responsabilité civile</h3><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article><h3>Vices cachés et malfaçons</h3><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article><h3>Assurances</h3><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article><h3>Cautionnement</h3><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div></div><p class="etc">Et bien d’autres situations.</p></section><section class="prop" id="p5"><header class="ph"><div><h2>5. Le surligneur</h2><p>Comme un code annoté : le texte est posé en plus grand, et un trait de surligneur vert passe sur les mots importants quand on arrive dessus.</p></div><button type="button" class="rejouer">Rejouer</button></header><div class="p5"><article class="obs"><h3>Responsabilité civile</h3><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La <strong>responsabilité civile</strong> permet d'obtenir l'<strong>indemnisation d'un préjudice</strong> corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article class="obs"><h3>Vices cachés et malfaçons</h3><p>Un bien, mobilier ou immobilier, présente un <strong>défaut caché</strong> qui le rend impropre à son usage, ou des travaux sont affectés de <strong>malfaçons</strong>. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir <strong>dans les deux ans</strong> suivant la découverte du vice ; pour les travaux, les garanties de <strong>parfait achèvement</strong>, <strong>biennale</strong> et <strong>décennale</strong>, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article class="obs"><h3>Assurances</h3><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le <strong>contrat d'assurance</strong>. Les actions qui en découlent se prescrivent en principe <strong>par deux ans</strong>, d'où l'intérêt d'agir sans attendre.</p></article><article class="obs"><h3>Cautionnement</h3><p>Vous vous êtes porté <strong>caution personnelle</strong> pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ? Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div><p class="etc">Et bien d’autres situations.</p></section>
+<script>
+(function () {
+    var $ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+    // 1 et 5 : déclenchés à l'arrivée à l'écran, avec un bouton pour rejouer
+    $('.p5 article').forEach(function (a) { $('strong', a).forEach(function (s, k) { s.style.setProperty('--k', k); }); });
+    var io = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+    $('.obs').forEach(function (el) { io.observe(el); });
+    $('.rejouer').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var els = $('.obs', b.closest('.prop'));
+            els.forEach(function (el) { io.unobserve(el); el.classList.remove('in'); });
+            setTimeout(function () { els.forEach(function (el) { io.observe(el); }); }, 450);
+        });
+    });
+
+    // 2 : grand index
+    var idx = $('.p2 article');
+    idx.forEach(function (a) {
+        function ouvrir() { idx.forEach(function (x) { var on = x === a; x.classList.toggle('on', on); x.querySelector('button').setAttribute('aria-expanded', on); }); }
+        a.querySelector('button').addEventListener('mouseenter', ouvrir);
+        a.querySelector('button').addEventListener('focus', ouvrir);
+        a.querySelector('button').addEventListener('click', ouvrir);
+    });
+
+    // 3 : le titre suit le texte le plus proche du centre de l'écran
+    var arts = $('.p3 article'), tits = $('.p3 .titres span'), jauge = document.querySelector('.p3 .jauge i'), zone = document.querySelector('.p3 .textes'), attente = false;
+    function suivre() {
+        attente = false;
+        var c = innerHeight / 2, best = 0, d = Infinity;
+        arts.forEach(function (a, i) { var r = a.getBoundingClientRect(), m = Math.abs((r.top + r.bottom) / 2 - c); if (m < d) { d = m; best = i; } });
+        arts.forEach(function (a, i) { a.classList.toggle('on', i === best); });
+        tits.forEach(function (t, i) { t.classList.toggle('on', i === best); t.classList.toggle('avant', i < best); });
+        var z = zone.getBoundingClientRect();
+        jauge.style.transform = 'scaleY(' + Math.max(0, Math.min(1, (c - z.top) / z.height)).toFixed(3) + ')';
+    }
+    addEventListener('scroll', function () { if (!attente) { attente = true; requestAnimationFrame(suivre); } }, { passive: true });
+    addEventListener('resize', suivre); suivre();
+
+    // 4 : le livre ; chaque signet tourne les pages jusqu'à son sujet
+    var feuilles = $('.feuille'), signets = $('.signets button'), page = 0;
+    function aller(n) {
+        n = Math.max(0, Math.min(feuilles.length, n));
+        var sens = n > page ? 1 : -1, reste = Math.abs(n - page);
+        feuilles.forEach(function (f, i) {
+            var t = i < n; if (f.classList.contains('tournee') === t) return;
+            var rang = sens > 0 ? i - page : page - 1 - i;
+            f.style.transitionDelay = (rang * 140) + 'ms';
+            f.classList.toggle('tournee', t);
+            setTimeout(function () { f.style.zIndex = t ? i + 1 : feuilles.length + 1 - i; }, rang * 140 + 550);
+        });
+        page = n;
+        signets.forEach(function (b, i) { b.classList.toggle('on', i === n); });
+        return reste;
+    }
+    signets.forEach(function (b, i) { b.addEventListener('click', function () { aller(i); }); });
+    document.querySelector('.livre').addEventListener('click', function (e) {
+        var r = this.getBoundingClientRect(); aller(page + (e.clientX > r.left + r.width / 2 ? 1 : -1));
+    });
+})();
+</script>
+</body>
+</html>

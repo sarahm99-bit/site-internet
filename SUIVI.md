@@ -69,6 +69,7 @@ Décisions de Sarah :
 
 ### Étape 1 · Les textes des pages
 1. ~~Contentieux civil~~ : fait le 26 décembre, en lignes éditoriales (Responsabilité civile, Vices cachés et malfaçons, Assurances, Cautionnement ; Consommation retirée), mention « Et bien d'autres situations », méthode en 4 étapes. Baux retirés pour l'instant. Phrase sous le titre gardée. À relire par Sarah.
+   - 29 décembre : phrase de fin raccourcie (« Et bien d'autres situations. »). Cinq animations proposées pour annoncer les catégories : `propositions site internet/pages/animations-civil.html` (filets, grand index, titre qui reste, livre, surligneur). Choix de Sarah attendu.
 2. Conseil juridique : sections Rédaction contractuelle, Propriété intellectuelle (renvoi vers la page PI), Support juridique des entreprises (idées notées dans le README : pré-contentieux, service juridique externalisé, recouvrement externalisé…).
 3. Propriété intellectuelle : textes définitifs des parties Conseil et Contentieux.
 4. Honoraires : textes définitifs ; décider du premier rendez-vous gratuit.
@@ -81,7 +82,7 @@ Décisions de Sarah :
 
 ### Étape 3 · Les publications
 9. ~~Modèle de page d'article~~ : fait le 26 décembre (`publications/`, généré par `domaines/_generateur.py`, source de chaque article dans `publications/_sources/`) : étiquettes, sommaire, encadré « Points d'attention », appel au rendez-vous, avertissement, textes de référence repliables. Page de liste `publications/index.html`.
-   - Premier article publié : « Créance impayée entre commerçants : comment agir ? » (texte de Sarah), en tête de la section Publications de la page principale.
+   - (Mis de côté le 29 décembre : corrections de Sarah à venir.) Premier article publié : « Créance impayée entre commerçants : comment agir ? » (texte de Sarah), en tête de la section Publications de la page principale.
 10. Premiers articles (idée : « Contester une marque, ou défendre la vôtre »).
 
 ### Étape 4 · Ce qui doit fonctionner avant l'ouverture
