@@ -8,7 +8,7 @@ PAGES={
  'contentieux-civil': dict(
    title='Contentieux civil', design=1,
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
-   video='civil-livre-ouvert', filigrane='--force: 0.8; --flou: 0px; --contraste: 1.35',
+   video='civil-livre-ouvert', filigrane='--force: 0.9; --flou: 0px; --contraste: 1.4; --lumiere: 0.94; --voile: 0.5', cadre='net',
    suivi=True,
    etc=("Et bien d'autres situations", "Prêt entre particuliers non remboursé, contrat mal exécuté, annulation d'une vente, somme versée à tort, trouble anormal de voisinage, etc."),
    cards=[
@@ -277,8 +277,12 @@ CSS1='''    /* En-tête commun */
     .m-suivi { position: relative; background: var(--fond-1); }
     .filigrane { position: absolute; inset: 0; }
     .filigrane-vue { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; }
-    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35) contrast(var(--contraste, 1)); opacity: var(--force, 0.4); }
-    .filigrane-vue::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.75), rgba(232, 223, 209, 0.35) 45%, rgba(232, 223, 209, 0.55)); }
+    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35) brightness(var(--lumiere, 1)) contrast(var(--contraste, 1)); opacity: var(--force, 0.4); }
+    .filigrane-vue::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.75), rgba(232, 223, 209, 0.35) 45%, rgba(232, 223, 209, 0.55)); opacity: var(--voile, 1); }
+    /* Image presque sans voile : haut éclairci pour le menu, thèmes en attente plus foncés */
+    .net .filigrane-vue::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(232, 223, 209, 0.62), rgba(232, 223, 209, 0) 26%); }
+    .net .filigrane-img { filter: sepia(0.2) brightness(var(--lumiere)) contrast(var(--contraste)); }
+    .net ~ .suivi .s-titres a:not(.on) { color: #4a3f37; }
     /* Vidéo verticale : posée à droite et fondue vers la gauche, pour voir les pièces en entier */
     .cote .filigrane-img, .cote .filigrane-img video { background-position: 50% 44%; object-position: 50% 44%; }
     @media (min-width: 901px) { .cote .filigrane-img { left: 32%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); } }
