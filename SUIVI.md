@@ -3,7 +3,7 @@
 ## État du site
 - **Version principale** : `version-portrait/index.html`, en ligne sur https://sarahm99-bit.github.io/site-internet/version-portrait/
   - DA marron glacé × pistache, fonds beige et crème, rendez-vous et pied de page en marron, boutons verts (sauf « Prendre rendez-vous » de la présentation en marron foncé, « Envoyer ma demande » en sable).
-  - Polices : Cormorant Garamond (nom, titres) et Albert Sans (textes).
+  - Polices : Cormorant Garamond (nom et logo), Familjen Grotesk (titres) et Albert Sans (textes).
   - Vidéo d'accueil qui commence sur les bancs (`assets/videos/amphitheatre-bancs.*`).
   - Le nom glisse du haut de page jusqu'à la présentation ; « Vous êtes … ? » ; boutons « En savoir plus » vers les pages domaines.
   - Copies de sauvegarde : `avant-essai.html`, `avant-palette.html`, `avant-typeset.html`. Page d'essai pour les tests : `essai.html`.
@@ -14,13 +14,13 @@
 - **Vérifications** : `node outils/verifier.mjs` avant et après chaque modification (règles dans `CLAUDE.md`).
 
 ## Refonte du 29 décembre (demandes de Sarah, remplace les décisions plus anciennes ci-dessous)
-- Deux polices sur tout le site : une pour les titres de page et de section (Cormorant Garamond en attendant le choix de Sarah), Albert Sans pour tout le reste. Interlignes harmonisés.
+- Familjen Grotesk pour les titres de page et de section, Albert Sans pour les textes, Cormorant Garamond pour le nom et le logo. Interlignes harmonisés.
 - Page principale : trois blocs (Contentieux civil, Contentieux commercial, Conseil), titres seuls, lien vers la page. Section publications retirée ; l'onglet Publications mène à la page « Analyses et décryptages » (`publications/index.html`).
 - Pages domaines, même modèle : en-tête brun (beige pour le civil) avec titre et phrase, thèmes au défilement avec image en filigrane, sans gras ; **Contentieux civil seulement** : en-tête beige et texte clair sur l'image assombrie (Sarah refuse cet effet sur les deux autres pages), puis déroulement, rendez-vous, pied de page (section « Autres domaines d'intervention » supprimée à la demande de Sarah : elle coupait le marron).
 - Contrefaçon : déplacée dans le Contentieux commercial, en dernier thème. La page Propriété intellectuelle est fusionnée dans Conseil (l'ancienne adresse y renvoie).
 - Conseil : textes à relire par Sarah (rédigés à partir de ses idées), ainsi que les quatre étapes « mission de conseil ».
 - **À revoir : les en-têtes des pages domaines.** Sur le civil, l'enchaînement beige, marron (livre assombri), marron (rendez-vous) ne convient pas à Sarah. À décider en même temps que l'en-tête de la page Conseil. Ne rien changer avant son accord.
-- **Polices** (scénario à l'essai, pas appliqué au site) : titres en Familjen Grotesk, à confirmer, texte en Albert Sans, logo SM inchangé en Cormorant Garamond. Nom : il reste en Cormorant Garamond comme à l'origine (Albert Sans, capitales espacées et version fine refusées). Sarah garde la version actuelle du site pour l'instant (30 décembre). Les autres polices essayées sont écartées. Essai : `propositions site internet/choisir-police-et-blocs.html`.
+- **Polices** : appliquées à tout le site le 30 décembre (choix de Sarah). Titres en Familjen Grotesk (« un esprit un peu art déco, très subtil », moins « IA »), texte en Albert Sans, nom et logo SM en Cormorant Garamond, inchangés. Essais refusés pour le nom : Albert Sans, capitales espacées, version fine. Page d'avant : `version-portrait/avant-familjen.html`.
 - Section « Votre situation appelle une stratégie sur mesure. » : version d'origine rétablie partout (marron foncé #2b211c, phrase sur une ligne centrée, « Prendre rendez-vous » dessous ; deux lignes sur téléphone).
 - **Trois blocs de l'accueil** : style et couleurs actuels gardés pour l'instant (décision de Sarah, 30 décembre). Elle hésite avec le style « Colonnes et filets, sans image » (option B de `propositions site internet/choisir-police-et-blocs.html`) : à trancher en même temps que la police des titres. Autres couleurs possibles, si elle veut y revenir : `propositions site internet/couleurs-des-trois-blocs.html`.
 - **Images figées ou vidéos** : pages de test dans `propositions site internet/images-figees/` (`test-civil`, `test-commercial`, `test-conseil-1` plan large, `test-conseil-2` plan rapproché ; à refaire avec `_generer.py` si les pages changent) et comparaison avec la vidéo sur `propositions site internet/image-ou-video.html`. Rien n'est appliqué, choix de Sarah attendu.

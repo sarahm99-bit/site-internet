@@ -7,15 +7,15 @@
 <meta name="description" content="Des honoraires adaptés à votre situation, convenus avec vous avant toute intervention.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Familjen+Grotesk:ital,wght@0,500;1,500&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
         /* Même palette que la page principale */
         --vert: #5f6650; --vert-dark: #4d5341; --beige: #e6dccb; --noir: #2b211c; --blanc: #f8f3ec; --brun: #4a3329; --texte-2: #6b5c51;
         --fond-1: #e8dfd1; --fond-2: #f2ece3; --nacre: var(--fond-1);
-        /* Deux polices : --titre pour les titres de page et de section, --sans pour tout le reste */
-        --titre: 'Cormorant Garamond', Georgia, serif; --sans: 'Albert Sans', system-ui, sans-serif;
+        /* --titre pour les titres de page et de section, --sans pour tout le reste, --nom pour le logo seulement */
+        --titre: 'Familjen Grotesk', 'Albert Sans', sans-serif; --nom: 'Cormorant Garamond', Georgia, serif; --sans: 'Albert Sans', system-ui, sans-serif;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.7; background: var(--fond-2); color: var(--noir); -webkit-font-smoothing: antialiased; }
@@ -23,7 +23,7 @@
 
     .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px 5vw; transition: background-color 0.6s, padding 0.4s; }
     .nav.scrolled { background: transparent; padding: 14px 5vw; }
-    .logo { font-family: var(--titre); line-height: 1.2; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.04em; }
+    .logo { font-family: var(--nom); line-height: 1.2; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.04em; }
     .logo em { font-style: normal; font-weight: 600; color: var(--vert); }
     .nav.sur-fonce .logo, .nav.sur-fonce .logo em { color: var(--blanc); }
     .tabs { display: flex; padding: 4px; background: rgba(232, 223, 209, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 100px; }
@@ -45,9 +45,9 @@
     .crumb { font-size: 0.8125rem; letter-spacing: 0.01em; color: var(--texte-2); display: flex; gap: 10px; flex-wrap: wrap; }
     .crumb a:hover { color: var(--noir); }
     .crumb span { opacity: 0.5; }
-    h1, .t2 { font-family: var(--titre); font-weight: 600; letter-spacing: -0.025em; word-spacing: -0.04em; text-wrap: balance; }
-    h1 { font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: 1.02; }
-    .t2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.12; }
+    h1, .t2 { font-family: var(--titre); font-weight: 500; letter-spacing: -0.015em; word-spacing: 0; text-wrap: balance; }
+    h1 { font-size: clamp(2.52rem, 5.208vw, 4.704rem); line-height: 1.21; }
+    .t2 { font-size: clamp(1.68rem, 2.856vw, 2.52rem); line-height: 1.33; }
     .t3 { font-family: var(--sans); font-weight: 600; letter-spacing: -0.01em; font-size: 1.1875rem; line-height: 1.35; }
     .catch { font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.6; }
     .btn { display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 100px; background: var(--vert); color: var(--blanc); font-size: 0.875rem; letter-spacing: 0.01em; transition: background 0.3s; }
@@ -63,7 +63,7 @@
 
     /* Bloc d'appel au rendez-vous et autres domaines (communs) */
     .callout { background: var(--noir); color: var(--blanc); padding: 110px 5vw; text-align: center; }
-    .callout .big { font-family: var(--titre); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 28px; }
+    .callout .big { font-family: var(--titre); font-weight: 500; letter-spacing: -0.015em; word-spacing: 0; font-size: clamp(1.68rem, 3.36vw, 2.688rem); line-height: 1.31; margin-bottom: 28px; }
     .callout .big em { font-style: italic; color: var(--beige); }
     .callout-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid rgba(230, 220, 203, 0.5); color: var(--beige); font-size: 0.95rem; transition: border-color 0.3s, color 0.3s; }
     .callout-link:hover { color: var(--blanc); border-color: var(--blanc); }
@@ -89,7 +89,7 @@
     .a-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 22px; }
     .a-tag { padding: 6px 14px; border-radius: 100px; background: rgba(43, 33, 28, 0.08); font-size: 0.8125rem; font-weight: 500; }
     .a-tag.type { background: var(--vert); color: var(--blanc); }
-    .a-head h1 { font-size: clamp(2.4rem, 4.8vw, 4.2rem); line-height: 1.06; max-width: 18em; }
+    .a-head h1 { font-size: clamp(2.016rem, 4.032vw, 3.528rem); line-height: 1.26; max-width: 18em; }
     .a-chapo { margin-top: 24px; max-width: 40em; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.6; }
     .a-wrap { max-width: 1100px; margin: 0 auto; padding: 80px 7vw 100px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 5vw; align-items: start; }
     .a-toc { position: sticky; top: 110px; }
@@ -99,7 +99,7 @@
     .a-toc a:hover { color: var(--noir); }
     .a-body { max-width: 68ch; }
     .a-part + .a-part { margin-top: 56px; }
-    .a-body h2 { font-family: var(--titre); font-weight: 600; letter-spacing: -0.025em; word-spacing: -0.04em; font-size: clamp(1.8rem, 2.8vw, 2.4rem); line-height: 1.12; margin-bottom: 18px; scroll-margin-top: 100px; }
+    .a-body h2 { font-family: var(--titre); font-weight: 500; letter-spacing: -0.015em; word-spacing: 0; font-size: clamp(1.512rem, 2.352vw, 2.016rem); line-height: 1.33; margin-bottom: 18px; scroll-margin-top: 100px; }
     .a-body h3 { font-weight: 600; letter-spacing: -0.01em; font-size: 1.1875rem; line-height: 1.35; margin: 30px 0 10px; }
     .a-body p, .a-body li { font-size: 1.0625rem; line-height: 1.7; color: #3d322b; }
     .a-body p + p { margin-top: 12px; }
@@ -122,7 +122,7 @@
     .pub-liste { max-width: 1300px; margin: 0 auto; padding: 70px 7vw 100px; display: grid; gap: 18px; }
     .pub-item { display: block; padding: 32px 36px; background: var(--fond-1); transition: background 0.3s; }
     .pub-item:hover { background: #e2d7c6; }
-    .pub-item h2 { font-family: var(--titre); font-weight: 600; letter-spacing: -0.025em; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.12; margin: 14px 0 10px; }
+    .pub-item h2 { font-family: var(--titre); font-weight: 500; letter-spacing: -0.015em; word-spacing: 0; font-size: clamp(1.428rem, 2.184vw, 1.932rem); line-height: 1.33; margin: 14px 0 10px; }
     .pub-item.venir { background: none; border: 1px solid rgba(43, 33, 28, 0.2); } .pub-item.venir:hover { background: none; }
     .pub-item p { color: var(--texte-2); line-height: 1.7; max-width: 60ch; }
     /* Thèmes : la liste suit la lecture, l'image de la page reste en filigrane */

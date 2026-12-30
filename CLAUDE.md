@@ -23,7 +23,7 @@ Installation de l'outil dans un nouvel environnement : `cd outils && npm install
 - **Ne rien inventer** : ne modifier que ce que Sarah a demandé. Toute autre idée se propose, elle ne s'applique pas sans son accord.
 - **Toujours chercher la cohérence** : un élément commun à plusieurs pages (section rendez-vous, pied de page, boutons, menu) garde partout la même couleur et la même forme.
 - **Couleurs** : réutiliser celles du site. « Marron » pour un fond de section désigne le marron foncé `--noir` (#2b211c), celui du pied de page et de la section rendez-vous de l'accueil, pas `--brun` (#4a3329), réservé aux petits détails.
-- **Polices** : deux seulement sur tout le site, Cormorant Garamond (logo, nom, titres de page et de section) et Albert Sans (tout le reste). Ne pas changer de police, de taille, de graisse ni d'interligne sans l'accord de Sarah ; un même type de texte garde la même police partout.
+- **Polices** (choix de Sarah, 30 décembre) : Cormorant Garamond uniquement pour son nom et le logo SM ; Familjen Grotesk pour tous les titres de page et de section ; Albert Sans pour tout le reste. Aucune autre police. Ne pas changer de police, de taille, de graisse ni d'interligne sans l'accord de Sarah ; un même type de texte garde la même police partout.
 - **Pas d'affirmation sans contrôle** : vérifier dans le code ou à l'écran avant de dire qu'une chose est faite, et ne jamais inventer un texte, un fait ou une référence juridique.
 - « Remets » ou « reprends » : retrouver la version exacte dans l'historique ou les copies `avant-*`, sans l'approcher de mémoire.
 - Exceptions décidées par Sarah : en-tête beige et image assombrie sur le Contentieux civil uniquement.
