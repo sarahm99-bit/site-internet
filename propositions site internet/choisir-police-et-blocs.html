@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Choisir la police des titres et le style des blocs</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Besley:wght@400&family=Brygada+1918:wght@500&family=Ysabeau:wght@600&family=Gupter:wght@500&family=Familjen+Grotesk:wght@500&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Besley:wght@400&family=Brygada+1918:wght@500&family=Ysabeau:wght@600&family=Gupter:wght@500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; }
 body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; font: 400 1rem/1.5 'Albert Sans', sans-serif; background: #f2ece3; color: #2b211c; }
@@ -37,6 +37,11 @@ iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
         <option value="publications/index.html">Publications</option>
     </select></label>
     <label>Police des titres <select id="police"></select></label>
+    <label id="ltexte">Texte <select id="texte">
+        <option value="">Albert Sans (en place)</option>
+        <option value="meme">Même police que les titres</option>
+    </select></label>
+    <label id="lnom">Nom et logo <select id="nom"></select></label>
     <label id="lblocs">Blocs <select id="blocs">
         <option value="a">A. Images teintées (en place)</option>
         <option value="b">B. Colonnes et filets, sans image</option>
@@ -73,6 +78,8 @@ POLICES.forEach(function (p, i) {
     d.querySelector('button').onclick = function () { $('police').value = i; $('page').value = 'version-portrait/index.html#domaines'; charger(); };
     $('grille').appendChild(d);
 });
+$('nom').add(new Option('Même police que les titres', ''));
+[5, 0, 1, 2, 3, 4].forEach(function (i) { $('nom').add(new Option(POLICES[i][0] + (i === 5 ? ' (actuelle)' : ''), i)); });
 function appliquer() {
     var doc; try { doc = vue.contentDocument; } catch (e) { return; }
     if (!doc || !doc.head || !doc.body) return;
@@ -83,12 +90,17 @@ function appliquer() {
     var p = POLICES[$('police').value], f = "'" + p[0] + "', Georgia, serif", css = '';
     if (+$('police').value !== 5) css = ':root{--titre:' + f + '!important;--serif:' + f + '!important;--display:' + f + '!important}'
         + 'h1,h1 *,.t2,.logo,.name,.pn-name,.fly,.dom-phrase,.dom-phrase *,.bloc-t,.rdv h2,.rdv h2 *,.tl-title h3,.pub-item h2,.form-done p:first-child{font-weight:' + p[1] + '!important;font-size-adjust:.42;letter-spacing:-.015em!important;word-spacing:0!important}';
+    if ($('texte').value) css += ':root{--sans:' + f + '!important}';
+    if ($('nom').value !== '') {
+        var q = POLICES[$('nom').value], c = +$('nom').value === 5, cible = '.logo,.logo *,.name,.name *,.pn-name,.pn-name *';
+        css += cible + "{font-family:'" + q[0] + "',Georgia,serif!important;font-size-adjust:" + (c ? 'none' : '.42') + '!important;letter-spacing:' + (c ? '-.03em' : '-.015em') + '!important;font-weight:' + (c ? 500 : q[1]) + '!important}' + (c ? '.logo,.logo *,.name em,.pn-name em{font-weight:600!important}' : '');
+    }
     doc.getElementById('essai-police').textContent = css + BLOCS[$('blocs').value];
     if (vue.contentWindow) vue.contentWindow.dispatchEvent(new Event('resize'));
 }
 function charger() {
     var v = $('page').value;
-    $('compare').hidden = !!v; vue.hidden = !v; $('lblocs').hidden = v.indexOf('#domaines') < 0;
+    $('compare').hidden = !!v; vue.hidden = !v; $('lblocs').hidden = v.indexOf('#domaines') < 0; $('ltexte').hidden = $('lnom').hidden = !v;
     if (v) vue.src = '../' + v.replace('.html', '.html?essai=' + Date.now());
 }
 vue.addEventListener('load', function () {
@@ -96,7 +108,10 @@ vue.addEventListener('load', function () {
     var h = $('page').value.split('#')[1];
     if (h) setTimeout(function () { var d = vue.contentDocument, e = d.getElementById(h); d.documentElement.style.scrollBehavior = 'auto'; if (e) e.scrollIntoView(); }, 500);
 });
-$('page').onchange = charger; $('police').onchange = appliquer; $('blocs').onchange = appliquer; charger();
+$('page').onchange = charger; $('police').onchange = appliquer; $('blocs').onchange = $('texte').onchange = $('nom').onchange = appliquer;
+// lien direct : ?essai=familjen ouvre Familjen Grotesk pour les titres et le texte, nom et logo en Cormorant
+if (new URLSearchParams(location.search).get('essai') === 'familjen') { $('police').value = 4; $('texte').value = 'meme'; $('nom').value = 5; $('page').value = 'version-portrait/index.html#presentation'; }
+charger();
 </script>
 </body>
 </html>
