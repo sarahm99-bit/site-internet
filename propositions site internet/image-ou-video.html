@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Image figée ou vidéo</title>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; font: 400 1rem/1.5 'Albert Sans', sans-serif; background: #f2ece3; color: #2b211c; }
+.barre { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 12px 20px; background: #f8f3ec; border-bottom: 1px solid #cfc3b2; }
+label { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; }
+select { font: 500 0.9375rem 'Albert Sans', sans-serif; padding: 9px 12px; border: 1px solid #8d7f72; border-radius: 6px; background: #fff; color: inherit; max-width: 62vw; }
+iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="barre">
+    <label>Page <select id="page">
+        <option value="contentieux-civil">Contentieux civil</option>
+        <option value="contentieux-commercial">Contentieux commercial</option>
+        <option value="conseil-juridique">Conseil</option>
+    </select></label>
+    <label>Fond <select id="fond"><option value="image">Image figée</option><option value="video">Vidéo (en place)</option></select></label>
+    <label id="lautres">« Et bien d'autres situations » <select id="autres">
+        <option value="">Actuel</option>
+        <option value="italique">1. Italique</option>
+        <option value="detache">2. Détaché de la liste</option>
+        <option value="deux">3. Détaché et italique</option>
+    </select></label>
+</div>
+<iframe id="vue" title="Aperçu de la page"></iframe>
+<script>
+var IMG = { 'contentieux-civil': 'civil-livre', 'contentieux-commercial': 'commercial-echecs', 'conseil-juridique': 'conseil-signature' };
+var ITAL = '.s-titres li:last-child a, .s-textes article:last-child h2 { font-style: italic; font-weight: 400 !important; }';
+var DET = '@media (min-width: 901px) { .s-titres li:last-child { margin-top: 1.4em; } } .s-titres li:last-child a, .s-textes article:last-child h2 { font-weight: 400 !important; }';
+var STYLES = { '': '', italique: ITAL, detache: DET, deux: DET + ITAL };
+var $ = function (i) { return document.getElementById(i); }, vue = $('vue');
+function appliquer() {
+    var d = vue.contentDocument; if (!d || !d.querySelector('.filigrane-img')) return;
+    var s = d.getElementById('essai');
+    if (!s) {
+        s = d.createElement('style'); s.id = 'essai'; d.head.appendChild(s);
+        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@1,400&display=swap'; d.head.appendChild(l);
+    }
+    var url = new URL('images-figees/' + IMG[$('page').value] + '.jpg', location.href).href;
+    s.textContent = ($('fond').value === 'image' ? '.filigrane-img { background-image: url("' + url + '") !important; } .filigrane-img video { display: none !important; }' : '')
+        + ($('page').value === 'contentieux-civil' ? STYLES[$('autres').value] : '');
+    vue.contentWindow.dispatchEvent(new Event('resize'));
+}
+function charger() { $('lautres').hidden = $('page').value !== 'contentieux-civil'; vue.src = '../domaines/' + $('page').value + '.html'; }
+function versThemes(i) {
+    var a = vue.contentDocument.querySelectorAll('.s-titres a'), l = i < 0 ? a[a.length - 1] : a[i];
+    if (l && l.offsetParent) l.click(); else { var t = vue.contentDocument.querySelectorAll('.s-textes article'); (i < 0 ? t[t.length - 1] : t[i]).scrollIntoView(); }
+}
+vue.addEventListener('load', function () { appliquer(); setTimeout(function () { versThemes(1); }, 400); });
+$('page').onchange = charger; $('fond').onchange = appliquer;
+$('autres').onchange = function () { appliquer(); setTimeout(function () { versThemes(-1); }, 100); };
+charger();
+</script>
+</body>
+</html>

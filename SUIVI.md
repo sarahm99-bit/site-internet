@@ -23,7 +23,9 @@
 - **Police des titres** : Sarah aime bien Familjen Grotesk, mais pas partout, notamment pas sur le logo ni sur son nom en première page. Rien n'est changé pour l'instant.
 - Section « Votre situation appelle une stratégie sur mesure. » : version d'origine rétablie partout (marron foncé #2b211c, phrase sur une ligne centrée, « Prendre rendez-vous » dessous ; deux lignes sur téléphone).
 - **Trois blocs de l'accueil** : style et couleurs actuels gardés pour l'instant (décision de Sarah, 30 décembre). Autres couleurs possibles, si elle veut y revenir : `propositions site internet/couleurs-des-trois-blocs.html`.
-- **À étudier : images figées à la place des vidéos** en arrière-plan des pages domaines. Sarah pense que ce serait mieux pour les échecs. Même choix sur les trois pages pour la cohérence. Lui montrer une proposition avant d'appliquer quoi que ce soit.
+- **Images figées ou vidéos** : comparaison prête sur `propositions site internet/image-ou-video.html` (même choix pour les trois pages domaines). Rien n'est appliqué, choix de Sarah attendu.
+- **« Et bien d'autres situations »** (civil) : à distinguer un peu des autres thèmes ; trois essais sur la même page (italique, détaché, les deux). Choix de Sarah attendu.
+- **Thèmes des pages domaines (30 décembre)** : le texte reste toujours au centre, à la même place, face au titre ; un retour à la ligne à chaque nouvelle phrase. Énumération du civil : loyers impayés ajoutés, annulation d'une vente et troubles du voisinage retirés (Sarah n'en traite pas).
 - **Choix attendu** : police des titres, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
 - Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
 

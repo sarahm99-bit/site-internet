@@ -10,7 +10,7 @@ PAGES={
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
    video='civil-livre-ouvert', filigrane='--lumiere: 0.5', sombre=True,
    suivi=True,
-   etc=("Et bien d'autres situations", "Prêt entre particuliers non remboursé, contrat mal exécuté, annulation d'une vente, somme versée à tort, trouble anormal de voisinage, etc."),
+   etc=("Et bien d'autres situations", "Loyers impayés, prêt entre particuliers non remboursé, contrat mal exécuté, somme versée à tort, etc."),
    cards=[
      ("Responsabilité civile", "Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La responsabilité civile permet d'obtenir l'indemnisation d'un préjudice corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.", ""),
      ("Vices cachés et malfaçons", "Un bien, mobilier ou immobilier, présente un défaut caché qui le rend impropre à son usage, ou des travaux sont affectés de malfaçons. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir dans les deux ans suivant la découverte du vice ; pour les travaux, les garanties de parfait achèvement, biennale et décennale, ou la responsabilité de l'entreprise, peuvent être mobilisées.", ""),
@@ -285,10 +285,14 @@ CSS1='''    /* En-tête commun */
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
     .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--noir); }
+    .s-textes p + p { margin-top: 0.75em; }
     .nb { white-space: nowrap; }
     @media (min-width: 901px) {
-        .anime .s-textes p { opacity: 0; transform: translateY(26px); transition: opacity 0.35s, transform 0.35s; }
-        .anime .s-textes .on p { opacity: 1; transform: none; transition: opacity 0.9s 0.12s, transform 1.1s var(--ease) 0.12s; }
+        /* Les textes restent tous au même endroit, face au titre : seul le contenu change */
+        .anime .s-textes { height: calc(var(--n) * 52vh + 72vh); }
+        .anime .s-scene { position: sticky; top: 19vh; height: 62vh; display: grid; align-items: center; }
+        .anime .s-scene article { grid-area: 1 / 1; min-height: 0; display: block; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .anime .s-scene article.on { opacity: 1; pointer-events: auto; transition: opacity 0.7s 0.2s; }
     }
     /* Contentieux civil : texte clair posé sur l'image assombrie */
     .sombre { background: #211c18; color: var(--blanc); }
@@ -363,25 +367,32 @@ SUIVI_JS="""<script>
     }
     function suivre() {
         attente = false;
-        var c = innerHeight / 2, choix = 0, min = Infinity;
-        textes.forEach(function (t, i) { var b = t.getBoundingClientRect(), e = Math.abs((b.top + b.bottom) / 2 - c); if (e < min) { min = e; choix = i; } });
-        var z = zone.getBoundingClientRect();
-        jauge.style.transform = 'scaleY(' + Math.max(0, Math.min(1, (c - z.top) / z.height)) + ')';
+        var z = zone.getBoundingClientRect(), c = innerHeight / 2 - z.top, vh = innerHeight / 100;
+        var choix = Math.max(0, Math.min(textes.length - 1, Math.floor((c - 36 * vh) / (52 * vh))));
+        jauge.style.transform = 'scaleY(' + Math.max(0, Math.min(1, (c - 36 * vh) / (textes.length * 52 * vh))) + ')';
         if (choix === actif) return;
         actif = choix;
         textes.forEach(function (t, i) { t.classList.toggle('on', i === choix); });
         liens.forEach(function (l, i) { l.classList.toggle('on', i === choix); l.classList.toggle('pres', Math.abs(i - choix) === 1); if (i === choix) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
         centrer();
     }
-    liens.forEach(function (l, i) {
-        l.addEventListener('click', function (e) { e.preventDefault(); textes[i].scrollIntoView({ block: 'center', behavior: reduit.matches ? 'auto' : 'smooth' }); });
-    });
+    function aller(i, doux) {
+        if (!matchMedia('(min-width: 901px)').matches) { textes[i].scrollIntoView(); return; }
+        var y = zone.getBoundingClientRect().top + scrollY + innerHeight * (0.36 + 0.52 * (i + 0.5)) - innerHeight / 2;
+        scrollTo({ top: y, behavior: doux && !reduit.matches ? 'smooth' : 'instant' });
+    }
+    liens.forEach(function (l, i) { l.addEventListener('click', function (e) { e.preventDefault(); aller(i, true); }); });
+    var vise = textes.indexOf(document.getElementById(location.hash.slice(1)));
+    if (vise > 0) addEventListener('load', function () { aller(vise, false); });
     addEventListener('scroll', function () { if (!attente) { attente = true; requestAnimationFrame(suivre); } }, { passive: true });
     addEventListener('resize', function () { suivre(); centrer(); });
     if (document.fonts) document.fonts.ready.then(centrer);
     suivre();
 })();
 </script>"""
+def phrases(d):
+    # retour à la ligne à chaque nouvelle phrase
+    return ''.join(f'<p>{x}</p>' for x in re.split(r'(?<=[.?!]) (?=[A-ZÀÂÉÈÊÎÔÇŒ«])',d))
 def corps1(key):
     p=PAGES[key]
     if 'parts' in p:
@@ -394,13 +405,13 @@ def corps1(key):
     themes=p['cards']+([(*p['etc'],'')] if p.get('etc') else [])
     on=lambda i: ' class="on"' if i==0 else ''
     titres=''.join((f'<li class="s-groupe">{g}</li>' if g else '')+f'<li><a href="#theme-{i+1}"{on(i)}>{t}</a></li>' for i,(t,d,g) in enumerate(themes))
-    textes=''.join(f'<article id="theme-{i+1}"{on(i)}><h2>{t}</h2><p>{d}</p></article>' for i,(t,d,g) in enumerate(themes))
+    textes=''.join(f'<article id="theme-{i+1}"{on(i)}><h2>{t}</h2>{phrases(d)}</article>' for i,(t,d,g) in enumerate(themes))
     return f'''<main class="m-suivi{' sombre" data-fonce' if p.get('sombre') else '"'}>
     <div class="filigrane {p.get("cadre","")}" aria-hidden="true"{f' style="{p["filigrane"]}"' if p.get('filigrane') else ''}><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url({V}{p["video"]}.jpg)">{video(p["video"])}</div></div></div>
     <div class="suivi">
         <nav class="s-titres" aria-label="Thèmes"><ul>{titres}</ul></nav>
         <div class="s-filet" aria-hidden="true"><i></i></div>
-        <div class="s-textes">{textes}</div>
+        <div class="s-textes" style="--n: {len(themes)}"><div class="s-scene">{textes}</div></div>
     </div>
 </main>
 {SUIVI_JS}
