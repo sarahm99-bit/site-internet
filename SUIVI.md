@@ -22,7 +22,8 @@
 - **À revoir : les en-têtes des pages domaines.** Sur le civil, l'enchaînement beige, marron (livre assombri), marron (rendez-vous) ne convient pas à Sarah. À décider en même temps que l'en-tête de la page Conseil. Ne rien changer avant son accord.
 - **Police des titres** : Sarah aime bien Familjen Grotesk, mais pas partout, notamment pas sur le logo ni sur son nom en première page. Rien n'est changé pour l'instant.
 - Section « Votre situation appelle une stratégie sur mesure. » : version d'origine rétablie partout (marron foncé #2b211c, phrase sur une ligne centrée, « Prendre rendez-vous » dessous ; deux lignes sur téléphone).
-- **Trois blocs de l'accueil** : style actuel validé par Sarah (images teintées en transparence), à garder. Couleurs à revoir (elle aime moyennement les deux marrons) : propositions sur `propositions site internet/couleurs-des-trois-blocs.html`, rien n'est appliqué.
+- **Trois blocs de l'accueil** : style et couleurs actuels gardés pour l'instant (décision de Sarah, 30 décembre). Autres couleurs possibles, si elle veut y revenir : `propositions site internet/couleurs-des-trois-blocs.html`.
+- **À étudier : images figées à la place des vidéos** en arrière-plan des pages domaines. Sarah pense que ce serait mieux pour les échecs. Même choix sur les trois pages pour la cohérence. Lui montrer une proposition avant d'appliquer quoi que ce soit.
 - **Choix attendu** : police des titres, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
 - Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
 
