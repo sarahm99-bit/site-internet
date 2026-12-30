@@ -17,3 +17,11 @@
 Pour un changement important, garder une copie de la page d'avant (comme `version-portrait/avant-typeset.html`).
 
 Installation de l'outil dans un nouvel environnement : `cd outils && npm install`. Playwright est déjà installé globalement.
+
+## Cohérence et respect des demandes
+
+- **Ne rien inventer** : ne modifier que ce que Sarah a demandé. Toute autre idée se propose, elle ne s'applique pas sans son accord.
+- **Toujours chercher la cohérence** : un élément commun à plusieurs pages (section rendez-vous, pied de page, boutons, menu) garde partout la même couleur et la même forme.
+- **Couleurs** : réutiliser celles du site. « Marron » pour un fond de section désigne le marron foncé `--noir` (#2b211c), celui du pied de page et de la section rendez-vous de l'accueil, pas `--brun` (#4a3329), réservé aux petits détails.
+- « Remets » ou « reprends » : retrouver la version exacte dans l'historique ou les copies `avant-*`, sans l'approcher de mémoire.
+- Exceptions décidées par Sarah : en-tête beige et image assombrie sur le Contentieux civil uniquement.

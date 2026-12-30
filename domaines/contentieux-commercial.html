@@ -62,13 +62,13 @@
     video, .vposter { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     /* Bloc d'appel au rendez-vous et autres domaines (communs) */
-    .callout { background: var(--brun); color: var(--blanc); }
-    .callout-in { max-width: 1300px; margin: 0 auto; padding: clamp(80px, 13vh, 130px) 7vw; display: flex; flex-direction: column; align-items: center; gap: 38px; text-align: center; }
-    @media (min-width: 768px) { .callout .t2 { white-space: nowrap; } }
-    .callout-link { display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 100px; background: var(--blanc); color: var(--noir); font-size: 1.0625rem; line-height: 1.4; font-weight: 500; transition: background 0.3s; }
-    .callout-link svg { transition: transform 0.4s var(--ease); }
-    .callout-link:hover { background: var(--beige); } .callout-link:hover svg { transform: translateX(5px); }
-    .callout-link:focus-visible { outline: 2px solid var(--blanc); outline-offset: 4px; }
+    .callout { background: var(--noir); color: var(--blanc); padding: 110px 5vw; text-align: center; }
+    .callout .big { font-family: var(--titre); font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 28px; }
+    .callout .big em { font-style: italic; color: var(--beige); }
+    .callout-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid rgba(230, 220, 203, 0.5); color: var(--beige); font-size: 0.95rem; transition: border-color 0.3s, color 0.3s; }
+    .callout-link:hover { color: var(--blanc); border-color: var(--blanc); }
+    .callout-link:focus-visible { outline: 2px solid var(--beige); outline-offset: 4px; }
+    @media (min-width: 768px) { .callout .big { white-space: nowrap; } }
     .others { max-width: 1300px; margin: 0 auto; padding: 56px 7vw; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 48px; font-size: 1.0625rem; }
     .others h2 { font-size: inherit; font-weight: 400; color: var(--texte-2); }
     .others a { font-weight: 500; padding-bottom: 3px; border-bottom: 1px solid rgba(43, 33, 28, 0.35); transition: border-color 0.3s, color 0.3s; }
@@ -182,7 +182,6 @@
         .tabs { display: none; }
         .cta-nav { grid-column: 3; }
         .others { padding: 44px 20px; flex-direction: column; }
-        .callout-in { padding: 70px 20px; }
         .nav .logo { transition: opacity 0.3s; } .nav.scrolled .logo { opacity: 0; pointer-events: none; }
         .d-head-in { padding: 130px 20px 54px; }
         .body1 { padding: 64px 20px; }
@@ -272,10 +271,10 @@
     <h2 class="t2 reveal">Comment se déroule un dossier contentieux</h2>
     <ol class="m-steps"><li class="reveal" style="--d:0ms"><span class="m-num" aria-hidden="true">1</span><h3 class="t3">Analyse du dossier</h3><p>Contrats, échanges, pièces : nous faisons le point sur vos forces, vos faiblesses et vos options.</p></li><li class="reveal" style="--d:110ms"><span class="m-num" aria-hidden="true">2</span><h3 class="t3">Recherche d'une solution amiable</h3><p>Lorsque c'est opportun : courrier d'avocat, mise en demeure, négociation, en vue d'un accord.</p></li><li class="reveal" style="--d:220ms"><span class="m-num" aria-hidden="true">3</span><h3 class="t3">Procédure judiciaire</h3><p>Mesures conservatoires (saisie conservatoire, saisie-contrefaçon…), action au fond ou en référé devant le tribunal compétent.</p></li><li class="reveal" style="--d:330ms"><span class="m-num" aria-hidden="true">4</span><h3 class="t3">Exécution des décisions</h3><p>Faire exécuter la décision obtenue, avec un commissaire de justice si nécessaire.</p></li></ol>
 </section>
-<section class="callout" data-fonce><div class="callout-in">
-    <h2 class="t2 reveal">Votre situation appelle une stratégie sur mesure.</h2>
+<section class="callout" data-fonce>
+    <h2 class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</h2>
     <a href="../version-portrait/index.html#contact" class="callout-link reveal" style="--d:120ms">Prendre rendez-vous <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
-</div></section>
+</section>
 <section class="others">
     <h2>Autres domaines d'intervention</h2>
     <a href="../domaines/contentieux-civil.html">Contentieux civil</a><a href="../domaines/conseil-juridique.html">Conseil</a>

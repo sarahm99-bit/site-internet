@@ -21,8 +21,9 @@
 - Conseil : textes à relire par Sarah (rédigés à partir de ses idées), ainsi que les quatre étapes « mission de conseil ».
 - **À revoir : les en-têtes des pages domaines.** Sur le civil, l'enchaînement beige, marron (livre assombri), marron (rendez-vous) ne convient pas à Sarah. À décider en même temps que l'en-tête de la page Conseil. Ne rien changer avant son accord.
 - **Police des titres** : Sarah aime bien Familjen Grotesk, mais pas partout, notamment pas sur le logo ni sur son nom en première page. Rien n'est changé pour l'instant.
-- Section « Votre situation appelle une stratégie sur mesure. » : une seule ligne centrée, bouton « Prendre rendez-vous » juste en dessous (deux lignes sur téléphone).
-- **Choix attendus** : police des titres et style des blocs, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
+- Section « Votre situation appelle une stratégie sur mesure. » : version d'origine rétablie partout (marron foncé #2b211c, phrase sur une ligne centrée, « Prendre rendez-vous » dessous ; deux lignes sur téléphone).
+- **Trois blocs de l'accueil** : style actuel validé par Sarah (images teintées en transparence), à garder. Couleurs à revoir (elle aime moyennement les deux marrons) : propositions sur `propositions site internet/couleurs-des-trois-blocs.html`, rien n'est appliqué.
+- **Choix attendu** : police des titres, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
 - Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
 
 ## En cours : textes du Contentieux commercial
