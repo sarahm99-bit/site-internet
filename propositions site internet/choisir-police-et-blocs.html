@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Choisir la police des titres et le style des blocs</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Besley:wght@400&family=Brygada+1918:wght@500&family=Ysabeau:wght@600&family=Gupter:wght@500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Essai : polices retenues et style des blocs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Familjen+Grotesk:wght@500&family=Albert+Sans:ital,wght@0,300..600;1,400&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; }
 body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; font: 400 1rem/1.5 'Albert Sans', sans-serif; background: #f2ece3; color: #2b211c; }
@@ -13,22 +13,12 @@ body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; fon
 .barre label { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; }
 select { font: 500 0.9375rem 'Albert Sans', sans-serif; padding: 9px 12px; border: 1px solid #8d7f72; border-radius: 6px; background: #fff; color: inherit; max-width: 60vw; }
 iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
-.compare { flex: 1; overflow: auto; padding: 40px 5vw 60px; }
-.compare > p { max-width: 44em; margin-bottom: 34px; }
-.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 0 5vw; }
-.spec { padding: 24px 0 34px; border-top: 1px solid #a89a8b; }
-.spec h2 { font-size: 1rem; font-weight: 600; }
-.spec .n { color: #6b5c51; }
-.spec .t { margin: 18px 0 10px; font-size: clamp(2.5rem, 4.4vw, 3.9rem); line-height: 1.06; letter-spacing: -0.015em; font-size-adjust: 0.42; }
-.spec button { margin-top: 16px; font: 500 0.9375rem 'Albert Sans', sans-serif; padding: 10px 18px; border: 1px solid #2b211c; border-radius: 100px; background: none; color: inherit; cursor: pointer; }
-.spec button:hover { background: #2b211c; color: #f8f3ec; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="barre">
     <label>Page <select id="page">
-        <option value="">Comparer les polices</option>
         <option value="version-portrait/index.html">Accueil, haut de page</option>
         <option value="version-portrait/index.html#domaines">Accueil, les trois blocs</option>
         <option value="version-portrait/index.html#presentation">Accueil, présentation</option>
@@ -37,32 +27,18 @@ iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
         <option value="domaines/conseil-juridique.html">Conseil</option>
         <option value="publications/index.html">Publications</option>
     </select></label>
-    <label>Police des titres <select id="police"></select></label>
-    <label id="ltexte">Texte <select id="texte">
-        <option value="">Albert Sans (en place)</option>
-        <option value="meme">Même police que les titres</option>
+    <label>Nom <select id="nom">
+        <option value="350">Un peu moins fin (nouvel essai)</option>
+        <option value="300">Fin (essai précédent)</option>
     </select></label>
-    <label id="lnom">Nom <select id="nom"></select></label>
     <label id="lblocs">Blocs <select id="blocs">
         <option value="a">A. Images teintées (en place)</option>
         <option value="b">B. Colonnes et filets, sans image</option>
         <option value="c">C. Images claires, titre dessous</option>
     </select></label>
 </div>
-<div class="compare" id="compare">
-    <p>Seule la police des titres change. Le reste du site reste en Albert Sans, comme ce texte.</p>
-    <div class="grille" id="grille"></div>
-</div>
-<iframe id="vue" title="Aperçu du site" hidden></iframe>
+<iframe id="vue" title="Aperçu du site"></iframe>
 <script>
-var POLICES = [
-    ['Besley', 400, "Caractère à empattements épais, dans la tradition des imprimés juridiques et des en-têtes de journaux. Présence forte."],
-    ['Brygada 1918', 500, "Caractère de livre dessiné en Pologne en 1918. Doux, posé, peu vu sur le web."],
-    ['Gupter', 500, "Étroit et sobre, proche d'un caractère d'édition. Discret, efficace pour les titres longs."],
-    ['Ysabeau', 600, "Sans empattement, aux proportions d'un Garamond. Classique et contemporain, le plus proche du texte."],
-    ['Familjen Grotesk', 500, "Sans empattement, franc. Le plus moderne, le moins « cabinet traditionnel »."],
-    ['Cormorant Garamond', 600, "La police actuelle, pour comparer."]
-];
 var BLOCS = {
     a: '',
     b: '.dom .blocs{margin-left:0;margin-right:0;margin-bottom:0;padding-bottom:110px;height:auto}.bloc{min-height:300px;justify-content:space-between;color:var(--noir)!important;padding:26px 28px 30px!important;border-top:1px solid var(--noir);border-left:1px solid rgba(43,33,28,.28);transition:background-color .4s,color .4s}.bloc:first-child{border-left:0}.bloc::before,.bloc::after{display:none}.bloc:hover,.bloc:focus-visible{flex-grow:1!important;background:var(--teinte);color:var(--blanc)!important}@media(max-width:900px){.dom .blocs{padding-bottom:70px}.bloc{min-height:150px;border-left:0}}',
@@ -70,27 +46,8 @@ var BLOCS = {
 };
 var $ = function (i) { return document.getElementById(i); }, vue = $('vue');
 try { sessionStorage.setItem('v3-intro', '1'); } catch (e) {}
-POLICES.forEach(function (p, i) {
-    $('police').add(new Option(p[0] + (i === 5 ? ' (actuelle)' : ''), i));
-    var d = document.createElement('div'); d.className = 'spec';
-    d.innerHTML = '<h2></h2><p class="n"></p><p class="t">Contentieux commercial<br>Sarah Mostfa</p><p>Vous faites face à un différend dans le cadre de vos relations d\'affaires.</p><button type="button">Voir sur le site</button>';
-    d.querySelector('h2').textContent = p[0]; d.querySelector('.n').textContent = p[2];
-    d.querySelector('.t').style.fontFamily = "'" + p[0] + "', serif"; d.querySelector('.t').style.fontWeight = p[1];
-    d.querySelector('button').onclick = function () { $('police').value = i; $('page').value = 'version-portrait/index.html#domaines'; charger(); };
-    $('grille').appendChild(d);
-});
-$('nom').add(new Option('Même police que les titres', ''));
-[5, 0, 1, 2, 3, 4].forEach(function (i) { $('nom').add(new Option(POLICES[i][0] + (i === 5 ? ' (actuelle)' : ''), i)); });
-$('nom').add(new Option('Albert Sans', 'albert'));
-// Façons d'adoucir le nom en Albert Sans : [libellé, graisse, espacement, taille en haut de page, taille en présentation, couleur de « Sarah »]
-var DOUX = {
-    doux1: ['Albert Sans, plus fin', 300, '-.02em', '', '', ''],
-    doux2: ['Albert Sans, plus fin et plus petit', 300, '0', 'clamp(2.6rem,5.2vw,4.9rem)', 'clamp(2.2rem,3.8vw,3.5rem)', ''],
-    doux3: ['Albert Sans, plus fin, plus petit, marron adouci', 300, '0', 'clamp(2.6rem,5.2vw,4.9rem)', 'clamp(2.2rem,3.8vw,3.5rem)', 'var(--brun)']
-};
-Object.keys(DOUX).forEach(function (k) { $('nom').add(new Option(DOUX[k][0], k)); });
-$('nom').add(new Option('Albert Sans, capitales espacées', 'capitales')); $('nom').add(new Option('Albert Sans, capitales espacées plus fines', 'capitales-fines'));
-var SOUS = ".sub,.pn-sub{font-family:'Albert Sans',sans-serif!important}", NOM = '.name,.name *,.pn-name,.pn-name *';
+// Scénario retenu pour l'instant : titres en Familjen Grotesk, texte et nom en Albert Sans, logo SM inchangé (Cormorant)
+var TITRES = "'Familjen Grotesk', Arial, sans-serif", TEXTE = "'Albert Sans', Arial, sans-serif";
 function appliquer() {
     var doc; try { doc = vue.contentDocument; } catch (e) { return; }
     if (!doc || !doc.head || !doc.body) return;
@@ -98,43 +55,25 @@ function appliquer() {
         var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = document.querySelector('link[href*="googleapis"]').href; doc.head.appendChild(l);
         var s = doc.createElement('style'); s.id = 'essai-police'; doc.head.appendChild(s);
     }
-    var p = POLICES[$('police').value], f = "'" + p[0] + "', Georgia, serif", css = '';
-    if (+$('police').value !== 5) css = ':root{--titre:' + f + '!important;--serif:' + f + '!important;--display:' + f + '!important}'
-        + 'h1,h1 *,.t2,.logo,.name,.pn-name,.fly,.dom-phrase,.dom-phrase *,.bloc-t,.rdv h2,.rdv h2 *,.tl-title h3,.pub-item h2,.form-done p:first-child{font-weight:' + p[1] + '!important;font-size-adjust:.42;letter-spacing:-.015em!important;word-spacing:0!important}';
-    if ($('texte').value) css += ':root{--sans:' + f + '!important}';
-    if ($('nom').value === 'albert') css += NOM + "{font-family:'Albert Sans',sans-serif!important;font-weight:500!important;font-size-adjust:.45!important;letter-spacing:-.025em!important}" + SOUS;
-    else if (DOUX[$('nom').value]) {
-        var x = DOUX[$('nom').value];
-        css += NOM + "{font-family:'Albert Sans',sans-serif!important;font-size-adjust:none!important;font-weight:" + x[1] + '!important;letter-spacing:' + x[2] + '!important}' + SOUS
-            + '.name{font-size:' + (x[3] || 'clamp(2.9rem,6.5vw,6.1rem)') + '!important}.pn-name{font-size:' + (x[4] || 'clamp(2.3rem,4.3vw,4rem)') + '!important}'
-            + (x[5] ? '.name,.pn-name{color:' + x[5] + '!important}' : '');
-    }
-    else if ($('nom').value.indexOf('capitales') === 0) css += NOM + "{font-family:'Albert Sans',sans-serif!important;font-weight:" + ($('nom').value === 'capitales' ? 500 : 300) + "!important;font-size-adjust:none!important;letter-spacing:.14em!important;text-transform:uppercase}.name{font-size:clamp(1.7rem,4.4vw,4.2rem)!important}.pn-name{font-size:clamp(1.45rem,3.1vw,2.8rem)!important}" + SOUS;
-    else if ($('nom').value !== '') {
-        var q = POLICES[$('nom').value], c = +$('nom').value === 5, cible = NOM;
-        css += cible + "{font-family:'" + q[0] + "',Georgia,serif!important;font-size-adjust:" + (c ? 'none' : '.42') + '!important;letter-spacing:' + (c ? '-.03em' : '-.015em') + '!important;font-weight:' + (c ? 500 : q[1]) + '!important}' + (c ? '.name em,.pn-name em{font-weight:600!important}' : '');
-    }
-    // le logo SM garde toujours son dessin d'origine
-    css += ".logo,.logo *{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size-adjust:none!important;letter-spacing:-.04em!important}";
+    var css = ':root{--titre:' + TITRES + '!important;--serif:' + TITRES + '!important;--display:' + TITRES + '!important}'
+        + 'h1,h1 *,.t2,.fly,.dom-phrase,.dom-phrase *,.bloc-t,.rdv h2,.rdv h2 *,.tl-title h3,.pub-item h2,.form-done p:first-child{font-weight:500!important;font-size-adjust:.42;letter-spacing:-.015em!important;word-spacing:0!important}'
+        + '.name,.name *,.pn-name,.pn-name *{font-family:' + TEXTE + '!important;font-size-adjust:none!important;font-weight:' + $('nom').value + '!important;letter-spacing:0!important}'
+        + '.name{font-size:clamp(2.6rem,5.2vw,4.9rem)!important}.pn-name{font-size:clamp(2.2rem,3.8vw,3.5rem)!important}'
+        + ".logo,.logo *{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size-adjust:none!important;letter-spacing:-.04em!important}";
     doc.getElementById('essai-police').textContent = css + BLOCS[$('blocs').value];
     if (vue.contentWindow) vue.contentWindow.dispatchEvent(new Event('resize'));
 }
 function charger() {
     var v = $('page').value;
-    $('compare').hidden = !!v; vue.hidden = !v; $('lblocs').hidden = v.indexOf('#domaines') < 0; $('ltexte').hidden = $('lnom').hidden = !v;
-    if (v) vue.src = '../' + v.replace('.html', '.html?essai=' + Date.now());
+    $('lblocs').hidden = v.indexOf('#domaines') < 0;
+    vue.src = '../' + v.replace('.html', '.html?essai=' + Date.now());
 }
 vue.addEventListener('load', function () {
     appliquer();
     var h = $('page').value.split('#')[1];
     if (h) setTimeout(function () { var d = vue.contentDocument, e = d.getElementById(h); d.documentElement.style.scrollBehavior = 'auto'; if (e) e.scrollIntoView(); }, 500);
 });
-$('page').onchange = charger; $('police').onchange = appliquer; $('blocs').onchange = $('texte').onchange = $('nom').onchange = appliquer;
-// lien direct : ?essai=familjen ouvre Familjen Grotesk pour les titres et le texte, nom et logo en Cormorant (ou &nom=albert, &nom=capitales)
-if (new URLSearchParams(location.search).get('essai') === 'familjen') { $('police').value = 4; $('texte').value = 'meme'; $('nom').value = new URLSearchParams(location.search).get('nom') || 5; $('page').value = 'version-portrait/index.html#presentation'; }
-// lien direct : ?essai=sarah ouvre son scénario préféré (titres Familjen, texte Albert Sans, logo d'origine), &nom=… choisit le nom
-if (new URLSearchParams(location.search).get('essai') === 'sarah') { $('police').value = 4; $('nom').value = new URLSearchParams(location.search).get('nom') || 'doux2'; $('page').value = 'version-portrait/index.html'; }
-charger();
+$('page').onchange = charger; $('nom').onchange = $('blocs').onchange = appliquer; charger();
 </script>
 </body>
 </html>
