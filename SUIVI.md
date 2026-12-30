@@ -23,9 +23,9 @@
 - **Police des titres** : Sarah aime bien Familjen Grotesk, mais pas partout, notamment pas sur le logo ni sur son nom en première page. Rien n'est changé pour l'instant.
 - Section « Votre situation appelle une stratégie sur mesure. » : version d'origine rétablie partout (marron foncé #2b211c, phrase sur une ligne centrée, « Prendre rendez-vous » dessous ; deux lignes sur téléphone).
 - **Trois blocs de l'accueil** : style et couleurs actuels gardés pour l'instant (décision de Sarah, 30 décembre). Elle hésite avec le style « Colonnes et filets, sans image » (option B de `propositions site internet/choisir-police-et-blocs.html`) : à trancher en même temps que la police des titres. Autres couleurs possibles, si elle veut y revenir : `propositions site internet/couleurs-des-trois-blocs.html`.
-- **Images figées ou vidéos** : comparaison prête sur `propositions site internet/image-ou-video.html` (même choix pour les trois pages domaines). Rien n'est appliqué, choix de Sarah attendu.
-- **« Et bien d'autres situations »** (civil) : à distinguer un peu des autres thèmes ; trois essais sur la même page (italique, détaché, les deux). Choix de Sarah attendu.
-- **Thèmes des pages domaines (30 décembre)** : le texte reste toujours au centre, à la même place, face au titre ; un retour à la ligne à chaque nouvelle phrase. Énumération du civil : loyers impayés ajoutés, annulation d'une vente et troubles du voisinage retirés (Sarah n'en traite pas).
+- **Images figées ou vidéos** : pages de test dans `propositions site internet/images-figees/` (`test-civil`, `test-commercial`, `test-conseil-1` plan large, `test-conseil-2` plan rapproché ; à refaire avec `_generer.py` si les pages changent) et comparaison avec la vidéo sur `propositions site internet/image-ou-video.html`. Rien n'est appliqué, choix de Sarah attendu.
+- **« Et bien d'autres situations »** (civil) : détaché de la liste et en italique, sans description ni clic (choix de Sarah pour l'instant, 30 décembre).
+- **Thèmes des pages domaines (30 décembre)** : le texte reste toujours au centre, à la même place, face au titre ; un retour à la ligne à chaque nouvelle phrase.
 - **Choix attendu** : police des titres, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
 - Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
 

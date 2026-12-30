@@ -147,6 +147,11 @@
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
     .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--noir); }
+    /* « Et bien d'autres situations » : détaché de la liste, en italique */
+    .s-suite { font-style: italic; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+    .s-titres .s-suite { font-size: calc(min(clamp(1.45rem, 2.3vw, 2.1rem), 3.5vh) * 0.76); margin-top: 1.4rem; color: #6f6257; }
+    .sombre .s-titres .s-suite { color: #cfc4b7; }
+    .s-textes .s-suite { display: none; }
     .s-textes p + p { margin-top: 0.75em; }
     .nb { white-space: nowrap; }
     @media (min-width: 901px) {
@@ -191,6 +196,8 @@
         .s-textes article { min-height: 0; padding: 30px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.25); }
         .sombre .s-textes article { border-color: rgba(248, 243, 236, 0.28); }
         .s-textes article:last-child { border-bottom: 0; }
+        .s-textes .s-suite { display: block; padding: 30px 0; border-top: 1px solid rgba(43, 33, 28, 0.25); font-size: 1.5rem; line-height: 1.25; }
+        .sombre .s-textes .s-suite { border-color: rgba(248, 243, 236, 0.28); }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; font-size: 1.5rem; }
         .a-head { padding: 130px 20px 50px; }
         .a-wrap { grid-template-columns: 1fr; padding: 50px 20px 80px; }

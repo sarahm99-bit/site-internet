@@ -10,7 +10,7 @@ PAGES={
    catch="Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.",
    video='civil-livre-ouvert', filigrane='--lumiere: 0.5', sombre=True,
    suivi=True,
-   etc=("Et bien d'autres situations", "Loyers impayés, prêt entre particuliers non remboursé, contrat mal exécuté, somme versée à tort, etc."),
+   suite="Et bien d'autres situations",
    cards=[
      ("Responsabilité civile", "Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer. La responsabilité civile permet d'obtenir l'indemnisation d'un préjudice corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.", ""),
      ("Vices cachés et malfaçons", "Un bien, mobilier ou immobilier, présente un défaut caché qui le rend impropre à son usage, ou des travaux sont affectés de malfaçons. La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir dans les deux ans suivant la découverte du vice ; pour les travaux, les garanties de parfait achèvement, biennale et décennale, ou la responsabilité de l'entreprise, peuvent être mobilisées.", ""),
@@ -285,6 +285,11 @@ CSS1='''    /* En-tête commun */
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
     .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--noir); }
+    /* « Et bien d'autres situations » : détaché de la liste, en italique */
+    .s-suite { font-style: italic; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+    .s-titres .s-suite { font-size: calc(min(clamp(1.45rem, 2.3vw, 2.1rem), 3.5vh) * 0.76); margin-top: 1.4rem; color: #6f6257; }
+    .sombre .s-titres .s-suite { color: #cfc4b7; }
+    .s-textes .s-suite { display: none; }
     .s-textes p + p { margin-top: 0.75em; }
     .nb { white-space: nowrap; }
     @media (min-width: 901px) {
@@ -325,6 +330,8 @@ CSS1M='''        .d-head-in { padding: 130px 20px 54px; }
         .s-textes article { min-height: 0; padding: 30px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.25); }
         .sombre .s-textes article { border-color: rgba(248, 243, 236, 0.28); }
         .s-textes article:last-child { border-bottom: 0; }
+        .s-textes .s-suite { display: block; padding: 30px 0; border-top: 1px solid rgba(43, 33, 28, 0.25); font-size: 1.5rem; line-height: 1.25; }
+        .sombre .s-textes .s-suite { border-color: rgba(248, 243, 236, 0.28); }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; font-size: 1.5rem; }
         .a-head { padding: 130px 20px 50px; }
         .a-wrap { grid-template-columns: 1fr; padding: 50px 20px 80px; }
@@ -402,16 +409,18 @@ def corps1(key):
     <p class="note-box reveal">{p["note"]}</p>
 </main>'''
     # troisième valeur d'un thème : intitulé de groupe affiché au-dessus (facultatif)
-    themes=p['cards']+([(*p['etc'],'')] if p.get('etc') else [])
+    themes=p['cards']
+    suite=p.get('suite')  # ligne qui clôt la liste, sans texte associé
     on=lambda i: ' class="on"' if i==0 else ''
-    titres=''.join((f'<li class="s-groupe">{g}</li>' if g else '')+f'<li><a href="#theme-{i+1}"{on(i)}>{t}</a></li>' for i,(t,d,g) in enumerate(themes))
+    titres=''.join((f'<li class="s-groupe">{g}</li>' if g else '')+f'<li><a href="#theme-{i+1}"{on(i)}>{t}</a></li>' for i,(t,d,g) in enumerate(themes))+(f'<li class="s-suite">{suite}</li>' if suite else '')
     textes=''.join(f'<article id="theme-{i+1}"{on(i)}><h2>{t}</h2>{phrases(d)}</article>' for i,(t,d,g) in enumerate(themes))
-    return f'''<main class="m-suivi{' sombre" data-fonce' if p.get('sombre') else '"'}>
+    italique='<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@1,400&display=swap" rel="stylesheet">\n' if suite else ''
+    return italique+f'''<main class="m-suivi{' sombre" data-fonce' if p.get('sombre') else '"'}>
     <div class="filigrane {p.get("cadre","")}" aria-hidden="true"{f' style="{p["filigrane"]}"' if p.get('filigrane') else ''}><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url({V}{p["video"]}.jpg)">{video(p["video"])}</div></div></div>
     <div class="suivi">
         <nav class="s-titres" aria-label="Thèmes"><ul>{titres}</ul></nav>
         <div class="s-filet" aria-hidden="true"><i></i></div>
-        <div class="s-textes" style="--n: {len(themes)}"><div class="s-scene">{textes}</div></div>
+        <div class="s-textes" style="--n: {len(themes)}"><div class="s-scene">{textes}</div>{f'<p class="s-suite">{suite}</p>' if suite else ''}</div>
     </div>
 </main>
 {SUIVI_JS}

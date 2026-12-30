@@ -23,41 +23,29 @@ iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
         <option value="contentieux-commercial">Contentieux commercial</option>
         <option value="conseil-juridique">Conseil</option>
     </select></label>
-    <label>Fond <select id="fond"><option value="image">Image figée</option><option value="video">Vidéo (en place)</option></select></label>
-    <label id="lautres">« Et bien d'autres situations » <select id="autres">
-        <option value="">Actuel</option>
-        <option value="italique">1. Italique</option>
-        <option value="detache">2. Détaché de la liste</option>
-        <option value="deux">3. Détaché et italique</option>
-    </select></label>
+    <label>Fond <select id="fond"><option value="image">Image figée</option><option value="image2" id="deux" hidden disabled>Image figée 2 (plan rapproché)</option><option value="video">Vidéo (en place)</option></select></label>
 </div>
 <iframe id="vue" title="Aperçu de la page"></iframe>
 <script>
 var IMG = { 'contentieux-civil': 'civil-livre', 'contentieux-commercial': 'commercial-echecs', 'conseil-juridique': 'conseil-signature' };
-var ITAL = '.s-titres li:last-child a, .s-textes article:last-child h2 { font-style: italic; font-weight: 400 !important; }';
-var DET = '@media (min-width: 901px) { .s-titres li:last-child { margin-top: 1.4em; } } .s-titres li:last-child a, .s-textes article:last-child h2 { font-weight: 400 !important; }';
-var STYLES = { '': '', italique: ITAL, detache: DET, deux: DET + ITAL };
 var $ = function (i) { return document.getElementById(i); }, vue = $('vue');
 function appliquer() {
     var d = vue.contentDocument; if (!d || !d.querySelector('.filigrane-img')) return;
     var s = d.getElementById('essai');
     if (!s) {
         s = d.createElement('style'); s.id = 'essai'; d.head.appendChild(s);
-        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@1,400&display=swap'; d.head.appendChild(l);
     }
-    var url = new URL('images-figees/' + IMG[$('page').value] + '.jpg', location.href).href;
-    s.textContent = ($('fond').value === 'image' ? '.filigrane-img { background-image: url("' + url + '") !important; } .filigrane-img video { display: none !important; }' : '')
-        + ($('page').value === 'contentieux-civil' ? STYLES[$('autres').value] : '');
+    var url = new URL('images-figees/' + ($('fond').value === 'image2' ? 'conseil-signature-rapprochee' : IMG[$('page').value]) + '.jpg', location.href).href;
+    s.textContent = ($('fond').value !== 'video' ? '.filigrane-img { background-image: url("' + url + '") !important; } .filigrane-img video { display: none !important; }' : '');
     vue.contentWindow.dispatchEvent(new Event('resize'));
 }
-function charger() { $('lautres').hidden = $('page').value !== 'contentieux-civil'; vue.src = '../domaines/' + $('page').value + '.html'; }
+function charger() { var c = $('page').value === 'conseil-juridique', o = $('deux'); o.hidden = o.disabled = !c; if (!c && $('fond').value === 'image2') $('fond').value = 'image'; vue.src = '../domaines/' + $('page').value + '.html'; }
 function versThemes(i) {
     var a = vue.contentDocument.querySelectorAll('.s-titres a'), l = i < 0 ? a[a.length - 1] : a[i];
     if (l && l.offsetParent) l.click(); else { var t = vue.contentDocument.querySelectorAll('.s-textes article'); (i < 0 ? t[t.length - 1] : t[i]).scrollIntoView(); }
 }
 vue.addEventListener('load', function () { appliquer(); setTimeout(function () { versThemes(1); }, 400); });
 $('page').onchange = charger; $('fond').onchange = appliquer;
-$('autres').onchange = function () { appliquer(); setTimeout(function () { versThemes(-1); }, 100); };
 charger();
 </script>
 </body>

@@ -147,6 +147,11 @@
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
     .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--noir); }
+    /* « Et bien d'autres situations » : détaché de la liste, en italique */
+    .s-suite { font-style: italic; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+    .s-titres .s-suite { font-size: calc(min(clamp(1.45rem, 2.3vw, 2.1rem), 3.5vh) * 0.76); margin-top: 1.4rem; color: #6f6257; }
+    .sombre .s-titres .s-suite { color: #cfc4b7; }
+    .s-textes .s-suite { display: none; }
     .s-textes p + p { margin-top: 0.75em; }
     .nb { white-space: nowrap; }
     @media (min-width: 901px) {
@@ -191,6 +196,8 @@
         .s-textes article { min-height: 0; padding: 30px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.25); }
         .sombre .s-textes article { border-color: rgba(248, 243, 236, 0.28); }
         .s-textes article:last-child { border-bottom: 0; }
+        .s-textes .s-suite { display: block; padding: 30px 0; border-top: 1px solid rgba(43, 33, 28, 0.25); font-size: 1.5rem; line-height: 1.25; }
+        .sombre .s-textes .s-suite { border-color: rgba(248, 243, 236, 0.28); }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; font-size: 1.5rem; }
         .a-head { padding: 130px 20px 50px; }
         .a-wrap { grid-template-columns: 1fr; padding: 50px 20px 80px; }
@@ -222,15 +229,16 @@
     <h1><span class="rise"><span>Contentieux civil</span></span></h1>
     <p class="catch reveal" style="--d:300ms">Vous êtes une société ou un particulier impliqué dans un litige civil et souhaitez faire valoir vos droits.</p>
 </div></header>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@1,400&display=swap" rel="stylesheet">
 <main class="m-suivi sombre" data-fonce>
     <div class="filigrane " aria-hidden="true" style="--lumiere: 0.5"><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url(../assets/videos/domaines/civil-livre-ouvert.jpg)"><video muted loop playsinline autoplay preload="auto" poster="../assets/videos/domaines/civil-livre-ouvert.jpg" aria-hidden="true">
             <source src="../assets/videos/domaines/civil-livre-ouvert.mp4" type="video/mp4">
             <source src="../assets/videos/domaines/civil-livre-ouvert.webm" type="video/webm">
         </video></div></div></div>
     <div class="suivi">
-        <nav class="s-titres" aria-label="Thèmes"><ul><li><a href="#theme-1" class="on">Responsabilité civile</a></li><li><a href="#theme-2">Vices cachés et malfaçons</a></li><li><a href="#theme-3">Assurances</a></li><li><a href="#theme-4">Cautionnement</a></li><li><a href="#theme-5">Et bien d'autres situations</a></li></ul></nav>
+        <nav class="s-titres" aria-label="Thèmes"><ul><li><a href="#theme-1" class="on">Responsabilité civile</a></li><li><a href="#theme-2">Vices cachés et malfaçons</a></li><li><a href="#theme-3">Assurances</a></li><li><a href="#theme-4">Cautionnement</a></li><li class="s-suite">Et bien d'autres situations</li></ul></nav>
         <div class="s-filet" aria-hidden="true"><i></i></div>
-        <div class="s-textes" style="--n: 5"><div class="s-scene"><article id="theme-1" class="on"><h2>Responsabilité civile</h2><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer.</p><p>La responsabilité civile permet d'obtenir l'indemnisation d'un préjudice corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article id="theme-2"><h2>Vices cachés et malfaçons</h2><p>Un bien, mobilier ou immobilier, présente un défaut caché qui le rend impropre à son usage, ou des travaux sont affectés de malfaçons.</p><p>La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir dans les deux ans suivant la découverte du vice ; pour les travaux, les garanties de parfait achèvement, biennale et décennale, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article id="theme-3"><h2>Assurances</h2><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le contrat d'assurance.</p><p>Les actions qui en découlent se prescrivent en principe par deux ans, d'où l'intérêt d'agir sans attendre.</p></article><article id="theme-4"><h2>Cautionnement</h2><p>Vous vous êtes porté caution personnelle pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ?</p><p>Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article><article id="theme-5"><h2>Et bien d'autres situations</h2><p>Loyers impayés, prêt entre particuliers non remboursé, contrat mal exécuté, somme versée à tort, etc.</p></article></div></div>
+        <div class="s-textes" style="--n: 4"><div class="s-scene"><article id="theme-1" class="on"><h2>Responsabilité civile</h2><p>Toute personne qui cause un dommage à autrui par sa faute est tenue de le réparer.</p><p>La responsabilité civile permet d'obtenir l'indemnisation d'un préjudice corporel, matériel ou moral, que le dommage résulte d'un accident, d'une négligence ou du fait d'une chose ou d'une personne dont on doit répondre.</p></article><article id="theme-2"><h2>Vices cachés et malfaçons</h2><p>Un bien, mobilier ou immobilier, présente un défaut caché qui le rend impropre à son usage, ou des travaux sont affectés de malfaçons.</p><p>La garantie des vices cachés permet d'obtenir la restitution du prix ou sa réduction, à condition d'agir dans les deux ans suivant la découverte du vice ; pour les travaux, les garanties de parfait achèvement, biennale et décennale, ou la responsabilité de l'entreprise, peuvent être mobilisées.</p></article><article id="theme-3"><h2>Assurances</h2><p>Refus de garantie, indemnisation insuffisante, retard de paiement : face à un assureur, tout part de ce que prévoit le contrat d'assurance.</p><p>Les actions qui en découlent se prescrivent en principe par deux ans, d'où l'intérêt d'agir sans attendre.</p></article><article id="theme-4"><h2>Cautionnement</h2><p>Vous vous êtes porté caution personnelle pour un proche ou pour une société, et l'on vous réclame aujourd'hui une dette qui n'est pas la vôtre ?</p><p>Je vous assiste pour examiner votre engagement et défendre vos intérêts face au créancier.</p></article></div><p class="s-suite">Et bien d'autres situations</p></div>
     </div>
 </main>
 <script>
