@@ -131,17 +131,12 @@ HEAD='''<!DOCTYPE html>
     .callout-link:hover {{ color: var(--blanc); border-color: var(--blanc); }}
     .callout-link:focus-visible {{ outline: 2px solid var(--beige); outline-offset: 4px; }}
     @media (min-width: 768px) {{ .callout .big {{ white-space: nowrap; }} }}
-    .others {{ max-width: 1300px; margin: 0 auto; padding: 56px 7vw; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 48px; font-size: 1.0625rem; }}
-    .others h2 {{ font-size: inherit; font-weight: 400; color: var(--texte-2); }}
-    .others a {{ font-weight: 500; padding-bottom: 3px; border-bottom: 1px solid rgba(43, 33, 28, 0.35); transition: border-color 0.3s, color 0.3s; }}
-    .others a:hover {{ color: var(--vert-dark); border-color: var(--vert-dark); }}
     .footer {{ background: var(--noir); color: rgba(248, 243, 236, 0.7); border-top: 1px solid rgba(248, 243, 236, 0.1); padding: 34px 5vw; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: baseline; font-size: 0.875rem; line-height: 1.5; }}
     .footer .logo {{ color: var(--blanc); font-size: 1.3rem; }}
 {css}
     @media (max-width: 900px) {{
         .tabs {{ display: none; }}
         .cta-nav {{ grid-column: 3; }}
-        .others {{ padding: 44px 20px; flex-direction: column; }}
         .nav .logo {{ transition: opacity 0.3s; }} .nav.scrolled .logo {{ opacity: 0; pointer-events: none; }}
 {css_m}
     }}
@@ -169,15 +164,10 @@ def video(v):
             <source src="{V}{v}.webm" type="video/webm">
         </video>'''
 def tail(key, fin=True):
-    autres=''.join(f'<a href="../domaines/{k}.html">{PAGES[k]["title"]}</a>' for k in ORDER if k!=key)
     debut = f'''
 <section class="callout" data-fonce>
     <h2 class="big reveal">Votre situation appelle <em>une stratégie sur mesure</em>.</h2>
     <a href="{IDX}#contact" class="callout-link reveal" style="--d:120ms">Prendre rendez-vous {ARROW}</a>
-</section>
-<section class="others">
-    <h2>{'Autres domaines' if key in ORDER else 'Domaines'} d'intervention</h2>
-    {autres}
 </section>
 ''' if fin else ''
     return debut + f'''
