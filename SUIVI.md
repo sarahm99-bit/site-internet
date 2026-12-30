@@ -1,4 +1,4 @@
-# Où on en est (dernière mise à jour : 29 décembre 2026)
+# Où on en est (dernière mise à jour : 30 décembre 2026)
 
 ## État du site
 - **Version principale** : `version-portrait/index.html`, en ligne sur https://sarahm99-bit.github.io/site-internet/version-portrait/
@@ -6,7 +6,7 @@
   - Polices : Fahkwang (nom, logo, titres) et Albert Sans (textes).
   - Vidéo d'accueil qui commence sur les bancs (`assets/videos/amphitheatre-bancs.*`).
   - Le nom glisse du haut de page jusqu'à la présentation ; « Vous êtes … ? » ; boutons « En savoir plus » vers les pages domaines.
-  - Copies de sauvegarde : `avant-essai.html`, `avant-palette.html`, `avant-typeset.html`. Page d'essai pour les tests : `essai.html`.
+  - Copies de sauvegarde : `archives/version-portrait/`.
 - **Pages domaines** (`domaines/`, générées par `domaines/_generateur.py`) : aux couleurs de la nouvelle version.
   - Contentieux civil : vidéo du livre ouvert.
   - Contentieux commercial : vidéo d'échecs noir et blanc.
@@ -20,15 +20,17 @@
 - Contrefaçon : déplacée dans le Contentieux commercial, en dernier thème. La page Propriété intellectuelle est fusionnée dans Conseil (l'ancienne adresse y renvoie).
 - Conseil : textes à relire par Sarah (rédigés à partir de ses idées), ainsi que les quatre étapes « mission de conseil ».
 - **À revoir : les en-têtes des pages domaines.** Sur le civil, l'enchaînement beige, marron (livre assombri), marron (rendez-vous) ne convient pas à Sarah. À décider en même temps que l'en-tête de la page Conseil. Ne rien changer avant son accord.
-- **Polices** : deux seulement sur tout le site depuis le 30 décembre (choix de Sarah). Fahkwang pour le nom, le logo et les titres ; Albert Sans pour tout le reste. Écartées : Cormorant Garamond, Familjen Grotesk, Belleza, Hedvig Letters Serif, Tenor Sans, Schibsted Grotesk. Pages d'avant : `version-portrait/avant-fahkwang.html` et `avant-familjen.html`.
+- **Polices** : deux seulement sur tout le site depuis le 30 décembre (choix de Sarah). Fahkwang pour le nom, le logo et les titres ; Albert Sans pour tout le reste. Écartées : Cormorant Garamond, Familjen Grotesk, Belleza, Hedvig Letters Serif, Tenor Sans, Schibsted Grotesk. Pages d'avant : `archives/version-portrait/avant-fahkwang.html` et `archives/version-portrait/avant-familjen.html`.
 - **Audit des polices** (30 décembre), corrections proposées, pas encore validées : hébergement des polices et du script de défilement sur le site (WOFF2, licences OFL), contrastes trop faibles, apostrophes courbes et espaces insécables, texte agrandi à 200 % sur les pages domaines.
 - Section « Votre situation appelle une stratégie sur mesure. » : version d'origine rétablie partout (marron foncé #2b211c, phrase sur une ligne centrée, « Prendre rendez-vous » dessous ; deux lignes sur téléphone).
-- **Trois blocs de l'accueil** : style et couleurs actuels gardés pour l'instant (décision de Sarah, 30 décembre). Elle hésite avec le style « Colonnes et filets, sans image » (option B de `propositions site internet/choisir-police-et-blocs.html`) : à trancher en même temps que la police des titres. Autres couleurs possibles, si elle veut y revenir : `propositions site internet/couleurs-des-trois-blocs.html`.
+- **Trois blocs de l'accueil** : style et couleurs actuels gardés pour l'instant (décision de Sarah, 30 décembre). Elle hésite avec le style « Colonnes et filets, sans image » (option B de `propositions site internet/choisir-police-et-blocs.html`) : à trancher. Autres couleurs possibles, si elle veut y revenir : `propositions site internet/couleurs-des-trois-blocs.html`.
 - **Images figées ou vidéos** : pages de test dans `propositions site internet/images-figees/` (`test-civil`, `test-commercial`, `test-conseil-1` plan large, `test-conseil-2` plan rapproché ; à refaire avec `_generer.py` si les pages changent) et comparaison avec la vidéo sur `propositions site internet/image-ou-video.html`. Rien n'est appliqué, choix de Sarah attendu.
 - **« Et bien d'autres situations »** (civil) : détaché de la liste et en italique, sans description ni clic (choix de Sarah pour l'instant, 30 décembre).
 - **Thèmes des pages domaines (30 décembre)** : le texte reste toujours au centre, à la même place, face au titre ; un retour à la ligne à chaque nouvelle phrase.
-- **Choix attendu** : police des titres, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
-- Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
+- **Rangement (30 décembre, demande de Sarah)** : choix tranchés déplacés dans `archives/` ; `propositions site internet/` ne contient plus que ce qui reste à décider (liste dans le README).
+- **Image d'accueil claire ou assombrie** : à trancher, essai sur `propositions site internet/image-accueil.html`.
+- **Présentation** : les deux paragraphes ont la même taille (demande de Sarah, 30 décembre).
+- Copies d'avant : `archives/domaines/avant-refonte-*.html`, `archives/version-portrait/avant-blocs.html`.
 
 ## En cours : textes du Contentieux commercial
 Décisions de Sarah :
@@ -71,7 +73,7 @@ Décisions de Sarah :
 - Outil de contrôle amélioré : les vidéos sont cachées au lieu d'être recouvertes (le menu et le texte du haut de page sont maintenant comparés) ; seuil en nombre de pixels (un petit changement n'est plus ignoré). Instabilité identifiée : l'ancienne page d'accueil à la racine (`index.html`, archive, non modifiée depuis longtemps) varie parfois de 3 px en hauteur sur mobile d'une capture à l'autre (2 fois sur une dizaine de passages). Sans conséquence ; à rendre stable si ça gêne.
 
 ## Fait le 15 décembre (mise en page du Contentieux commercial)
-- Propositions de mise en page : `propositions site internet/pages/mise-en-page-commercial.html` (grille, lignes éditoriales, sommaire, mosaïque, accordéon). Choix de Sarah : **mosaïque** pour le Contentieux commercial ; garder les autres pour varier sur les autres pages.
+- Propositions de mise en page : `archives/propositions/pages/mise-en-page-commercial.html` (grille, lignes éditoriales, sommaire, mosaïque, accordéon). Choix de Sarah : **mosaïque** pour le Contentieux commercial ; garder les autres pour varier sur les autres pages.
 - Mosaïque appliquée : titres seuls au repos, texte au survol (toujours visible sur mobile, au focus au clavier), mots clés en gras, un encadré marron éclairci (#6e5446), un encadré vert clair de la charte (#b9bca3, pas de vert menthe).
 - « Conflits entre associés » et « Responsabilité du dirigeant » fusionnés en un encadré court « Associés et dirigeants » (domaine moins pratiqué pour l'instant).
 
@@ -86,11 +88,11 @@ Décisions de Sarah :
 
 ### Étape 1 · Les textes des pages
 1. ~~Contentieux civil~~ : fait le 26 décembre, en lignes éditoriales (Responsabilité civile, Vices cachés et malfaçons, Assurances, Cautionnement ; Consommation retirée), mention « Et bien d'autres situations », méthode en 4 étapes. Baux retirés pour l'instant. Phrase sous le titre gardée. À relire par Sarah.
-   - 29 décembre : phrase de fin raccourcie (« Et bien d'autres situations. »). Cinq animations proposées pour annoncer les catégories : `propositions site internet/pages/animations-civil.html` (filets, grand index, titre qui reste, livre, surligneur). Choix de Sarah : **le titre qui reste**, avec les autres catégories visibles en plus clair avant et après (appliqué à la page ; copie d'avant : `propositions site internet/pages/contentieux-civil-avant-titres-fixes.html`). Le **surligneur** est gardé pour plus tard, peut-être pour les Analyses et décryptages.
+   - 29 décembre : phrase de fin raccourcie (« Et bien d'autres situations. »). Cinq animations proposées pour annoncer les catégories : `archives/propositions/pages/animations-civil.html` (filets, grand index, titre qui reste, livre, surligneur). Choix de Sarah : **le titre qui reste**, avec les autres catégories visibles en plus clair avant et après (appliqué à la page ; copie d'avant : `archives/propositions/pages/contentieux-civil-avant-titres-fixes.html`). Le **surligneur** est gardé pour plus tard, peut-être pour les Analyses et décryptages.
    - « Et bien d'autres situations » est devenue la cinquième entrée de la liste, un peu plus petite et cliquable, avec une énumération (prêt entre particuliers, contrat mal exécuté, annulation d'une vente, somme versée à tort, trouble anormal de voisinage, etc.) à valider par Sarah.
-   - **À retravailler** : Sarah trouve la version civile trop classique et simple, et préfère cette mise en page à la mosaïque du commercial (jugée trop grossière). Essai sur le commercial avec cinq effets à activer un par un : `propositions site internet/pages/commercial-titres-fixes.html`. Choix des effets attendu, à appliquer ensuite aux deux pages (varier un détail entre elles).
-   - Contentieux civil **et** commercial : même mise en page (titres qui suivent la lecture, filet de lecture, texte centré face au titre, une seule police dans les descriptions ; fond qui change sur le commercial seulement). Ancienne mosaïque : `propositions site internet/pages/contentieux-commercial-mosaique.html`.
-   - Trois propositions de relief à comparer : `propositions site internet/pages/relief/1.html` (dossiers à onglets), `2.html` (deux pans), `3.html` (feuillets sur l'image), avec choix de la police des titres. Choix de Sarah attendu.
+   - **À retravailler** : Sarah trouve la version civile trop classique et simple, et préfère cette mise en page à la mosaïque du commercial (jugée trop grossière). Essai sur le commercial avec cinq effets à activer un par un : `archives/propositions/pages/commercial-titres-fixes.html`. Choix des effets attendu, à appliquer ensuite aux deux pages (varier un détail entre elles).
+   - Contentieux civil **et** commercial : même mise en page (titres qui suivent la lecture, filet de lecture, texte centré face au titre, une seule police dans les descriptions ; fond qui change sur le commercial seulement). Ancienne mosaïque : `archives/propositions/pages/contentieux-commercial-mosaique.html`.
+   - Trois propositions de relief à comparer : `archives/propositions/pages/relief/1.html` (dossiers à onglets), `2.html` (deux pans), `3.html` (feuillets sur l'image), avec choix de la police des titres. Choix de Sarah attendu.
    - **Demande** : donner du relief (Sarah trouve la page trop lisse, la police des titres trop « roman » partout, les tailles à revoir). Diagnostic « indices d'IA » donné le 29 décembre, avec 5 questions à Sarah : pourquoi les clients la choisissent, ce qu'elle fait différemment, les dossiers voulus, l'apport de Montréal, son univers réel (photos).
    - À corriger sur la page principale : la liste du Contentieux civil annonce encore les baux et la consommation, retirés de la page dédiée.
 2. Conseil juridique : sections Rédaction contractuelle, Propriété intellectuelle (renvoi vers la page PI), Support juridique des entreprises (idées notées dans le README : pré-contentieux, service juridique externalisé, recouvrement externalisé…).
@@ -119,7 +121,7 @@ Décisions de Sarah :
 ### Étape 5 · La mise en ligne
 17. Nom de domaine (ex. sarahmostfa-avocat.fr) branché sur GitHub Pages.
 18. Faire de `version-portrait/` la page d'accueil réelle du site (aujourd'hui, la racine affiche encore l'ancienne version).
-19. Ranger ce qui ne doit pas être public : maquettes, propositions, essais, page de diagnostic (le dépôt et le site sont publics).
+19. Retirer du site public `archives/` et `propositions site internet/` (rangés le 30 décembre, mais encore accessibles : le dépôt et le site sont publics).
 20. Référencement : titre et description par page, sitemap, données « cabinet d'avocat », Google Search Console.
 21. Côté Sarah : fiche Google Business Profile, inscriptions aux annuaires (Barreau de Lyon, CNB).
 

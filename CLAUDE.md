@@ -1,6 +1,6 @@
 # Site de Sarah Mostfa : règles de travail
 
-- La version de référence à faire évoluer est `version-portrait/`. Les autres dossiers `version-*` et les maquettes sont des archives ou des propositions.
+- La version de référence à faire évoluer est `version-portrait/`. Les anciennes versions et les choix tranchés sont dans `archives/` ; `propositions site internet/` ne garde que ce qui attend une décision de Sarah.
 - `PRODUCT.md` décrit le cabinet, les clients et ce qu'il ne faut jamais inventer.
 
 ## Vérification obligatoire à chaque modification
@@ -14,7 +14,7 @@
 5. **Après le push**, attendre que le déploiement GitHub Pages du commit soit « completed success » avant de donner un lien. En cas d'échec, lire le journal et relancer.
 6. Dire à l'utilisatrice ce qui a été vérifié et ce qui ne l'a pas été (par exemple ce que l'environnement ne peut pas charger).
 
-Pour un changement important, garder une copie de la page d'avant (comme `version-portrait/avant-typeset.html`).
+Pour un changement important, garder une copie de la page d'avant dans `archives/version-portrait/` (comme `avant-typeset.html`).
 
 Installation de l'outil dans un nouvel environnement : `cd outils && npm install`. Playwright est déjà installé globalement.
 
