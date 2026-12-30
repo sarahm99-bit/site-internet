@@ -3,7 +3,7 @@
 ## État du site
 - **Version principale** : `version-portrait/index.html`, en ligne sur https://sarahm99-bit.github.io/site-internet/version-portrait/
   - DA marron glacé × pistache, fonds beige et crème, rendez-vous et pied de page en marron, boutons verts (sauf « Prendre rendez-vous » de la présentation en marron foncé, « Envoyer ma demande » en sable).
-  - Polices : Cormorant Garamond (nom et logo), Familjen Grotesk (titres) et Albert Sans (textes).
+  - Polices : Fahkwang (nom, logo, titres) et Albert Sans (textes).
   - Vidéo d'accueil qui commence sur les bancs (`assets/videos/amphitheatre-bancs.*`).
   - Le nom glisse du haut de page jusqu'à la présentation ; « Vous êtes … ? » ; boutons « En savoir plus » vers les pages domaines.
   - Copies de sauvegarde : `avant-essai.html`, `avant-palette.html`, `avant-typeset.html`. Page d'essai pour les tests : `essai.html`.
@@ -14,14 +14,13 @@
 - **Vérifications** : `node outils/verifier.mjs` avant et après chaque modification (règles dans `CLAUDE.md`).
 
 ## Refonte du 29 décembre (demandes de Sarah, remplace les décisions plus anciennes ci-dessous)
-- Familjen Grotesk pour les titres de page et de section, Albert Sans pour les textes, Cormorant Garamond pour le nom et le logo. Interlignes harmonisés.
+- Fahkwang pour le nom, le logo et les titres de page et de section, Albert Sans pour les textes. Interlignes harmonisés.
 - Page principale : trois blocs (Contentieux civil, Contentieux commercial, Conseil), titres seuls, lien vers la page. Section publications retirée ; l'onglet Publications mène à la page « Analyses et décryptages » (`publications/index.html`).
 - Pages domaines, même modèle : en-tête brun (beige pour le civil) avec titre et phrase, thèmes au défilement avec image en filigrane, sans gras ; **Contentieux civil seulement** : en-tête beige et texte clair sur l'image assombrie (Sarah refuse cet effet sur les deux autres pages), puis déroulement, rendez-vous, pied de page (section « Autres domaines d'intervention » supprimée à la demande de Sarah : elle coupait le marron).
 - Contrefaçon : déplacée dans le Contentieux commercial, en dernier thème. La page Propriété intellectuelle est fusionnée dans Conseil (l'ancienne adresse y renvoie).
 - Conseil : textes à relire par Sarah (rédigés à partir de ses idées), ainsi que les quatre étapes « mission de conseil ».
 - **À revoir : les en-têtes des pages domaines.** Sur le civil, l'enchaînement beige, marron (livre assombri), marron (rendez-vous) ne convient pas à Sarah. À décider en même temps que l'en-tête de la page Conseil. Ne rien changer avant son accord.
-- **Polices** : appliquées à tout le site le 30 décembre (choix de Sarah). Titres en Familjen Grotesk (« un esprit un peu art déco, très subtil », moins « IA »), texte en Albert Sans, nom et logo SM en Cormorant Garamond, inchangés. Essais refusés pour le nom : Albert Sans, capitales espacées, version fine. Page d'avant : `version-portrait/avant-familjen.html`.
-- **Nom et logo : police à choisir** (en attente de Sarah). Elle cherche une police qui fasse le pont entre Cormorant et Familjen, ou une DA d'accueil un peu modifiée. Essais : `propositions site internet/da-accueil.html` (Belleza, conseillée ; Hedvig Letters Serif ; Tenor Sans ; Schibsted Grotesk ; image claire ou assombrie). Le logo suivrait la police du nom, et les deux seraient enregistrés en dessin (SVG) : deux polices chargées seulement. Sarah aimerait n'avoir que deux polices, avec une même police pour le nom et les titres (réserve sur le « a » de Belleza). Essai du site entier : `propositions site internet/essai-site.html` (Belleza, Hedvig Letters Serif, Tenor Sans, Fahkwang ; pour le nom et les titres, ou le nom seul).
+- **Polices** : deux seulement sur tout le site depuis le 30 décembre (choix de Sarah). Fahkwang pour le nom, le logo et les titres ; Albert Sans pour tout le reste. Écartées : Cormorant Garamond, Familjen Grotesk, Belleza, Hedvig Letters Serif, Tenor Sans, Schibsted Grotesk. Pages d'avant : `version-portrait/avant-fahkwang.html` et `avant-familjen.html`.
 - **Audit des polices** (30 décembre), corrections proposées, pas encore validées : hébergement des polices et du script de défilement sur le site (WOFF2, licences OFL), contrastes trop faibles, apostrophes courbes et espaces insécables, texte agrandi à 200 % sur les pages domaines.
 - Section « Votre situation appelle une stratégie sur mesure. » : version d'origine rétablie partout (marron foncé #2b211c, phrase sur une ligne centrée, « Prendre rendez-vous » dessous ; deux lignes sur téléphone).
 - **Trois blocs de l'accueil** : style et couleurs actuels gardés pour l'instant (décision de Sarah, 30 décembre). Elle hésite avec le style « Colonnes et filets, sans image » (option B de `propositions site internet/choisir-police-et-blocs.html`) : à trancher en même temps que la police des titres. Autres couleurs possibles, si elle veut y revenir : `propositions site internet/couleurs-des-trois-blocs.html`.

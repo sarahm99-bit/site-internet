@@ -16,7 +16,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Familjen+Grotesk:wght@500&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@400;500&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -32,8 +32,8 @@
         --beige: #e6dccb;      /* menu, et accent clair sur fond sombre */
         --espresso: var(--noir); --brun-mid: var(--brun); --taupe: var(--beige); --sable: var(--nacre);
         --rose: 230, 220, 203; --rose-txt: var(--beige);
-        --serif: 'Cormorant Garamond', Georgia, serif;   /* nom et logo seulement */
-        --display: 'Familjen Grotesk', 'Albert Sans', sans-serif;   /* titres */
+        --serif: 'Fahkwang', 'Albert Sans', sans-serif;   /* nom et logo, graisse 400 */
+        --display: 'Fahkwang', 'Albert Sans', sans-serif;   /* titres, graisse 500 */
         --sans: 'Albert Sans', system-ui, sans-serif;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
         --intro-delay: 0ms;
@@ -70,11 +70,11 @@
     .no-intro .intro, .intro.done { display: none; }
     .intro.out { clip-path: inset(0 0 100% 0); }
     .intro-name {
-        font-family: var(--serif); font-weight: 500;
-        font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.03em; line-height: 1;
+        font-family: var(--serif); font-weight: 400;
+        font-size: clamp(2.23rem, 5.14vw, 4.29rem); letter-spacing: -0.052em; line-height: 1.17;
         display: flex; gap: 0.25em;
     }
-    .intro-name em { font-style: normal; font-weight: 600; color: var(--vert); }
+    .intro-name em { font-style: normal; font-weight: 400; color: var(--vert); }
     .intro .mask > span { animation: maskUp 1.1s var(--ease) both; }
     .intro .mask:nth-child(2) > span { animation-delay: 120ms; }
     .intro-line { height: 1px; width: 0; background: var(--vert); animation: grow 1s var(--ease) 450ms forwards; }
@@ -93,8 +93,8 @@
         padding: 14px 5vw;
         box-shadow: 0 1px 0 rgba(95, 102, 80, 0.1);
     }
-    .logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.04em; }
-    .logo em { font-style: normal; font-weight: 600; color: var(--vert); }
+    .logo { font-family: var(--serif); font-size: 1.37rem; font-weight: 400; letter-spacing: -0.05em; }
+    .logo em { font-style: normal; font-weight: 400; color: var(--vert); }
     .nav-cta-wrap { justify-self: end; grid-column: 3; }
     .nav-tabs {
         position: relative; display: flex; align-items: center; padding: 4px;
@@ -146,7 +146,7 @@
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes fade { from { opacity: 0; } }
 
-    .name em { font-style: normal; font-weight: 600; color: var(--vert-dark); }
+    .name em { font-style: normal; font-weight: 400; color: var(--vert-dark); }
     .name .dot { color: var(--vert); }
     .sub { font-size: clamp(0.8rem, 1.05vw, 0.95rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); }
     .tag { display: flex; flex-direction: column; align-items: center; gap: 14px; }
@@ -165,7 +165,7 @@
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         text-align: center; padding: 90px 24px 120px;
     }
-    .name-c { font-family: var(--serif); font-weight: 500; font-size: clamp(3.2rem, 7.2vw, 6.8rem); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.22em; }
+    .name-c { font-family: var(--serif); font-weight: 400; font-size: clamp(2.74rem, 6.17vw, 5.83rem); line-height: 1.11; letter-spacing: -0.052em; margin-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.26em; }
     .center .tag { margin-top: 30px; }
 
     /* ═════════ HAUT DE PAGE — VIDÉO AMPHITHÉÂTRE ═════════ */
@@ -299,7 +299,7 @@
     /* ═════════ PIED DE PAGE ═════════ */
     .footer { background: var(--noir); color: rgba(255, 255, 255, 0.55); padding: 0 5vw 36px; }
     .footer-inner { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 50px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; font-size: 0.82rem; line-height: 1.8; font-weight: 400; }
-    .footer .logo { font-size: 2.2rem; color: var(--blanc); display: inline-block; margin-bottom: 8px; }
+    .footer .logo { font-size: 1.89rem; color: var(--blanc); display: inline-block; margin-bottom: 8px; }
     .footer h3 { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--beige); font-weight: 400; margin-bottom: 12px; }
     .footer a:hover { color: var(--blanc); }
     .footer-bottom { max-width: 1200px; margin: 50px auto 0; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 0.72rem; color: rgba(255, 255, 255, 0.35); }
@@ -357,7 +357,7 @@
     .vid .veil { background: radial-gradient(ellipse 60% 48% at 50% 50%, rgba(239, 231, 220, 0.88) 0%, rgba(239, 231, 220, 0.6) 55%, rgba(239, 231, 220, 0.36) 100%); }
     .hv .sub, .hv .tag p { text-shadow: 0 0 18px rgba(239, 231, 220, 0.95), 0 0 36px rgba(239, 231, 220, 0.8); }
 
-    /* Typographie : une seule serif (Cormorant, en romain) pour les titres, Albert Sans pour le texte,
+    /* Typographie : Fahkwang pour le nom et les titres, Albert Sans pour le texte,
        étiquettes et boutons en minuscules, à taille lisible */
     .statement, .dom-phrase, .rdv h2, .tl-title h3, .form-done p:first-child { font-family: var(--display); font-weight: 500; letter-spacing: -0.012em; }
     .statement { font-size: clamp(2rem, 3.9vw, 3.5rem); line-height: 1.08; }
@@ -375,7 +375,7 @@
     .form-note { font-size: 0.8125rem; }
 
     /* ══════════ ESSAI : polices, couleurs, fonds ══════════ */
-    /* Deux polices : Cormorant Garamond (nom comme avant, titres plus gras et resserrés) et Albert Sans */
+    /* Deux polices : Fahkwang (nom, logo, titres) et Albert Sans */
     .statement, .dom-phrase, .rdv h2, .tl-title h3, .form-done p:first-child { font-weight: 600; letter-spacing: -0.028em; word-spacing: -0.06em; }
     .rot { font-style: normal; font-weight: 500; }
     /* Domaines : sans numéros, titre ouvert en noir */
@@ -402,8 +402,8 @@
     .rdv h2 em { color: var(--beige); }
     /* Le nom glisse du haut de page jusqu'à la présentation */
     .pres-head { margin-bottom: 70px; }
-    .pn-name { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 4.8vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-    .pn-name em { font-style: normal; font-weight: 600; color: var(--vert-dark); }
+    .pn-name { font-family: var(--serif); font-weight: 400; font-size: clamp(2.23rem, 4.11vw, 3.77rem); line-height: 1.17; letter-spacing: -0.052em; white-space: nowrap; }
+    .pn-name em { font-style: normal; font-weight: 400; color: var(--vert-dark); }
     .pn-sub { margin-top: 16px; font-size: clamp(0.8rem, 1.05vw, 0.95rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vert-dark); white-space: nowrap; }
     .fly { position: fixed; left: 0; top: 0; z-index: 90; margin: 0; transform-origin: 0 0; pointer-events: none; display: none; will-change: transform; }
     .js-fly .pres-name > * { visibility: hidden; }
@@ -411,7 +411,7 @@
     @media (prefers-reduced-motion: reduce) { .js-fly .pres-name > * { visibility: visible; } .fly { display: none !important; } }
     /* « rendez-vous » en italique ; phrase des domaines plus grasse ; lien vers les pages domaines */
     .rdv h2 em { font-style: italic; font-weight: 600; font-size: 1.07em; letter-spacing: -0.02em; line-height: 0; }
-    .dom-phrase, .dom-phrase .rot { font-weight: 500; letter-spacing: -0.015em; word-spacing: 0; }
+    .dom-phrase, .dom-phrase .rot { font-weight: 500; letter-spacing: -0.04em; word-spacing: 0; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* Bouton de la présentation en marron, dans la continuité de la frise */
     .pres .cta { background: #3a2a22; }
@@ -421,7 +421,8 @@
     .lead { font-family: var(--sans); font-weight: 400; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.6; letter-spacing: 0; word-spacing: 0; }
     .body, .dom-sub { font-size: 1.0625rem; line-height: 1.7; }
     .dom-phrase, .rdv h2 { font-size: clamp(1.68rem, 3.36vw, 3.024rem); line-height: 1.33; }
-    .dom-phrase, .dom-phrase .rot, .rdv h2, .tl-title h3, .form-done p:first-child { font-weight: 500; letter-spacing: -0.015em; word-spacing: 0; }
+    @media (max-width: 389px) { .dom-phrase { font-size: 6.5vw; } }
+    .dom-phrase, .dom-phrase .rot, .rdv h2, .tl-title h3, .form-done p:first-child { font-weight: 500; letter-spacing: -0.04em; word-spacing: 0; }
     .form-done p:first-child { font-size: 1.68rem; }
     .rdv h2 em, .form-done p:first-child em { font-style: normal; font-size: 1em; font-weight: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; }
     .tl-title h3 { font-size: clamp(1.344rem, 1.848vw, 1.68rem); line-height: 1.33; }
@@ -441,7 +442,7 @@
     .bloc::after { background: var(--teinte); opacity: 0.8; }
     .bloc-1 { --teinte: #4a3329; } .bloc-2 { --teinte: #2b211c; } .bloc-3 { --teinte: #4d5341; }
     .bloc > * { position: relative; z-index: 1; }
-    .bloc-t { font-family: var(--display); font-size: clamp(1.68rem, 2.772vw, 2.604rem); line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; word-spacing: 0; text-wrap: balance; }
+    .bloc-t { font-family: var(--display); font-size: clamp(1.68rem, 2.772vw, 2.604rem); line-height: 1.25; font-weight: 500; letter-spacing: -0.04em; word-spacing: 0; text-wrap: balance; }
     .bloc svg { transition: transform 0.6s var(--ease); }
     .bloc:hover, .bloc:focus-visible { flex-grow: 1.35; }
     .bloc:hover::after, .bloc:focus-visible::after { opacity: 0.6; }
@@ -859,7 +860,7 @@
         window.addEventListener('resize', function () { el.style.width = widthOf(words[i]) + 'px'; });
     }
     var startRot = function () { document.querySelectorAll('.rot').forEach(Rotator); };
-    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('italic 500 1em "Cormorant Garamond"'), document.fonts.ready]).then(startRot, startRot); else startRot();
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('500 1em "Fahkwang"'), document.fonts.ready]).then(startRot, startRot); else startRot();
 
     // Formulaire de rendez-vous (maquette, aucun envoi)
     var form = document.getElementById('rdvForm');
