@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Choisir la police des titres et le style des blocs</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Besley:wght@400&family=Brygada+1918:wght@500&family=Ysabeau:wght@600&family=Gupter:wght@500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Besley:wght@400&family=Brygada+1918:wght@500&family=Ysabeau:wght@600&family=Gupter:wght@500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; }
 body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; font: 400 1rem/1.5 'Albert Sans', sans-serif; background: #f2ece3; color: #2b211c; }
@@ -29,6 +29,7 @@ iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
 <div class="barre">
     <label>Page <select id="page">
         <option value="">Comparer les polices</option>
+        <option value="version-portrait/index.html">Accueil, haut de page</option>
         <option value="version-portrait/index.html#domaines">Accueil, les trois blocs</option>
         <option value="version-portrait/index.html#presentation">Accueil, présentation</option>
         <option value="domaines/contentieux-civil.html">Contentieux civil</option>
@@ -41,7 +42,7 @@ iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
         <option value="">Albert Sans (en place)</option>
         <option value="meme">Même police que les titres</option>
     </select></label>
-    <label id="lnom">Nom et logo <select id="nom"></select></label>
+    <label id="lnom">Nom <select id="nom"></select></label>
     <label id="lblocs">Blocs <select id="blocs">
         <option value="a">A. Images teintées (en place)</option>
         <option value="b">B. Colonnes et filets, sans image</option>
@@ -80,8 +81,16 @@ POLICES.forEach(function (p, i) {
 });
 $('nom').add(new Option('Même police que les titres', ''));
 [5, 0, 1, 2, 3, 4].forEach(function (i) { $('nom').add(new Option(POLICES[i][0] + (i === 5 ? ' (actuelle)' : ''), i)); });
-$('nom').add(new Option('Albert Sans', 'albert')); $('nom').add(new Option('Albert Sans, capitales espacées', 'capitales'));
-var SOUS = ".sub,.pn-sub{font-family:'Albert Sans',sans-serif!important}", NOM = '.logo,.logo *,.name,.name *,.pn-name,.pn-name *';
+$('nom').add(new Option('Albert Sans', 'albert'));
+// Façons d'adoucir le nom en Albert Sans : [libellé, graisse, espacement, taille en haut de page, taille en présentation, couleur de « Sarah »]
+var DOUX = {
+    doux1: ['Albert Sans, plus fin', 300, '-.02em', '', '', ''],
+    doux2: ['Albert Sans, plus fin et plus petit', 300, '0', 'clamp(2.6rem,5.2vw,4.9rem)', 'clamp(2.2rem,3.8vw,3.5rem)', ''],
+    doux3: ['Albert Sans, plus fin, plus petit, marron adouci', 300, '0', 'clamp(2.6rem,5.2vw,4.9rem)', 'clamp(2.2rem,3.8vw,3.5rem)', 'var(--brun)']
+};
+Object.keys(DOUX).forEach(function (k) { $('nom').add(new Option(DOUX[k][0], k)); });
+$('nom').add(new Option('Albert Sans, capitales espacées', 'capitales')); $('nom').add(new Option('Albert Sans, capitales espacées plus fines', 'capitales-fines'));
+var SOUS = ".sub,.pn-sub{font-family:'Albert Sans',sans-serif!important}", NOM = '.name,.name *,.pn-name,.pn-name *';
 function appliquer() {
     var doc; try { doc = vue.contentDocument; } catch (e) { return; }
     if (!doc || !doc.head || !doc.body) return;
@@ -94,11 +103,19 @@ function appliquer() {
         + 'h1,h1 *,.t2,.logo,.name,.pn-name,.fly,.dom-phrase,.dom-phrase *,.bloc-t,.rdv h2,.rdv h2 *,.tl-title h3,.pub-item h2,.form-done p:first-child{font-weight:' + p[1] + '!important;font-size-adjust:.42;letter-spacing:-.015em!important;word-spacing:0!important}';
     if ($('texte').value) css += ':root{--sans:' + f + '!important}';
     if ($('nom').value === 'albert') css += NOM + "{font-family:'Albert Sans',sans-serif!important;font-weight:500!important;font-size-adjust:.45!important;letter-spacing:-.025em!important}" + SOUS;
-    else if ($('nom').value === 'capitales') css += NOM + "{font-family:'Albert Sans',sans-serif!important;font-weight:500!important;font-size-adjust:none!important;letter-spacing:.14em!important;text-transform:uppercase}.name{font-size:clamp(1.7rem,4.4vw,4.2rem)!important}.pn-name{font-size:clamp(1.45rem,3.1vw,2.8rem)!important}.logo{font-size:1.2rem!important;letter-spacing:.06em!important}.logo *{letter-spacing:.06em!important}" + SOUS;
-    else if ($('nom').value !== '') {
-        var q = POLICES[$('nom').value], c = +$('nom').value === 5, cible = '.logo,.logo *,.name,.name *,.pn-name,.pn-name *';
-        css += cible + "{font-family:'" + q[0] + "',Georgia,serif!important;font-size-adjust:" + (c ? 'none' : '.42') + '!important;letter-spacing:' + (c ? '-.03em' : '-.015em') + '!important;font-weight:' + (c ? 500 : q[1]) + '!important}' + (c ? '.logo,.logo *,.name em,.pn-name em{font-weight:600!important}' : '');
+    else if (DOUX[$('nom').value]) {
+        var x = DOUX[$('nom').value];
+        css += NOM + "{font-family:'Albert Sans',sans-serif!important;font-size-adjust:none!important;font-weight:" + x[1] + '!important;letter-spacing:' + x[2] + '!important}' + SOUS
+            + '.name{font-size:' + (x[3] || 'clamp(2.9rem,6.5vw,6.1rem)') + '!important}.pn-name{font-size:' + (x[4] || 'clamp(2.3rem,4.3vw,4rem)') + '!important}'
+            + (x[5] ? '.name,.pn-name{color:' + x[5] + '!important}' : '');
     }
+    else if ($('nom').value.indexOf('capitales') === 0) css += NOM + "{font-family:'Albert Sans',sans-serif!important;font-weight:" + ($('nom').value === 'capitales' ? 500 : 300) + "!important;font-size-adjust:none!important;letter-spacing:.14em!important;text-transform:uppercase}.name{font-size:clamp(1.7rem,4.4vw,4.2rem)!important}.pn-name{font-size:clamp(1.45rem,3.1vw,2.8rem)!important}" + SOUS;
+    else if ($('nom').value !== '') {
+        var q = POLICES[$('nom').value], c = +$('nom').value === 5, cible = NOM;
+        css += cible + "{font-family:'" + q[0] + "',Georgia,serif!important;font-size-adjust:" + (c ? 'none' : '.42') + '!important;letter-spacing:' + (c ? '-.03em' : '-.015em') + '!important;font-weight:' + (c ? 500 : q[1]) + '!important}' + (c ? '.name em,.pn-name em{font-weight:600!important}' : '');
+    }
+    // le logo SM garde toujours son dessin d'origine
+    css += ".logo,.logo *{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size-adjust:none!important;letter-spacing:-.04em!important}";
     doc.getElementById('essai-police').textContent = css + BLOCS[$('blocs').value];
     if (vue.contentWindow) vue.contentWindow.dispatchEvent(new Event('resize'));
 }
@@ -115,6 +132,8 @@ vue.addEventListener('load', function () {
 $('page').onchange = charger; $('police').onchange = appliquer; $('blocs').onchange = $('texte').onchange = $('nom').onchange = appliquer;
 // lien direct : ?essai=familjen ouvre Familjen Grotesk pour les titres et le texte, nom et logo en Cormorant (ou &nom=albert, &nom=capitales)
 if (new URLSearchParams(location.search).get('essai') === 'familjen') { $('police').value = 4; $('texte').value = 'meme'; $('nom').value = new URLSearchParams(location.search).get('nom') || 5; $('page').value = 'version-portrait/index.html#presentation'; }
+// lien direct : ?essai=sarah ouvre son scénario préféré (titres Familjen, texte Albert Sans, logo d'origine), &nom=… choisit le nom
+if (new URLSearchParams(location.search).get('essai') === 'sarah') { $('police').value = 4; $('nom').value = new URLSearchParams(location.search).get('nom') || 'doux2'; $('page').value = 'version-portrait/index.html'; }
 charger();
 </script>
 </body>
