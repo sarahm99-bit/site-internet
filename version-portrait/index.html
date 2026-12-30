@@ -236,11 +236,8 @@
     .dom-inner { max-width: 1200px; margin: 0 auto; }
     .dom-phrase { font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.04; letter-spacing: -0.015em; }
     .dom-sub { margin-top: 24px; max-width: 34em; font-size: 1rem; line-height: 1.85; font-weight: 400; color: var(--texte-2); }
-        width: 100%; display: grid; grid-template-columns: 80px 1fr 40px; align-items: start; gap: 20px;
-        padding: 34px 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit;
-    }
 
-    .rot { display: inline-block; position: relative; white-space: nowrap; color: var(--vert); clip-path: inset(-0.1em -0.4em -0.22em -0.4em); transition: width 0.7s var(--ease); }
+    .rot { display: inline-block; position: relative; white-space: nowrap; clip-path: inset(-0.1em -0.4em -0.22em -0.4em); transition: width 0.7s var(--ease); }
     .rot .rw { display: inline-block; transition: transform 0.75s var(--ease), opacity 0.75s var(--ease); }
     .rot .rw.enter { transform: translateY(105%); }
     .rot .rw.leave { position: absolute; left: 0; top: 0; transform: translateY(-105%); opacity: 0; }
