@@ -19,6 +19,9 @@
 - Pages domaines, même modèle : en-tête brun (beige pour le civil) avec titre et phrase, thèmes au défilement avec image en filigrane, sans gras ; **Contentieux civil seulement** : en-tête beige et texte clair sur l'image assombrie (Sarah refuse cet effet sur les deux autres pages), puis déroulement, rendez-vous, autres domaines en petit.
 - Contrefaçon : déplacée dans le Contentieux commercial, en dernier thème. La page Propriété intellectuelle est fusionnée dans Conseil (l'ancienne adresse y renvoie).
 - Conseil : textes à relire par Sarah (rédigés à partir de ses idées), ainsi que les quatre étapes « mission de conseil ».
+- **À revoir : les en-têtes des pages domaines.** Sur le civil, l'enchaînement beige, marron (livre assombri), marron (rendez-vous) ne convient pas à Sarah. À décider en même temps que l'en-tête de la page Conseil. Ne rien changer avant son accord.
+- **Police des titres** : Sarah aime bien Familjen Grotesk, mais pas partout, notamment pas sur le logo ni sur son nom en première page. Rien n'est changé pour l'instant.
+- Section « Votre situation appelle une stratégie sur mesure. » : une seule ligne centrée, bouton « Prendre rendez-vous » juste en dessous (deux lignes sur téléphone).
 - **Choix attendus** : police des titres et style des blocs, à essayer sur `propositions site internet/choisir-police-et-blocs.html`.
 - Copies d'avant : `domaines/avant-refonte-*.html`, `version-portrait/avant-blocs.html`.
 

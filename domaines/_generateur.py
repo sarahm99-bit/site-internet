@@ -125,8 +125,8 @@ HEAD='''<!DOCTYPE html>
 
     /* Bloc d'appel au rendez-vous et autres domaines (communs) */
     .callout {{ background: var(--brun); color: var(--blanc); }}
-    .callout-in {{ max-width: 1300px; margin: 0 auto; padding: clamp(80px, 13vh, 130px) 7vw; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 34px 60px; }}
-    .callout .t2 {{ max-width: 13em; }}
+    .callout-in {{ max-width: 1300px; margin: 0 auto; padding: clamp(80px, 13vh, 130px) 7vw; display: flex; flex-direction: column; align-items: center; gap: 38px; text-align: center; }}
+    @media (min-width: 768px) {{ .callout .t2 {{ white-space: nowrap; }} }}
     .callout-link {{ display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 100px; background: var(--blanc); color: var(--noir); font-size: 1.0625rem; line-height: 1.4; font-weight: 500; transition: background 0.3s; }}
     .callout-link svg {{ transition: transform 0.4s var(--ease); }}
     .callout-link:hover {{ background: var(--beige); }} .callout-link:hover svg {{ transform: translateX(5px); }}
