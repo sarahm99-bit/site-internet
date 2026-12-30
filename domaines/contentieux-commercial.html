@@ -62,7 +62,7 @@
     video, .vposter { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     /* Bloc d'appel au rendez-vous et autres domaines (communs) */
-    .callout { background: var(--vert-dark); color: var(--blanc); }
+    .callout { background: var(--brun); color: var(--blanc); }
     .callout-in { max-width: 1300px; margin: 0 auto; padding: clamp(80px, 13vh, 130px) 7vw; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 34px 60px; }
     .callout .t2 { max-width: 13em; }
     .callout-link { display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 100px; background: var(--blanc); color: var(--noir); font-size: 1.0625rem; line-height: 1.4; font-weight: 500; transition: background 0.3s; }
@@ -129,32 +129,45 @@
     .pub-item h2 { font-family: var(--titre); font-weight: 600; letter-spacing: -0.025em; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.12; margin: 14px 0 10px; }
     .pub-item.venir { background: none; border: 1px solid rgba(43, 33, 28, 0.2); } .pub-item.venir:hover { background: none; }
     .pub-item p { color: var(--texte-2); line-height: 1.7; max-width: 60ch; }
-    /* Thèmes : la liste suit la lecture, texte clair posé sur l'image assombrie */
-    .m-suivi { position: relative; background: #211c18; color: var(--blanc); }
+    /* Thèmes : la liste suit la lecture, l'image de la page reste en filigrane */
+    .m-suivi { position: relative; background: var(--fond-1); }
     .filigrane { position: absolute; inset: 0; }
     .filigrane-vue { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; }
-    .filigrane-img { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(var(--lumiere, 0.5)) sepia(0.25); }
+    .filigrane-img { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(var(--flou, 3px)) sepia(0.35) brightness(var(--lumiere, 1)) contrast(var(--contraste, 1)); opacity: var(--force, 0.4); }
+    .filigrane-vue::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 223, 209, 0.75), rgba(232, 223, 209, 0.35) 45%, rgba(232, 223, 209, 0.55)); opacity: var(--voile, 1); }
     /* Vidéo verticale : posée à droite et fondue vers la gauche, pour voir les pièces en entier */
     .cote .filigrane-img, .cote .filigrane-img video { background-position: 50% 44%; object-position: 50% 44%; }
     @media (min-width: 901px) { .cote .filigrane-img { left: 32%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); } }
     .suivi { position: relative; max-width: 1300px; margin: 0 auto; padding: 0 7vw; display: grid; grid-template-columns: minmax(0, 6fr) 1px minmax(0, 7fr); gap: 3.6vw; }
     .s-titres, .s-filet { position: sticky; top: 19vh; height: 62vh; align-self: start; margin: 5vh 0; }
     .s-titres ul { list-style: none; position: relative; transition: transform 0.9s var(--ease); }
-    .s-titres a { display: block; width: fit-content; padding: min(6px, 0.65vh) 0; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; font-size: min(clamp(1.45rem, 2.3vw, 2.1rem), 3.5vh); text-wrap: balance; color: #cfc4b7; transform: scale(0.76); transform-origin: left center; transition: color 0.5s, transform 0.9s var(--ease); }
-    .s-titres a.pres, .s-titres a:hover { color: #e2d9cd; }
-    .s-titres a.on { color: #fff; transform: none; }
-    .s-groupe { margin-top: 1.6vh; font-size: 0.875rem; line-height: 1.5; color: #cfc4b7; }
-    .s-filet { background: rgba(248, 243, 236, 0.28); }
-    .s-filet i { position: absolute; left: -1px; top: 0; width: 3px; height: 100%; background: var(--blanc); transform-origin: top; transform: scaleY(0); }
+    .s-titres a { display: block; width: fit-content; padding: min(6px, 0.65vh) 0; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; font-size: min(clamp(1.45rem, 2.3vw, 2.1rem), 3.5vh); text-wrap: balance; color: #6f6257; transform: scale(0.76); transform-origin: left center; transition: color 0.5s, transform 0.9s var(--ease); }
+    .s-titres a.pres, .s-titres a:hover { color: #544840; }
+    .s-titres a.on { color: var(--noir); transform: none; }
+    .s-groupe { margin-top: 1.6vh; font-size: 0.875rem; line-height: 1.5; color: var(--vert-dark); }
+    .s-filet { background: rgba(43, 33, 28, 0.25); }
+    .s-filet i { position: absolute; left: -1px; top: 0; width: 3px; height: 100%; background: var(--brun); transform-origin: top; transform: scaleY(0); }
     .s-textes { padding: 5vh 0; }
     .s-textes article { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
     .s-textes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--blanc); }
+    .s-textes p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.7; color: var(--noir); }
     .nb { white-space: nowrap; }
     @media (min-width: 901px) {
         .anime .s-textes p { opacity: 0; transform: translateY(26px); transition: opacity 0.35s, transform 0.35s; }
         .anime .s-textes .on p { opacity: 1; transform: none; transition: opacity 0.9s 0.12s, transform 1.1s var(--ease) 0.12s; }
     }
+    /* Contentieux civil : texte clair posé sur l'image assombrie */
+    .sombre { background: #211c18; color: var(--blanc); }
+    .sombre .filigrane-img { inset: 0; opacity: 1; filter: brightness(var(--lumiere, 0.5)) sepia(0.25); }
+    .sombre .filigrane-vue::after { display: none; }
+    .sombre .s-titres a { color: #cfc4b7; }
+    .sombre .s-titres a.pres, .sombre .s-titres a:hover { color: #e2d9cd; }
+    .sombre .s-titres a.on { color: #fff; }
+    .sombre .s-filet { background: rgba(248, 243, 236, 0.28); }
+    .sombre .s-filet i { background: var(--blanc); }
+    .sombre .s-textes p { color: var(--blanc); }
+    .d-head.clair { background: var(--fond-1); color: var(--noir); }
+    .d-head.clair .catch { color: var(--noir); }
     /* Déroulement en quatre étapes */
     .methode { max-width: 1300px; margin: 0 auto; padding: clamp(110px, 17vh, 170px) 7vw clamp(90px, 14vh, 140px); }
     .methode .t2 { margin-bottom: 64px; }
@@ -177,7 +190,8 @@
         .suivi { display: block; padding: 20px 20px 30px; }
         .s-titres, .s-filet { display: none; }
         .s-textes { padding: 0; }
-        .s-textes article { min-height: 0; padding: 30px 0; border-bottom: 1px solid rgba(248, 243, 236, 0.28); }
+        .s-textes article { min-height: 0; padding: 30px 0; border-bottom: 1px solid rgba(43, 33, 28, 0.25); }
+        .sombre .s-textes article { border-color: rgba(248, 243, 236, 0.28); }
         .s-textes article:last-child { border-bottom: 0; }
         .s-textes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 10px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; font-size: 1.5rem; }
         .a-head { padding: 130px 20px 50px; }
@@ -210,8 +224,8 @@
     <h1><span class="rise"><span>Contentieux commercial</span></span></h1>
     <p class="catch reveal" style="--d:300ms">Vous faites face à un différend dans le cadre de vos relations d'affaires.</p>
 </div></header>
-<main class="m-suivi" data-fonce>
-    <div class="filigrane cote" aria-hidden="true" style="--lumiere: 0.62"><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url(../assets/videos/domaines/commercial-echecs-nb.jpg)"><video muted loop playsinline autoplay preload="auto" poster="../assets/videos/domaines/commercial-echecs-nb.jpg" aria-hidden="true">
+<main class="m-suivi">
+    <div class="filigrane cote" aria-hidden="true" style="--force: 0.5; --flou: 0px"><div class="filigrane-vue"><div class="filigrane-img" style="background-image:url(../assets/videos/domaines/commercial-echecs-nb.jpg)"><video muted loop playsinline autoplay preload="auto" poster="../assets/videos/domaines/commercial-echecs-nb.jpg" aria-hidden="true">
             <source src="../assets/videos/domaines/commercial-echecs-nb.mp4" type="video/mp4">
             <source src="../assets/videos/domaines/commercial-echecs-nb.webm" type="video/webm">
         </video></div></div></div>
